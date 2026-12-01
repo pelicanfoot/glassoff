@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ResumenSpotWeb } from '@core/web.ts';
 import { NOMBRE_REGION } from '../formato.ts';
 import { ChipNota } from './basicos.tsx';
@@ -6,8 +6,6 @@ import { ChipNota } from './basicos.tsx';
 /** Buscador de spots a pantalla completa (nombre, localidad o región, sin tildes). */
 export function Buscador({ spots, onCerrar }: { spots: ResumenSpotWeb[]; onCerrar: () => void }) {
   const [q, setQ] = useState('');
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => input.current?.focus(), []);
   const norm = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const res = useMemo(() => {
     const n = norm(q.trim());
@@ -19,24 +17,33 @@ export function Buscador({ spots, onCerrar }: { spots: ResumenSpotWeb[]; onCerra
     onCerrar();
   };
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[color:var(--vidrio-fondo-fuerte)] backdrop-blur-3xl backdrop-saturate-150" role="dialog" aria-modal="true" aria-label="Buscar spot">
-      <div className="flex items-center gap-2 px-3 pb-2 pt-[calc(10px+env(safe-area-inset-top))]">
+    <div className="aparecer fixed inset-0 z-50 flex flex-col bg-[color:var(--vidrio-fondo-fuerte)] backdrop-blur-3xl backdrop-saturate-150" role="dialog" aria-modal="true" aria-label="Buscar spot">
+      <div className="bajar flex items-center gap-2 px-3 pb-2 pt-[calc(10px+env(safe-area-inset-top))]">
         <div className="vidrio flex h-12 flex-1 items-center gap-2 rounded-full px-4">
           <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-tenue" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" />
             <path d="m20 20-4.2-4.2" />
           </svg>
+          {/* Sin foco automático (el teclado sale al tocar). type="search", autocomplete="off" y un
+              texto sin palabras como "región" o "pueblo" evitan que iOS ofrezca autorrellenar
+              contactos o direcciones. */}
           <input
-            ref={input}
+            type="search"
+            name="buscar-spot"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Escape') onCerrar();
               if (e.key === 'Enter' && res[0]) ir(res[0].id);
             }}
-            placeholder="Busca un spot, pueblo o región"
-            className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none"
-            enterKeyHint="go"
+            placeholder="Busca un spot o una playa"
+            aria-label="Buscar spot, localidad o zona"
+            className="h-full min-w-0 flex-1 appearance-none bg-transparent text-[16px] outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            enterKeyHint="search"
           />
         </div>
         <button onClick={onCerrar} className="h-12 px-2 text-[15px] font-medium text-tinta-2">Cancelar</button>

@@ -1,7 +1,9 @@
 import type { NivelConfianza } from '@core/confianza.ts';
 import { nivelDeNota } from '@core/valoracion/escala.ts';
 import type { TipoViento } from '@core/valoracion/valoracion.ts';
+import { useState } from 'react';
 import { COLOR_VIENTO, TEXTO_VIENTO, cardinal, nudos, num } from '../formato.ts';
+import { vibrar } from '../movimiento.ts';
 
 /** Índice de la escala (0–5) para una nota continua. */
 export const paso = (nota: number) => nivelDeNota(nota).valor;
@@ -97,20 +99,28 @@ export function Confianza({ nivel, motivo, conTexto = true }: { nivel: NivelConf
   );
 }
 
+/** "Lente" de cristal que se desliza hasta la opción activa (ver useIndicador). */
+export function Lente({ estilo, animar, className = '' }: { estilo: React.CSSProperties; animar: boolean; className?: string }) {
+  return <span aria-hidden="true" className={`vidrio-lente pointer-events-none absolute left-0 top-0 ${animar ? 'deslizar' : ''} ${className}`} style={estilo} />;
+}
+
 export function Estrella({ activa, onClick, nombre, clara = false }: { activa: boolean; onClick: () => void; nombre: string; clara?: boolean }) {
+  const [latido, setLatido] = useState(false);
   return (
     <button
       type="button"
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
+        vibrar();
+        if (!activa) setLatido(true);
         onClick();
       }}
       aria-pressed={activa}
       aria-label={activa ? `Quitar ${nombre} de favoritos` : `Añadir ${nombre} a favoritos`}
-      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${clara ? 'text-white' : 'text-tenue hover:bg-superficie-2 hover:text-tinta'}`}
+      className={`pulsable grid h-9 w-9 shrink-0 place-items-center rounded-full [--pulsar:0.85] ${clara ? 'text-white' : 'text-tenue hover:bg-superficie-2 hover:text-tinta'}`}
     >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className={`h-5 w-5 ${latido ? 'latido' : ''}`} onAnimationEnd={() => setLatido(false)} aria-hidden="true">
         <path
           d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"
           fill={activa ? (clara ? '#fff' : 'var(--c-marca)') : 'none'}

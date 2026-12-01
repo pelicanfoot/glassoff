@@ -4,7 +4,8 @@ import type { NombreFactor } from '@core/valoracion/valoracion.ts';
 import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
 import { BandaModelos } from '../componentes/BandaModelos.tsx';
 import { Brujula } from '../componentes/Brujula.tsx';
-import { ChipNota, Confianza, Estrella, Flecha, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
+import { ChipNota, Confianza, Estrella, Flecha, Lente, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
+import { useIndicador, vibrar } from '../movimiento.ts';
 import { GraficoDia } from '../componentes/GraficoDia.tsx';
 import { useBoya } from '../api.ts';
 import { CurvaMarea } from '../componentes/Marea.tsx';
@@ -35,6 +36,7 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
   const [fecha, setFecha] = useState(actual.fecha);
   const horasDia = useMemo(() => horas.filter((h) => h.fecha === fecha && h.hora >= 5 && h.hora <= 22), [horas, fecha]);
   const dia = dias.find((d) => d.fecha === fecha);
+  const pestanas = useIndicador<HTMLDivElement>(dias.findIndex((d) => d.fecha === fecha));
   const [sel, setSel] = useState<string | null>(null);
   const hSel = horasDia.find((h) => h.tiempo === sel) ?? horasDia.find((h) => h.tiempo === dia?.mejor?.tiempo) ?? horasDia[0];
   const escalaMax = Math.max(1.5, Math.ceil(Math.max(...horas.map((h) => h.alturaRompiente)) * 2) / 2);
@@ -112,10 +114,22 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
       </section>
 
       {/* Pestañas de días */}
-      <nav className="sticky top-[52px] z-20 mt-5 border-y border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150" aria-label="Días">
-        <div className="desliza flex gap-1 overflow-x-auto px-3 py-2">
+      <nav className="sticky top-[calc(52px+env(safe-area-inset-top))] z-20 mt-5 border-y border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150" aria-label="Días">
+        <div ref={pestanas.caja} className="desliza relative flex gap-1 overflow-x-auto overscroll-x-contain px-3 py-2">
+          <Lente estilo={pestanas.estilo} animar={pestanas.animar} className="rounded-2xl" />
           {dias.map((d) => (
-            <PestanaDia key={d.fecha} d={d} horas={horas} hoy={d.fecha === actual.fecha} activa={d.fecha === fecha} onClick={() => { setFecha(d.fecha); setSel(null); }} />
+            <PestanaDia
+              key={d.fecha}
+              d={d}
+              horas={horas}
+              hoy={d.fecha === actual.fecha}
+              activa={d.fecha === fecha}
+              onClick={() => {
+                if (d.fecha !== fecha) vibrar();
+                setFecha(d.fecha);
+                setSel(null);
+              }}
+            />
           ))}
         </div>
       </nav>
@@ -216,9 +230,10 @@ function PestanaDia({ d, horas, hoy, activa, onClick }: { d: DiaWeb; horas: Hora
   });
   return (
     <button
+      data-opcion
       onClick={onClick}
       aria-pressed={activa}
-      className={`pulsable flex w-[74px] shrink-0 flex-col gap-1.5 rounded-2xl px-2 py-1.5 text-left ${activa ? 'vidrio-lente' : ''}`}
+      className="pulsable relative flex w-[74px] shrink-0 flex-col gap-1.5 rounded-2xl px-2 py-1.5 text-left"
     >
       <span className={`text-[13px] ${activa ? 'font-bold' : 'font-medium text-tinta-2'}`}>{hoy ? 'Hoy' : diaCorto(d.fecha)}</span>
       <span className="flex gap-0.5" aria-label={tramos.map((t) => `${t.nombre}: ${t.nota === null ? 'sin dato' : nivelDeNota(t.nota).etiqueta}`).join(', ')}>

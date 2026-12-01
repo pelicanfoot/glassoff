@@ -144,7 +144,7 @@ Con `npm link` puedes usar directamente `glassoff prevision zurriola`.
 | Nivel | Altura en rompiente |
 |---|---|
 | Iniciación | 0,3–0,9 m |
-| Principiante (por defecto) | 0,5–1,3 m |
+| Principiante-intermedio (por defecto) | 0,5–1,3 m |
 | Intermedio | 0,8–1,8 m |
 | Avanzado | 1,2–2,5 m |
 | Experto | 1,8–4 m |

@@ -42,7 +42,7 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
   return (
     <a
       href={`#/spot/${f.spot.id}`}
-      className="vidrio pulsable flex min-h-[88px] overflow-hidden rounded-[22px]"
+      className="vidrio pulsable flex min-h-[88px] overflow-hidden rounded-[22px] [--pulsar:0.98]"
     >
       <span className="w-1.5 shrink-0" style={{ background: f.m ? fondoNota(f.m.nota) : 'var(--c-borde)' }} aria-hidden="true" />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-2.5 pl-3 pr-1">
@@ -143,7 +143,7 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
       <Parte spots={enRegion} ambito={region === 'todas' ? 'en la costa española' : AMBITO[region]} emitida={emitida} />
 
       <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Marca la estrella para fijar tus spots'}>
-        <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {destacados.map((s) => (
             <div key={s.id} className="w-[91%] max-w-[420px] shrink-0 snap-center lg:w-auto lg:max-w-none">
               <TarjetaGrande s={s} favorito={favoritos.esFavorito(s.id)} onFavorito={() => favoritos.alternar(s.id)} ahora={ahora} />

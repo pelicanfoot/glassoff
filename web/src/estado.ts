@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { NIVEL_POR_DEFECTO, nivelMasCercano, type IdNivel } from '@core/niveles.ts';
 
@@ -75,7 +76,8 @@ export function useRuta(): Ruta {
   const [ruta, setRuta] = useState(leerRuta);
   useEffect(() => {
     const f = () => {
-      setRuta(leerRuta());
+      // Se pinta la pantalla nueva y después se sube arriba: sin ver la anterior saltar al inicio.
+      flushSync(() => setRuta(leerRuta()));
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', f);
