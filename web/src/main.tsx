@@ -11,5 +11,5 @@ createRoot(document.getElementById('raiz')!).render(
 
 // App instalable y sin cobertura: solo en producción (en desarrollo estorbaría a la recarga en caliente).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
 }

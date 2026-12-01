@@ -4,7 +4,7 @@ Previsión de surf **personal** (no comercial) para la costa española: Galicia,
 
 La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y (fase 3) medir cuánto acierta contra boyas y sesiones reales.
 
-> Estado: **fase 4** (publicación). Glassoff se publica como web estática en Cloudflare Pages y se actualiza sola cada 3 h con GitHub Actions: no hace falta tener el Mac encendido.
+> Estado: **fase 4** (publicación). Glassoff se publica como web estática en GitHub Pages y se actualiza sola cada 3 h con GitHub Actions: no hace falta tener el Mac encendido.
 
 ## Requisitos
 
@@ -19,15 +19,15 @@ npm install
 ## Publicación (fase 4): abrirla desde cualquier sitio
 
 ```
-GitHub Actions (cada 3 h)                        Cloudflare Pages                  iPhone
+GitHub Actions (cada 3 h)                        GitHub Pages                      iPhone
   descarga previsión, boyas, verificación  ──▶   web + datos/*.json     ──▶   app instalada
   calcula y genera los datos estáticos           (estático, sin servidor)      (funciona sin cobertura)
 ```
 
-- **Sin servidor.** Cada 3 h, el workflow `.github/workflows/publicar.yml`:
+- **Todo en GitHub, sin servidor ni secretos.** Cada 3 h, el workflow `.github/workflows/publicar.yml`:
   1. compila la web;
   2. ejecuta `scripts/publicar.ts` (descarga y genera `datos/`);
-  3. despliega `dist/web` en Cloudflare Pages.
+  3. publica `dist/web` en GitHub Pages: `https://TU_USUARIO.github.io/glassoff/`.
 - **La base de datos** (histórico de boyas y verificación) se conserva entre ejecuciones en la caché de Actions. Si se pierde, la verificación vuelve a rellenar 60 días sola.
 - **Qué se publica en `datos/`:**
   - el resumen de los 100 spots para cada nivel de "Tus olas";
@@ -35,30 +35,31 @@ GitHub Actions (cada 3 h)                        Cloudflare Pages               
   - las boyas, la fiabilidad y la calibración.
 - **App instalable (PWA).** En Safari: Compartir → Añadir a pantalla de inicio. Abre a pantalla completa, con el icono "glassoff". Un *service worker* guarda la última previsión para verla sin cobertura.
 - **"Tus olas"** usa 5 niveles fijos (Iniciación… Experto), porque el resumen se precalcula para cada uno.
+- **Visibilidad**: el repositorio y la web son públicos (GitHub Pages gratuito lo exige). No contienen nada sensible: solo código y datos abiertos. La web lleva `noindex` para no salir en buscadores.
 
 ### Puesta en marcha (una vez)
 
-1. **GitHub**: crea un repositorio **privado** y sube este proyecto.
-2. **Cloudflare** (cuenta gratuita):
-   - copia el *Account ID* (panel de Cloudflare → Workers & Pages, columna derecha);
-   - crea un *API token* con la plantilla "Edit Cloudflare Workers" o con el permiso **Account → Cloudflare Pages → Edit**.
-3. En el repositorio: Settings → Secrets and variables → Actions → *New repository secret*:
-   - `CLOUDFLARE_API_TOKEN`;
-   - `CLOUDFLARE_ACCOUNT_ID`.
-4. Pestaña **Actions** → *Publicar* → *Run workflow*. La primera vez tarda unos 5 minutos porque rellena 60 días de verificación. Queda publicada en `https://glassoff.pages.dev` (si el nombre está libre).
-5. **Acceso privado** (recomendado): Cloudflare Zero Trust → Access → Applications → *Add an application* → *Self-hosted*:
-   - dominio: `glassoff.pages.dev`;
-   - política: *Allow*, con tu correo;
-   - inicio de sesión con código de un solo uso por correo.
+1. En GitHub, crea un repositorio **público** vacío llamado `glassoff`.
+2. Súbelo desde la carpeta del proyecto:
 
-   Es gratis hasta 50 usuarios.
-6. En el iPhone, abre la dirección en Safari y añádela a la pantalla de inicio.
+   ```bash
+   git remote add origin https://github.com/TU_USUARIO/glassoff.git
+   ```
 
-### Límites y costes
+   ```bash
+   git push -u origin main
+   ```
 
-- **GitHub Actions**: unos 2–4 min por ejecución; con 8 ejecuciones al día, ~500 min/mes, dentro de los 2.000 gratuitos de un repositorio privado.
-- **Open-Meteo**: ~750 llamadas por publicación, más ~1.400 una vez al día para la verificación. Está muy por debajo de 10.000/día, pero las máquinas de GitHub comparten IP: si algún día Open-Meteo responde 429, la publicación sale como "parcial" y la siguiente lo recupera.
-- **Cloudflare Pages**: plan gratuito (cada publicación sube unos 15 MB).
+3. En el repositorio: **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
+4. Pestaña **Actions** → *Publicar* → *Run workflow*. La primera vez tarda unos 5 minutos porque rellena 60 días de verificación.
+5. En el iPhone, abre `https://TU_USUARIO.github.io/glassoff/` en Safari → Compartir → **Añadir a pantalla de inicio**.
+
+### Límites
+
+- **GitHub Actions**: gratis e ilimitado en repositorios públicos (unos 2–4 min por ejecución).
+- **Tareas programadas**: en repositorios públicos, GitHub las pausa tras 60 días sin actividad. El workflow se reactiva solo en cada ejecución. Si aun así se pausara, GitHub avisa por correo y basta con pulsar *Enable workflow* en Actions.
+- **Open-Meteo**: ~750 llamadas por publicación, más ~1.400 una vez al día para la verificación. Está muy por debajo de 10.000/día, pero las máquinas de GitHub comparten IP: si algún día Open-Meteo responde 429, esa publicación sale "parcial" y la siguiente lo recupera.
+- **GitHub Pages**: cada publicación ocupa unos 15 MB, muy por debajo del límite de 1 GB del sitio.
 
 ### Desarrollo local
 

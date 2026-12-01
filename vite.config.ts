@@ -5,6 +5,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   root: 'web',
+  // Rutas relativas: la web funciona igual en la raíz de un dominio que en usuario.github.io/glassoff/.
+  base: './',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '@core': fileURLToPath(new URL('./src/core', import.meta.url)) },

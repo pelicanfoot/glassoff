@@ -1,9 +1,7 @@
 # Publica Glassoff cada 3 horas: descarga previsión, boyas y verificación, genera los datos
-# estáticos y despliega la web en Cloudflare Pages. No hay servidor que mantener.
+# estáticos y despliega la web en GitHub Pages. No hay servidor que mantener ni secretos.
 #
-# Secretos necesarios (Settings → Secrets and variables → Actions):
-#   CLOUDFLARE_API_TOKEN   token con permiso "Cloudflare Pages: Edit"
-#   CLOUDFLARE_ACCOUNT_ID  identificador de la cuenta de Cloudflare
+# Requisito (una vez): Settings → Pages → Build and deployment → Source: "GitHub Actions".
 name: Publicar
 
 on:
@@ -17,11 +15,17 @@ concurrency:
 
 permissions:
   contents: read
+  pages: write # desplegar en GitHub Pages
+  id-token: write # requerido por deploy-pages
+  actions: write # mantener activo el workflow programado (ver último paso)
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -57,11 +61,22 @@ jobs:
           path: data/glassoff.sqlite*
           key: glassoff-db-${{ github.run_id }}
 
-      - name: Desplegar en Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Preparar la web para Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # La primera vez crea el proyecto "glassoff" en Pages (si ya existe, sigue).
-          preCommands: npx wrangler pages project create glassoff --production-branch=main || true
-          command: pages deploy dist/web --project-name=glassoff --branch=main --commit-dirty=true
+          path: dist/web
+
+      - name: Desplegar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4
+
+      # En repositorios públicos, GitHub desactiva los workflows programados tras 60 días sin
+      # actividad en el repositorio. Volver a "activarlo" por la API en cada ejecución reinicia
+      # ese plazo sin crear commits. Si aun así se pausara, GitHub avisa por correo y basta con
+      # pulsar "Enable workflow" en la pestaña Actions.
+      - name: Mantener activo el workflow programado
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/publicar.yml/enable"
