@@ -208,7 +208,7 @@ export function Mapa({
           <button
             key={v}
             onClick={() => ir(v)}
-            className="rounded-lg bg-superficie/90 px-2.5 py-1 text-[12px] font-medium text-tinta shadow-sm ring-1 ring-borde backdrop-blur hover:bg-superficie"
+            className="vidrio pulsable rounded-full px-3 py-1.5 text-[12px] font-semibold text-tinta"
           >
             {v === 'peninsula' ? 'Península y Baleares' : 'Canarias'}
           </button>

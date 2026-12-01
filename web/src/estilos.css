@@ -119,143 +119,10 @@ body {
 }
 
 /*
- * Paletas (se eligen en Ajustes → Colores). Cada paleta define todos sus valores
- * en claro y oscuro, así las muestras de Ajustes se ven bien aunque haya otra activa.
- * Todas las escalas son de un solo tono y están validadas (orden, separación entre pasos
- * y contraste) en claro y en oscuro. Se descartan las cálidas (naranja, coral): chocan con
- * los colores reservados del viento (ámbar = cruzado, rojo = de mar).
+ * Blanco y negro (la paleta de Glassoff): interfaz en blanco y negro; el único color es el de
+ * la nota (escala de un solo tono azul, validada para orden, contraste y daltonismo en claro y
+ * oscuro). El viento usa verde/ámbar/rojo apagados, siempre acompañados de texto.
  */
-[data-paleta='mar'] {
-  --c-fondo: #f3f6f8;
-  --c-superficie: #ffffff;
-  --c-superficie-2: #f8fafb;
-  --c-tinta: #0e1b24;
-  --c-tinta-2: #3d4f5c;
-  --c-tenue: #667885;
-  --c-borde: #dce3e8;
-  --c-noche: rgb(14 27 36 / 0.05);
-  --c-marca: #00688f;
-  --n0: #95aeb6; --n1: #539ab2; --n2: #1a81a1; --n3: #00688f; --n4: #004e7b; --n5: #003568;
-  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
-}
-[data-tema='oscuro'][data-paleta='mar'],
-[data-tema='oscuro'] [data-paleta='mar'] {
-  --c-fondo: #0b1218;
-  --c-superficie: #121c25;
-  --c-superficie-2: #0f1720;
-  --c-tinta: #e6eef2;
-  --c-tinta-2: #b5c3cc;
-  --c-tenue: #8597a3;
-  --c-borde: #23313c;
-  --c-noche: rgb(0 0 0 / 0.25);
-  --c-marca: #43b1db;
-  --n0: #40575e; --n1: #2e768d; --n2: #3494b4; --n3: #43b1db; --n4: #57cfff; --n5: #6feeff;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0b1218; --n3-t: #0b1218; --n4-t: #0b1218; --n5-t: #0b1218;
-}
-[data-paleta='turquesa'] {
-  --c-fondo: #f3f6f8;
-  --c-superficie: #ffffff;
-  --c-superficie-2: #f8fafb;
-  --c-tinta: #0e1b24;
-  --c-tinta-2: #3d4f5c;
-  --c-tenue: #667885;
-  --c-borde: #dce3e8;
-  --c-noche: rgb(14 27 36 / 0.05);
-  --c-marca: #006e6a;
-  --n0: #95b0ac; --n1: #599d96; --n2: #258680; --n3: #006e6a; --n4: #005655; --n5: #003f42;
-  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
-}
-[data-tema='oscuro'][data-paleta='turquesa'],
-[data-tema='oscuro'] [data-paleta='turquesa'] {
-  --c-fondo: #0b1218;
-  --c-superficie: #121c25;
-  --c-superficie-2: #0f1720;
-  --c-tinta: #e6eef2;
-  --c-tinta-2: #b5c3cc;
-  --c-tenue: #8597a3;
-  --c-borde: #23313c;
-  --c-noche: rgb(0 0 0 / 0.25);
-  --c-marca: #49b7b2;
-  --n0: #405855; --n1: #357a73; --n2: #3c9892; --n3: #49b7b2; --n4: #59d7d4; --n5: #6cf7f7;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0b1218; --n3-t: #0b1218; --n4-t: #0b1218; --n5-t: #0b1218;
-}
-[data-paleta='indigo'] {
-  --c-fondo: #f4f4f8;
-  --c-superficie: #ffffff;
-  --c-superficie-2: #f8f8fb;
-  --c-tinta: #0e1b24;
-  --c-tinta-2: #3d4f5c;
-  --c-tenue: #667885;
-  --c-borde: #dfdfea;
-  --c-noche: rgb(14 27 36 / 0.05);
-  --c-marca: #54519f;
-  --n0: #a4a8bd; --n1: #8489c1; --n2: #6b6db2; --n3: #54519f; --n4: #40348a; --n5: #2f1475;
-  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
-}
-[data-tema='oscuro'][data-paleta='indigo'],
-[data-tema='oscuro'] [data-paleta='indigo'] {
-  --c-fondo: #0e0f17;
-  --c-superficie: #161826;
-  --c-superficie-2: #12131e;
-  --c-tinta: #e6eef2;
-  --c-tinta-2: #b5c3cc;
-  --c-tenue: #8597a3;
-  --c-borde: #282a3d;
-  --c-noche: rgb(0 0 0 / 0.25);
-  --c-marca: #9999ee;
-  --n0: #4e5163; --n1: #62679c; --n2: #7c7fc6; --n3: #9999ee; --n4: #b6b3ff; --n5: #d6ceff;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0e0f17; --n3-t: #0e0f17; --n4-t: #0e0f17; --n5-t: #0e0f17;
-}
-[data-paleta='arena'] {
-  --c-marca: #00688f;
-  --c-fondo: #f5efe4;
-  --c-superficie: #fffcf6;
-  --c-superficie-2: #faf5ec;
-  --c-tinta: #22190f;
-  --c-tinta-2: #4f4336;
-  --c-tenue: #7a6c5c;
-  --c-borde: #e6dac7;
-  --c-noche: rgb(34 25 15 / 0.05);
-  --n0: #95aeb6; --n1: #539ab2; --n2: #1a81a1; --n3: #00688f; --n4: #004e7b; --n5: #003568;
-  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
-}
-[data-tema='oscuro'][data-paleta='arena'],
-[data-tema='oscuro'] [data-paleta='arena'] {
-  --c-marca: #43b1db;
-  --c-fondo: #14100c;
-  --c-superficie: #1e1812;
-  --c-superficie-2: #19140f;
-  --c-tinta: #f2eadf;
-  --c-tinta-2: #cdbfae;
-  --c-tenue: #9b8c7a;
-  --c-borde: #352b20;
-  --c-noche: rgb(0 0 0 / 0.25);
-  --n0: #40575e; --n1: #2e768d; --n2: #3494b4; --n3: #43b1db; --n4: #57cfff; --n5: #6feeff;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #14100c; --n3-t: #14100c; --n4-t: #14100c; --n5-t: #14100c;
-}
-
-/* Clásica: tinta y papel con un azul marino sobrio. Dirección "premium y atemporal". */
-[data-paleta='clasica'] {
-  --c-marca: #1f3a5f;
-  --c-fondo: #f6f4ef; --c-superficie: #fffefb; --c-superficie-2: #f1eee7;
-  --c-tinta: #141414; --c-tinta-2: #4a4843; --c-tenue: #827e77; --c-borde: #e3dfd6;
-  --c-noche: rgb(20 20 20 / 0.04);
-  --v-bien: #3d7448; --v-medio: #8a6214; --v-mal: #a2412b;
-  --n0: #a3abb8; --n1: #7a8faf; --n2: #5b739a; --n3: #3e5783; --n4: #233d6c; --n5: #0a2354;
-  --n0-t: #141414; --n1-t: #141414; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
-}
-[data-tema='oscuro'][data-paleta='clasica'],
-[data-tema='oscuro'] [data-paleta='clasica'] {
-  --c-marca: #a9bfdc;
-  --c-fondo: #0e0e0d; --c-superficie: #171716; --c-superficie-2: #131312;
-  --c-tinta: #eeeae2; --c-tinta-2: #c4bfb5; --c-tenue: #8d887f; --c-borde: #2a2926;
-  --c-noche: rgb(0 0 0 / 0.3);
-  --v-bien: #86c094; --v-medio: #d9b46c; --v-mal: #e48d76;
-  --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0e0e0d; --n3-t: #0e0e0d; --n4-t: #0e0e0d; --n5-t: #0e0e0d;
-}
-
-/* Blanco y negro: interfaz en blanco/negro puro; el único color es el de la nota. */
 [data-paleta='bn'] {
   --c-marca: #000000;
   --c-fondo: #ffffff; --c-superficie: #ffffff; --c-superficie-2: #f5f5f5;
@@ -268,8 +135,7 @@ body {
 [data-tema='oscuro'][data-paleta='bn'],
 [data-tema='oscuro'] [data-paleta='bn'] {
   --c-marca: #ffffff;
-  --c-fondo: #000000; --c-superficie: #0d0d0d; --c-superficie-2: #161616;
-  --c-tinta: #ffffff; --c-tinta-2: #cfcfcf; --c-tenue: #8c8c8c; --c-borde: #262626;
+  --c-fondo: #101113; --c-superficie: #1c1d21; --c-superficie-2: #27292e; --c-tinta: #ffffff; --c-tinta-2: #d0d1d4; --c-tenue: #8e9096; --c-borde: #2d2f34;
   --c-noche: rgb(255 255 255 / 0.05);
   --v-bien: #7fc48f; --v-medio: #dcb56a; --v-mal: #ec8d75;
   --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
@@ -283,4 +149,109 @@ body {
 }
 [data-tema='oscuro'] {
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+}
+
+/* ------------------------------------------------------------------------
+ * Liquid glass: material de cristal translúcido con desenfoque, borde
+ * especular y sombra suave, sobre un fondo ambiental con luz marina difusa.
+ * ---------------------------------------------------------------------- */
+:root {
+  --vidrio-fondo: rgb(255 255 255 / 0.58);
+  --vidrio-fondo-fuerte: rgb(255 255 255 / 0.72);
+  --vidrio-borde: rgb(255 255 255 / 0.75);
+  --vidrio-brillo: rgb(255 255 255 / 0.95);
+  --vidrio-sombra: 0 12px 32px -12px rgb(16 30 45 / 0.28), 0 2px 6px -2px rgb(16 30 45 / 0.12);
+  --vidrio-lente: rgb(0 0 0 / 0.07);
+  --vidrio-reflejo: rgb(255 255 255 / 0.32);
+  --ambiente:
+    radial-gradient(55% 38% at 12% 0%, rgb(120 180 215 / 0.45), transparent 70%),
+    radial-gradient(45% 32% at 95% 22%, rgb(150 200 205 / 0.40), transparent 70%),
+    radial-gradient(70% 45% at 40% 100%, rgb(165 190 220 / 0.40), transparent 70%),
+    #eef1f4;
+}
+[data-tema='oscuro'] {
+  --vidrio-fondo: rgb(38 40 46 / 0.48);
+  --vidrio-fondo-fuerte: rgb(32 34 40 / 0.66);
+  --vidrio-borde: rgb(255 255 255 / 0.13);
+  --vidrio-brillo: rgb(255 255 255 / 0.24);
+  --vidrio-sombra: 0 14px 36px -12px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.35);
+  --vidrio-lente: rgb(255 255 255 / 0.16);
+  --vidrio-reflejo: rgb(255 255 255 / 0.09);
+  --ambiente:
+    radial-gradient(55% 38% at 10% 0%, rgb(40 95 130 / 0.55), transparent 70%),
+    radial-gradient(45% 32% at 95% 25%, rgb(25 85 95 / 0.45), transparent 70%),
+    radial-gradient(70% 45% at 45% 100%, rgb(35 55 95 / 0.55), transparent 70%),
+    #0b0c0f;
+}
+
+/* Fondo ambiental fijo: da al cristal algo que refractar sin colorear la interfaz. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ambiente);
+  pointer-events: none;
+}
+html {
+  background: #0b0c0f;
+}
+html:not([data-tema='oscuro']) {
+  background: #eef1f4;
+}
+body {
+  background: transparent;
+}
+
+@utility vidrio {
+  position: relative;
+  isolation: isolate;
+  background: var(--vidrio-fondo);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid var(--vidrio-borde);
+  box-shadow: inset 0 1px 0 var(--vidrio-brillo), inset 0 -1px 0 rgb(0 0 0 / 0.04), var(--vidrio-sombra);
+  &::before {
+    /* Reflejo especular: luz que entra por la esquina superior izquierda. */
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(140deg, var(--vidrio-reflejo) 0%, transparent 38%, transparent 70%, color-mix(in srgb, var(--vidrio-reflejo) 40%, transparent) 100%);
+  }
+}
+@utility vidrio-fuerte {
+  background: var(--vidrio-fondo-fuerte);
+}
+/* "Lente": la pastilla clara que marca la pestaña activa dentro de una barra de cristal. */
+@utility vidrio-lente {
+  background: var(--vidrio-lente);
+  box-shadow: inset 0 1px 0 var(--vidrio-brillo), inset 0 0 0 1px var(--vidrio-borde);
+}
+/* Cristal oscuro para controles sobre fotos (siempre legible, sea cual sea el tema). */
+@utility vidrio-foto {
+  background: rgb(20 22 26 / 0.38);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 4px 14px -4px rgb(0 0 0 / 0.4);
+  color: #fff;
+}
+
+/* Respuesta táctil suave. */
+@utility pulsable {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1.2), background-color 180ms ease;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio, .vidrio-foto {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--c-superficie);
+  }
 }

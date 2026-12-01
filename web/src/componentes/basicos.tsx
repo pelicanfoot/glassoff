@@ -97,7 +97,7 @@ export function Confianza({ nivel, motivo, conTexto = true }: { nivel: NivelConf
   );
 }
 
-export function Estrella({ activa, onClick, nombre }: { activa: boolean; onClick: () => void; nombre: string }) {
+export function Estrella({ activa, onClick, nombre, clara = false }: { activa: boolean; onClick: () => void; nombre: string; clara?: boolean }) {
   return (
     <button
       type="button"
@@ -108,13 +108,13 @@ export function Estrella({ activa, onClick, nombre }: { activa: boolean; onClick
       }}
       aria-pressed={activa}
       aria-label={activa ? `Quitar ${nombre} de favoritos` : `Añadir ${nombre} a favoritos`}
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-tenue hover:bg-superficie-2 hover:text-tinta"
+      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${clara ? 'text-white' : 'text-tenue hover:bg-superficie-2 hover:text-tinta'}`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
         <path
           d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"
-          fill={activa ? 'var(--c-marca)' : 'none'}
-          stroke={activa ? 'var(--c-marca)' : 'currentColor'}
+          fill={activa ? (clara ? '#fff' : 'var(--c-marca)') : 'none'}
+          stroke={activa ? (clara ? '#fff' : 'var(--c-marca)') : 'currentColor'}
           strokeWidth="1.6"
           strokeLinejoin="round"
         />
@@ -125,7 +125,7 @@ export function Estrella({ activa, onClick, nombre }: { activa: boolean; onClick
 
 export function Tarjeta({ titulo, extra, children, className = '' }: { titulo?: string; extra?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`min-w-0 rounded-xl border border-borde bg-superficie p-4 ${className}`}>
+    <section className={`vidrio min-w-0 rounded-[28px] p-4 ${className}`}>
       {(titulo || extra) && (
         <header className="mb-3 flex items-baseline justify-between gap-3">
           {titulo && <h2 className="text-[13px] font-semibold uppercase tracking-wide text-tenue">{titulo}</h2>}

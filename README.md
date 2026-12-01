@@ -77,9 +77,11 @@ npm run glassoff -- verificacion            # 60 días (~3 min por el límite po
 
 El servidor lo mantiene al día solo: los últimos 3 días, cada 6 h.
 
-### 2. Tus sesiones
+### 2. Tus sesiones (oculto en la interfaz)
 
-- Después de surfear, registras "cómo estuvo de verdad": nota 0–5, tamaño con referencia corporal, viento y comentario. Se hace desde Fiabilidad o desde la página del spot.
+> De momento la web no muestra el registro de sesiones. La API (`/api/sesiones`) y su lógica siguen disponibles por si se recupera; el formulario está en el historial de git (commit de la fase 3).
+
+- Registro de "cómo estuvo de verdad": nota 0–5, tamaño con referencia corporal, viento y comentario.
 - Cada sesión se compara con **la previsión publicada antes** de que empezara.
 - Resumen:
   - si Glassoff es optimista o pesimista;

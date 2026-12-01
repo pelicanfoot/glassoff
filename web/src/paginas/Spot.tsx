@@ -1,15 +1,14 @@
 import { useMemo, useState } from 'react';
 import type { DiaWeb, HoraWeb, PrevisionSpotWeb } from '@core/web.ts';
 import type { NombreFactor } from '@core/valoracion/valoracion.ts';
-import { nivelDeNota } from '@core/valoracion/escala.ts';
+import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
 import { BandaModelos } from '../componentes/BandaModelos.tsx';
 import { Brujula } from '../componentes/Brujula.tsx';
 import { ChipNota, Confianza, Estrella, Flecha, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
 import { GraficoDia } from '../componentes/GraficoDia.tsx';
 import { useBoya } from '../api.ts';
-import { FormSesion } from '../componentes/FormSesion.tsx';
-import type { PerfilUsuario } from '../estado.ts';
 import { CurvaMarea } from '../componentes/Marea.tsx';
+import { FotoAerea } from '../componentes/FotoAerea.tsx';
 import { NOMBRE_REGION, cardinal, diaCorto, diaLargo, hh, horaLocal, nombreModelo, num, referenciaCorporal, textoRango } from '../formato.ts';
 
 const NOMBRE_FACTOR: Record<NombreFactor, string> = {
@@ -28,9 +27,7 @@ const TRAMOS: Array<[string, number, number]> = [
   ['tarde', 16, 21],
 ];
 
-export function Spot({ prev, ahora, favorito, onFavorito, perfil }: { prev: PrevisionSpotWeb; ahora: number; favorito: boolean; onFavorito: () => void; perfil: PerfilUsuario }) {
-  const [registrando, setRegistrando] = useState(false);
-  const [registrada, setRegistrada] = useState(false);
+export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpotWeb; ahora: number; favorito: boolean; onFavorito: () => void }) {
   const { spot, horas } = prev;
   const iAhora = Math.max(0, horas.findLastIndex((h) => Date.parse(h.tiempo) <= ahora));
   const actual = horas[iAhora]!;
@@ -45,25 +42,29 @@ export function Spot({ prev, ahora, favorito, onFavorito, perfil }: { prev: Prev
 
   return (
     <div className="mx-auto max-w-3xl pb-6">
-      {/* Cabecera del spot */}
-      <div className="flex items-center gap-1 px-2 pt-3">
-        <a href="#/" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-tinta-2 hover:bg-superficie" aria-label="Volver">
-          <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </a>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
-          <p className="truncate text-[13px] text-tenue">{spot.localidad} · {NOMBRE_REGION[spot.region]}</p>
+      {/* Cabecera del spot: foto aérea */}
+      <div className="px-4 pt-3">
+        <div className="overflow-hidden rounded-3xl ring-1 ring-borde">
+          <FotoAerea lat={spot.playa.lat} lon={spot.playa.lon} alto={210}>
+            <a href="#/" className="vidrio-foto pulsable absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full" aria-label="Volver">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a>
+            <span className="vidrio-foto absolute right-3 top-3 rounded-full">
+              <Estrella activa={favorito} onClick={onFavorito} nombre={spot.nombre} clara />
+            </span>
+          </FotoAerea>
         </div>
-        <Estrella activa={favorito} onClick={onFavorito} nombre={spot.nombre} />
+        <h1 className="mt-3 truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
+        <p className="truncate text-[13.5px] text-tenue">{spot.localidad} · {NOMBRE_REGION[spot.region]}</p>
       </div>
 
       {/* Ahora */}
       <section className="mt-3 px-4" aria-labelledby="ahora">
-        <div className="overflow-hidden rounded-xl border border-borde bg-superficie">
+        <div className="vidrio overflow-hidden rounded-[28px]">
           <div className="flex items-center justify-between px-4 py-2.5" style={{ background: fondoNota(actual.nota), color: textoNota(actual.nota) }}>
             <span id="ahora" className="text-[13px] font-semibold uppercase tracking-wide opacity-90">Ahora · {hh(actual.hora)}</span>
             <span className="text-[15px] font-bold">
-              {num(actual.nota)} · {nivelDeNota(actual.nota).etiqueta}
+              {num(actual.nota)} · {etiquetaNota(actual.nota, actual.limitante, actual.alturaRompiente)}
             </span>
           </div>
           <div className="px-4 pb-4 pt-3">
@@ -111,7 +112,7 @@ export function Spot({ prev, ahora, favorito, onFavorito, perfil }: { prev: Prev
       </section>
 
       {/* Pestañas de días */}
-      <nav className="sticky top-[52px] z-20 mt-5 border-y border-borde bg-fondo/95 backdrop-blur" aria-label="Días">
+      <nav className="sticky top-[52px] z-20 mt-5 border-y border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150" aria-label="Días">
         <div className="desliza flex gap-1 overflow-x-auto px-3 py-2">
           {dias.map((d) => (
             <PestanaDia key={d.fecha} d={d} horas={horas} hoy={d.fecha === actual.fecha} activa={d.fecha === fecha} onClick={() => { setFecha(d.fecha); setSel(null); }} />
@@ -197,25 +198,6 @@ export function Spot({ prev, ahora, favorito, onFavorito, perfil }: { prev: Prev
           </Tarjeta>
         </div>
 
-        <div className="rounded-xl border border-dashed border-borde p-4 text-center">
-          <p className="text-[14px] text-tinta-2">{registrada ? 'Sesión guardada. La verás comparada en Fiabilidad.' : '¿Has surfeado aquí? Apunta cómo estuvo de verdad para calibrar Glassoff.'}</p>
-          <button onClick={() => setRegistrando(true)} className="mt-2 h-10 rounded-full bg-tinta px-5 text-[14px] font-semibold text-fondo">
-            Registrar sesión
-          </button>
-        </div>
-        {registrando && (
-          <FormSesion
-            spots={[{ id: spot.id, nombre: spot.nombre, zonaHoraria: spot.zonaHoraria }]}
-            spotInicial={spot.id}
-            perfil={perfil}
-            onCerrar={() => setRegistrando(false)}
-            onGuardada={() => {
-              setRegistrando(false);
-              setRegistrada(true);
-            }}
-          />
-        )}
-
         <div className="space-y-1 text-[12px] text-tenue">
           {prev.avisos.map((a) => (
             <p key={a}>⚠ {a}</p>
@@ -236,7 +218,7 @@ function PestanaDia({ d, horas, hoy, activa, onClick }: { d: DiaWeb; horas: Hora
     <button
       onClick={onClick}
       aria-pressed={activa}
-      className={`flex w-[74px] shrink-0 flex-col gap-1.5 rounded-xl px-2 py-1.5 text-left ${activa ? 'bg-superficie ring-1 ring-tinta' : 'hover:bg-superficie'}`}
+      className={`pulsable flex w-[74px] shrink-0 flex-col gap-1.5 rounded-2xl px-2 py-1.5 text-left ${activa ? 'vidrio-lente' : ''}`}
     >
       <span className={`text-[13px] ${activa ? 'font-bold' : 'font-medium text-tinta-2'}`}>{hoy ? 'Hoy' : diaCorto(d.fecha)}</span>
       <span className="flex gap-0.5" aria-label={tramos.map((t) => `${t.nombre}: ${t.nota === null ? 'sin dato' : nivelDeNota(t.nota).etiqueta}`).join(', ')}>
@@ -255,7 +237,7 @@ function LecturaHora({ h }: { h: HoraWeb }) {
       <ChipNota nota={h.nota} tam="lg" />
       <div className="min-w-0 flex-1">
         <div className="text-[15px] font-semibold">
-          {hh(h.hora)} · {textoRango(h.alturaRompiente, h.alturaRompiente)} m · {nivelDeNota(h.nota).etiqueta}
+          {hh(h.hora)} · {textoRango(h.alturaRompiente, h.alturaRompiente)} m · {etiquetaNota(h.nota, h.limitante, h.alturaRompiente)}
         </div>
         <div className="flex flex-wrap items-center gap-x-3 text-[12.5px] text-tinta-2">
           <span>{referenciaCorporal(h.alturaRompiente)}</span>

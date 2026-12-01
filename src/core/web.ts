@@ -26,6 +26,7 @@ export interface MomentoWeb {
   alturaRompiente: number;
   viento: { velocidad: number; direccion: number; tipo: TipoViento } | null;
   confianza: NivelConfianza;
+  limitante: NombreFactor | null;
 }
 
 export interface DiaWeb {
@@ -49,6 +50,56 @@ export interface ResumenSpotWeb {
   proximas: MomentoWeb | null;
   hoy: DiaWeb | null;
   manana: DiaWeb | null;
+  zonaHoraria: Spot['zonaHoraria'];
+  /** Temperatura del agua ahora (°C). */
+  agua: number | null;
+  /** Próxima pleamar o bajamar (solo donde hay marea significativa). */
+  proximaMarea: { tipo: 'pleamar' | 'bajamar'; tiempo: string } | null;
+  /** Hoy y los 4 días siguientes, con tres tramos (mañana, mediodía, tarde). */
+  dias: DiaTramosWeb[];
+}
+
+export interface TramoWeb {
+  /** Mejor nota de las horas de luz del tramo (null si no hay horas de luz). */
+  nota: number | null;
+  /** Viento a mitad del tramo: dirección de procedencia y tipo. */
+  vientoDireccion: number | null;
+  vientoTipo: TipoViento | null;
+}
+
+export interface DiaTramosWeb {
+  fecha: string;
+  alturaMin: number | null;
+  alturaMax: number | null;
+  nota: number | null;
+  tramos: [TramoWeb, TramoWeb, TramoWeb];
+}
+
+/** Tramos del día (hora local): mañana 6–11, mediodía 11–16, tarde 16–21. */
+export const TRAMOS_DIA: ReadonlyArray<readonly [string, number, number]> = [
+  ['mañana', 6, 11],
+  ['mediodía', 11, 16],
+  ['tarde', 16, 21],
+];
+
+export function diasConTramos(p: Prevision, desdeFecha: string, n: number): DiaTramosWeb[] {
+  return p.dias
+    .filter((d) => d.fecha >= desdeFecha)
+    .slice(0, n)
+    .map((d) => {
+      const horasDia = p.horas.filter((h) => h.local.fecha === d.fecha);
+      const tramos = TRAMOS_DIA.map(([, a, b]) => {
+        const hs = horasDia.filter((h) => h.local.hora >= a && h.local.hora < b);
+        const luz = hs.filter((h) => h.esDeDia);
+        const medio = hs.find((h) => h.local.hora === Math.floor((a + b) / 2)) ?? hs[0];
+        return {
+          nota: luz.length ? Math.max(...luz.map((h) => h.valoracion.nota)) : null,
+          vientoDireccion: medio?.viento ? Math.round(medio.viento.direccion) : null,
+          vientoTipo: medio?.valoracion.viento?.tipo ?? null,
+        };
+      }) as [TramoWeb, TramoWeb, TramoWeb];
+      return { fecha: d.fecha, alturaMin: d.alturaMin, alturaMax: d.alturaMax, nota: d.mejor?.valoracion.nota ?? null, tramos };
+    });
 }
 
 export interface HoraWeb {
@@ -97,6 +148,7 @@ export function momento(h: HoraPrevision | null | undefined): MomentoWeb | null 
       ? { velocidad: Math.round(h.viento.velocidad), direccion: Math.round(h.viento.direccion), tipo: h.valoracion.viento.tipo }
       : null,
     confianza: h.confianza.nivel,
+    limitante: h.valoracion.limitante,
   };
 }
 
@@ -132,6 +184,16 @@ export function resumenSpot(spot: Spot, p: Prevision, ahora: Date): ResumenSpotW
     proximas: momento(proximas),
     hoy: i >= 0 ? dia(p.dias[i]) : null,
     manana: i >= 0 ? dia(p.dias[i + 1]) : null,
+    zonaHoraria: spot.zonaHoraria,
+    agua: (() => {
+      const a = horaActual(p, ahora)?.temperaturaAgua;
+      return a === null || a === undefined ? null : Math.round(a * 10) / 10;
+    })(),
+    proximaMarea: (() => {
+      const m = p.mareas.find((x) => Date.parse(x.tiempo) > ahora.getTime());
+      return m ? { tipo: m.tipo, tiempo: m.tiempo } : null;
+    })(),
+    dias: hoyFecha ? diasConTramos(p, hoyFecha, 5) : [],
   };
 }
 

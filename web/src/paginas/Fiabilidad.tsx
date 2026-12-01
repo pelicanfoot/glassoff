@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
-import { REFERENCIAS_TAMANO } from '@core/sesiones.ts';
 import { REGIONES } from '@core/spots.ts';
-import { borrarSesion, useCalibracion, useFiabilidad, useSesiones, type MetricaWeb, type RespuestaCalibracion, type RespuestaFiabilidad, type SesionWeb } from '../api.ts';
-import { ChipNota, Tarjeta } from '../componentes/basicos.tsx';
-import { FormSesion, type SpotOpcion } from '../componentes/FormSesion.tsx';
+import { useCalibracion, useFiabilidad, type MetricaWeb, type RespuestaCalibracion, type RespuestaFiabilidad } from '../api.ts';
+import { Tarjeta } from '../componentes/basicos.tsx';
 import { useAncho } from '../componentes/GraficoDia.tsx';
 import type { PerfilUsuario } from '../estado.ts';
-import { NOMBRE_REGION, diaLargo, horaLocal, num } from '../formato.ts';
+import { NOMBRE_REGION, diaLargo, num } from '../formato.ts';
 import { NOMBRE_CORTO } from './Inicio.tsx';
 
 type Variable = 'altura' | 'periodo' | 'viento' | 'direccion';
@@ -49,129 +47,25 @@ const NOMBRES: Record<string, string> = {
   dmi_harmonie_arome_europe: 'HARMONIE (DMI)',
 };
 
-export function Fiabilidad({ perfil, spots }: { perfil: PerfilUsuario; spots: SpotOpcion[] }) {
+export function Fiabilidad({ perfil }: { perfil: PerfilUsuario }) {
   const fiab = useFiabilidad();
-  const ses = useSesiones(perfil);
   const cal = useCalibracion(perfil);
-  const [formAbierto, setFormAbierto] = useState(false);
 
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-5">
       <div>
+        <a href="#/ajustes" className="pulsable -ml-1 mb-1 inline-flex items-center gap-1 text-[14px] font-medium text-tenue">
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Ajustes
+        </a>
         <h1 className="text-[30px] font-bold tracking-[-0.03em]">Fiabilidad</h1>
-        <p className="mt-1 text-[14px] text-tinta-2">Cuánto acierta Glassoff: contra lo que miden las boyas y contra tus sesiones.</p>
+        <p className="mt-1 text-[14px] text-tinta-2">Cuánto aciertan los modelos frente a lo que miden las boyas de Puertos del Estado.</p>
       </div>
-
-      <Tarjeta
-        titulo="Tus sesiones"
-        extra={
-          <button onClick={() => setFormAbierto(true)} className="h-9 rounded-full bg-tinta px-4 text-[13px] font-semibold text-fondo">
-            + Registrar
-          </button>
-        }
-      >
-        {ses.datos ? <Sesiones datos={ses.datos} spots={spots} onCambio={ses.recargar} /> : <p className="text-[14px] text-tenue">{ses.error ?? 'Cargando…'}</p>}
-      </Tarjeta>
 
       {fiab.datos ? <Modelos datos={fiab.datos} /> : <Tarjeta titulo="Modelos frente a boyas"><p className="text-[14px] text-tenue">{fiab.error ?? 'Calculando…'}</p></Tarjeta>}
 
       {cal.datos && <Calibracion datos={cal.datos} />}
-
-      {formAbierto && (
-        <FormSesion
-          spots={spots}
-          perfil={perfil}
-          onCerrar={() => setFormAbierto(false)}
-          onGuardada={() => {
-            setFormAbierto(false);
-            ses.recargar();
-          }}
-        />
-      )}
     </div>
-  );
-}
-
-function Sesiones({ datos, spots, onCambio }: { datos: NonNullable<ReturnType<typeof useSesiones>['datos']>; spots: SpotOpcion[]; onCambio: () => void }) {
-  const { resumen: r, sesiones } = datos;
-  const nombre = (id: string) => spots.find((s) => s.id === id)?.nombre ?? id;
-  if (sesiones.length === 0) {
-    return (
-      <p className="text-[14px] text-tinta-2">
-        Aún no has registrado sesiones. Después de surfear, apunta cómo estuvo de verdad: Glassoff lo comparará con lo que preveía y sabremos si es optimista o pesimista en tus spots.
-      </p>
-    );
-  }
-  const frases: string[] = [];
-  if (r.sesgoNota !== null && r.comparables >= 1) {
-    frases.push(
-      Math.abs(r.sesgoNota) < 0.3
-        ? `La nota acierta: error medio ±${num(r.maeNota)} puntos.`
-        : `Glassoff es ${r.sesgoNota > 0 ? 'optimista' : 'pesimista'}: ${r.sesgoNota > 0 ? '+' : '−'}${num(Math.abs(r.sesgoNota))} puntos de media.`,
-    );
-  }
-  if (r.ratioAltura !== null) {
-    const d = Math.round((r.ratioAltura - 1) * 100);
-    frases.push(Math.abs(d) < 10 ? 'El tamaño previsto en rompiente coincide con lo que viste.' : `Las olas fueron un ${Math.abs(d)} % ${d > 0 ? 'más grandes' : 'más pequeñas'} de lo previsto.`);
-  }
-  if (r.aciertoViento !== null) frases.push(`El tipo de viento (terral, cruzado, de mar) acertó en el ${Math.round(r.aciertoViento * 100)} % de las sesiones.`);
-
-  return (
-    <div>
-      <p className="text-[13px] text-tenue">
-        {r.n} {r.n === 1 ? 'sesión' : 'sesiones'}
-        {r.comparables < r.n ? ` · ${r.comparables} con previsión guardada para comparar` : ''}
-        {r.comparables < 10 ? ' · con menos de 10 todavía es pronto para sacar conclusiones' : ''}
-      </p>
-      {frases.length > 0 && (
-        <ul className="mt-2 space-y-1 text-[14.5px] font-medium">
-          {frases.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      )}
-      <ul className="mt-3 divide-y divide-borde">
-        {sesiones.slice(0, 20).map((s) => (
-          <FilaSesion key={s.id} s={s} nombre={nombre(s.spotId)} zona={spots.find((x) => x.id === s.spotId)?.zonaHoraria ?? 'Europe/Madrid'} onBorrada={onCambio} />
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function FilaSesion({ s, nombre, zona, onBorrada }: { s: SesionWeb; nombre: string; zona: string; onBorrada: () => void }) {
-  const tam = REFERENCIAS_TAMANO.find((r) => r.id === s.tamano)?.texto ?? s.tamano;
-  return (
-    <li className="flex items-center gap-3 py-2.5">
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-[14.5px] font-semibold">{nombre}</div>
-        <div className="text-[12.5px] text-tenue">
-          {diaLargo(new Date(s.inicio).toLocaleDateString('en-CA', { timeZone: zona }))} · {horaLocal(s.inicio, zona)} · {tam.toLowerCase()}
-        </div>
-      </div>
-      <div className="flex items-center gap-1.5 text-[11px] text-tenue">
-        <span className="flex flex-col items-center gap-0.5">
-          <ChipNota nota={s.notaReal} tam="sm" />
-          real
-        </span>
-        <span className="flex flex-col items-center gap-0.5">
-          {s.previsto ? <ChipNota nota={s.previsto.nota} tam="sm" /> : <span className="grid h-6 min-w-8 place-items-center rounded-md ring-1 ring-borde">–</span>}
-          previsto
-        </span>
-      </div>
-      <button
-        onClick={async () => {
-          if (confirm(`¿Borrar la sesión de ${nombre}?`)) {
-            await borrarSesion(s.id);
-            onBorrada();
-          }
-        }}
-        className="h-9 w-9 shrink-0 rounded-full text-tenue hover:bg-superficie-2"
-        aria-label={`Borrar sesión de ${nombre}`}
-      >
-        ×
-      </button>
-    </li>
   );
 }
 
@@ -393,8 +287,6 @@ function Calibracion({ datos }: { datos: RespuestaCalibracion }) {
       <p className="mt-3 text-[12px] text-tenue">
         Error de la altura del consenso a 1–3 días frente a las boyas. "Reponderando" da más peso a los modelos que más aciertan en cada región. "+ ECMWF" añade ECMWF WAM, que no separa el swell: sería un cambio de diseño (corregir la escala de la altura), solo con tu OK.
       </p>
-      <h3 className="mb-1 mt-4 text-[13px] font-semibold">Con tus sesiones</h3>
-      <p className="text-[13.5px] text-tinta-2">{datos.sesiones.texto}</p>
     </Tarjeta>
   );
 }

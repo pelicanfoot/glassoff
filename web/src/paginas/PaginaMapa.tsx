@@ -28,27 +28,27 @@ export function PaginaMapa({
   return (
     <div className="relative h-[calc(100dvh-52px-64px-env(safe-area-inset-bottom))] lg:h-[calc(100dvh-52px)]">
       <Mapa puntos={puntos} tema={tema} onElegir={setElegido} className="h-full w-full" />
-      <div role="tablist" aria-label="Momento" className="absolute left-2 top-2 z-10 flex gap-1 rounded-full bg-superficie/90 p-1 shadow-sm ring-1 ring-borde backdrop-blur">
+      <div role="tablist" aria-label="Momento" className="vidrio vidrio-fuerte absolute left-3 top-3 z-10 flex gap-1 rounded-full p-1">
         {OPCIONES.map((o) => (
           <button
             key={o.id}
             role="tab"
             aria-selected={momento === o.id}
             onClick={() => setMomento(o.id)}
-            className={`h-8 rounded-full px-3.5 text-[13px] font-semibold ${momento === o.id ? 'bg-tinta text-fondo' : 'text-tinta-2'}`}
+            className={`pulsable h-8 rounded-full px-3.5 text-[13px] font-semibold ${momento === o.id ? 'vidrio-lente text-tinta' : 'text-tinta-2'}`}
           >
             {o.texto}
           </button>
         ))}
       </div>
       {f && (
-        <div className="absolute inset-x-2 bottom-2 z-20 mx-auto max-w-md rounded-3xl bg-fondo p-2 shadow-xl ring-1 ring-borde">
+        <div className="vidrio vidrio-fuerte absolute inset-x-3 bottom-3 z-20 mx-auto max-w-md rounded-[30px] p-2">
           <TarjetaSpot f={f} favoritos={favoritos} />
           <div className="mt-2 flex gap-2">
-            <a href={`#/spot/${f.spot.id}`} className="flex h-11 flex-1 items-center justify-center rounded-xl bg-marca text-[15px] font-semibold text-[var(--c-superficie)]">
+            <a href={`#/spot/${f.spot.id}`} className="pulsable flex h-11 flex-1 items-center justify-center rounded-full bg-tinta text-[15px] font-semibold text-fondo">
               Ver previsión
             </a>
-            <button onClick={() => setElegido(null)} className="h-11 rounded-xl px-4 text-[15px] font-medium text-tinta-2 ring-1 ring-borde">
+            <button onClick={() => setElegido(null)} className="vidrio-lente pulsable h-11 rounded-full px-4 text-[15px] font-medium text-tinta-2">
               Cerrar
             </button>
           </div>

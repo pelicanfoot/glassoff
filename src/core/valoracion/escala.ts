@@ -23,3 +23,25 @@ export function nivelDeNota(nota: number): Nivel {
   const i = Math.min(5, Math.max(0, Math.round(nota)));
   return ESCALA[i]!;
 }
+
+/**
+ * Etiqueta para mostrar: la de la escala, salvo cuando la nota es ~0 pero SÍ hay olas.
+ * Ahí "Plato" engañaría: se dice el motivo (demasiado grande para tu perfil, viento, etc.).
+ */
+export function etiquetaNota(nota: number, limitante: string | null | undefined, alturaRompiente: number): string {
+  if (nota >= 0.5 || alturaRompiente < 0.25) return nivelDeNota(nota).etiqueta;
+  switch (limitante) {
+    case 'tamano':
+      return alturaRompiente >= 1 ? 'Grande para ti' : 'Muy pequeño';
+    case 'viento':
+      return 'Revuelto';
+    case 'direccion':
+      return 'No entra';
+    case 'periodo':
+      return 'Mar de viento';
+    case 'marea':
+      return 'Marea mala';
+    default:
+      return nivelDeNota(nota).etiqueta;
+  }
+}

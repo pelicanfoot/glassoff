@@ -1,17 +1,14 @@
 import { useState } from 'react';
 import { REGIONES, type Region } from '@core/spots.ts';
-import { nivelDeNota } from '@core/valoracion/escala.ts';
+import { etiquetaNota } from '@core/valoracion/escala.ts';
 import type { MomentoWeb, ResumenSpotWeb } from '@core/web.ts';
+import { resumenTexto } from '@core/resumen-texto.ts';
 import { Confianza, Estrella, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
+import { TarjetaGrande } from '../componentes/TarjetaGrande.tsx';
 import { NOMBRE_REGION, hh, num, referenciaCorporal, textoRango } from '../formato.ts';
 
 export type Momento = 'proximas' | 'hoy' | 'manana';
 
-const OPCIONES: Array<{ id: Momento; texto: string }> = [
-  { id: 'proximas', texto: 'Ahora' },
-  { id: 'hoy', texto: 'Hoy' },
-  { id: 'manana', texto: 'Mañana' },
-];
 
 export const NOMBRE_CORTO: Record<Region, string> = {
   galicia: 'Galicia',
@@ -37,34 +34,15 @@ export function fila(s: ResumenSpotWeb, momento: Momento): Fila {
 
 type Favs = { esFavorito: (id: string) => boolean; alternar: (id: string) => void; favoritos: string[] };
 
-function SelectorMomento({ valor, cambiar }: { valor: Momento; cambiar: (m: Momento) => void }) {
-  return (
-    <div role="tablist" aria-label="Momento" className="flex gap-1.5">
-      {OPCIONES.map((o) => (
-        <button
-          key={o.id}
-          role="tab"
-          aria-selected={valor === o.id}
-          onClick={() => cambiar(o.id)}
-          className={`h-9 rounded-full px-4 text-[14px] font-semibold transition-colors ${valor === o.id ? 'bg-tinta text-fondo' : 'bg-superficie text-tinta-2 ring-1 ring-borde'}`}
-        >
-          {o.texto}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 /**
  * Tarjeta de spot: barra de condición a la izquierda (color de la nota), altura grande
  * con referencia corporal, etiqueta de la nota y viento.
  */
 export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favoritos: Favs; compacta?: boolean }) {
-  const n = f.m ? nivelDeNota(f.m.nota) : null;
   return (
     <a
       href={`#/spot/${f.spot.id}`}
-      className="flex min-h-[88px] overflow-hidden rounded-xl border border-borde bg-superficie active:scale-[0.99] hover:border-tenue"
+      className="vidrio pulsable flex min-h-[88px] overflow-hidden rounded-[22px]"
     >
       <span className="w-1.5 shrink-0" style={{ background: f.m ? fondoNota(f.m.nota) : 'var(--c-borde)' }} aria-hidden="true" />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-2.5 pl-3 pr-1">
@@ -83,7 +61,7 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
             </div>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px]">
               <span className="rounded-md px-1.5 py-0.5 text-[12px] font-semibold" style={{ background: fondoNota(f.m.nota), color: textoNota(f.m.nota) }}>
-                {num(f.m.nota)} {n!.etiqueta}
+                {num(f.m.nota)} {etiquetaNota(f.m.nota, f.m.limitante, f.m.alturaRompiente)}
               </span>
               <span className="tabular-nums text-tenue">{hh(f.m.horaLocal)}</span>
               {f.m.viento && <Viento {...f.m.viento} compacto />}
@@ -101,88 +79,108 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
   );
 }
 
-export function ListaSpots({ resumen, favoritos }: { resumen: ResumenSpotWeb[]; favoritos: Favs }) {
-  const [momento, setMomento] = useState<Momento>('proximas');
+const AMBITO: Record<Region, string> = {
+  galicia: 'en Galicia',
+  cantabrico: 'en el Cantábrico',
+  'atlantico-sur': 'en el Atlántico sur',
+  mediterraneo: 'en el Mediterráneo',
+  baleares: 'en Baleares',
+  canarias: 'en Canarias',
+};
+
+/** Selector de región con aspecto de píldora (el <select> nativo da la ruleta de iOS). */
+function SelectorRegion({ valor, cambiar }: { valor: Region | 'todas'; cambiar: (r: Region | 'todas') => void }) {
+  return (
+    <label className="vidrio pulsable relative inline-flex h-11 items-center gap-2 rounded-full pl-4 pr-3">
+      <span className="text-[16px] font-semibold">{valor === 'todas' ? 'Toda España' : NOMBRE_CORTO[valor]}</span>
+      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <select
+        aria-label="Región"
+        value={valor}
+        onChange={(e) => cambiar(e.target.value as Region | 'todas')}
+        className="absolute inset-0 cursor-pointer opacity-0"
+      >
+        <option value="todas">Toda España</option>
+        {REGIONES.map((r) => (
+          <option key={r} value={r}>{NOMBRE_REGION[r]}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+/** Parte escrito: frase de resumen de la región elegida. */
+function Parte({ spots, ambito, emitida }: { spots: ResumenSpotWeb[]; ambito: string; emitida: string }) {
+  const t = resumenTexto(spots, ambito);
+  if (!t) return null;
+  const hace = Math.max(0, Math.round((Date.now() - Date.parse(emitida)) / 3600_000));
+  return (
+    <section className="vidrio rounded-[28px] px-4 py-4" aria-label="Resumen">
+      <p className="flex items-center gap-2 text-[13px] text-tenue">
+        <span className="font-bold tracking-[-0.04em] text-tinta">glass<span className="text-marca">off</span></span>
+        · parte de hace {hace === 0 ? 'menos de 1 h' : `${hace} h`}
+      </p>
+      <p className="mt-1.5 text-[19px] font-bold leading-snug tracking-[-0.02em]">{t.titular}</p>
+      {t.detalle && <p className="mt-1 text-[15px] text-tinta-2">{t.detalle}</p>}
+    </section>
+  );
+}
+
+export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: ResumenSpotWeb[]; favoritos: Favs; ahora: number; emitida: string }) {
   const [region, setRegion] = useState<Region | 'todas'>('todas');
-  const [abiertas, setAbiertas] = useState<Set<Region>>(new Set());
-  const filas = resumen.map((s) => fila(s, momento));
-  const favs = filas.filter((f) => favoritos.esFavorito(f.spot.id));
-  const mejores = [...filas].filter((f) => f.m).sort((a, b) => b.m!.nota - a.m!.nota).slice(0, 5);
-  const regiones = region === 'todas' ? REGIONES : [region];
+  const [verTodos, setVerTodos] = useState(false);
+  const enRegion = region === 'todas' ? resumen : resumen.filter((s) => s.region === region);
+  const favs = enRegion.filter((s) => favoritos.esFavorito(s.id));
+  const porNota = [...enRegion].sort((a, b) => (b.proximas?.nota ?? -1) - (a.proximas?.nota ?? -1));
+  const destacados = favs.length ? favs : porNota.slice(0, 3);
+  const filas = porNota.map((s) => fila(s, 'proximas'));
+  const mostradas = verTodos ? filas : filas.slice(0, 8);
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="sticky top-[52px] z-20 space-y-2.5 border-b border-borde bg-fondo/95 px-4 pb-3 pt-3 backdrop-blur">
-        <SelectorMomento valor={momento} cambiar={setMomento} />
-        <div className="desliza -mx-4 flex gap-1.5 overflow-x-auto px-4" role="tablist" aria-label="Región">
-          {(['todas', ...REGIONES] as const).map((r) => (
-            <button
-              key={r}
-              role="tab"
-              aria-selected={region === r}
-              onClick={() => setRegion(r)}
-              className={`h-8 shrink-0 rounded-full px-3 text-[13px] font-medium ${region === r ? 'bg-marca text-[var(--c-superficie)]' : 'text-tinta-2 ring-1 ring-borde'}`}
-            >
-              {r === 'todas' ? 'Toda España' : NOMBRE_CORTO[r]}
-            </button>
+    <div className="mx-auto max-w-6xl space-y-6 px-4 pb-6 pt-4">
+      <SelectorRegion valor={region} cambiar={(r) => { setRegion(r); setVerTodos(false); }} />
+
+      <Parte spots={enRegion} ambito={region === 'todas' ? 'en la costa española' : AMBITO[region]} emitida={emitida} />
+
+      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'toca ☆ para fijar un spot'}>
+        <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
+          {destacados.map((s) => (
+            <div key={s.id} className="w-[91%] max-w-[420px] shrink-0 snap-center lg:w-auto lg:max-w-none">
+              <TarjetaGrande s={s} favorito={favoritos.esFavorito(s.id)} onFavorito={() => favoritos.alternar(s.id)} ahora={ahora} />
+            </div>
           ))}
         </div>
-      </div>
+      </Seccion>
 
-      <div className="space-y-7 px-4 py-4">
-        {region === 'todas' && favs.length > 0 && (
-          <Seccion titulo="Tus favoritos">
-            <Carrusel filas={favs} favoritos={favoritos} />
-          </Seccion>
+      <Seccion titulo={region === 'todas' ? 'Toda la costa' : NOMBRE_REGION[region]} extra={`${filas.length} spots · ahora`}>
+        <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+          {mostradas.map((f) => (
+            <TarjetaSpot key={f.spot.id} f={f} favoritos={favoritos} compacta={region !== 'todas'} />
+          ))}
+        </div>
+        {!verTodos && filas.length > 8 && (
+          <button onClick={() => setVerTodos(true)} className="vidrio pulsable mt-2 h-11 w-full rounded-full text-[14px] font-semibold">
+            Ver los {filas.length} spots
+          </button>
         )}
-        {region === 'todas' && (
-          <Seccion titulo={momento === 'manana' ? 'Lo mejor de mañana' : momento === 'hoy' ? 'Lo mejor de hoy' : 'Lo mejor ahora'}>
-            <Carrusel filas={mejores} favoritos={favoritos} />
-          </Seccion>
-        )}
-
-        {regiones.map((r) => {
-          const fs = filas.filter((f) => f.spot.region === r).sort((a, b) => (b.m?.nota ?? -1) - (a.m?.nota ?? -1));
-          const abierta = abiertas.has(r) || region !== 'todas';
-          const mostradas = abierta ? fs : fs.slice(0, 4);
-          return (
-            <Seccion key={r} titulo={NOMBRE_REGION[r]} extra={`${fs.length} spots`}>
-              <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-                {mostradas.map((f) => (
-                  <TarjetaSpot key={f.spot.id} f={f} favoritos={favoritos} compacta />
-                ))}
-              </div>
-              {!abierta && fs.length > 4 && (
-                <button
-                  onClick={() => setAbiertas((s) => new Set([...s, r]))}
-                  className="mt-2 h-10 w-full rounded-xl text-[14px] font-semibold text-marca ring-1 ring-borde hover:bg-superficie"
-                >
-                  Ver los {fs.length} spots de {NOMBRE_CORTO[r]}
-                </button>
-              )}
-            </Seccion>
-          );
-        })}
-      </div>
+      </Seccion>
     </div>
   );
 }
 
-export function Favoritos({ resumen, favoritos }: { resumen: ResumenSpotWeb[]; favoritos: Favs }) {
-  const [momento, setMomento] = useState<Momento>('proximas');
-  const filas = resumen.filter((s) => favoritos.esFavorito(s.id)).map((s) => fila(s, momento));
+export function Favoritos({ resumen, favoritos, ahora }: { resumen: ResumenSpotWeb[]; favoritos: Favs; ahora: number }) {
+  const favs = resumen.filter((s) => favoritos.esFavorito(s.id));
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-4">
       <h1 className="text-[30px] font-bold tracking-[-0.03em]">Favoritos</h1>
-      <SelectorMomento valor={momento} cambiar={setMomento} />
-      {filas.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-borde p-5 text-[14px] text-tenue">
+      {favs.length === 0 ? (
+        <p className="vidrio rounded-3xl p-5 text-[14px] text-tinta-2">
           Aún no tienes favoritos. Toca la estrella de cualquier spot para tenerlo aquí.
         </p>
       ) : (
-        <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-          {filas.map((f) => (
-            <TarjetaSpot key={f.spot.id} f={f} favoritos={favoritos} />
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {favs.map((s) => (
+            <TarjetaGrande key={s.id} s={s} favorito onFavorito={() => favoritos.alternar(s.id)} ahora={ahora} />
           ))}
         </div>
       )}
@@ -194,22 +192,10 @@ function Seccion({ titulo, extra, children }: { titulo: string; extra?: string; 
   return (
     <section>
       <h2 className="mb-2.5 flex items-baseline justify-between">
-        <span className="text-[21px] font-bold tracking-[-0.03em]">{titulo}</span>
+        <span className="text-[22px] font-bold tracking-[-0.03em]">{titulo}</span>
         {extra && <span className="text-[12.5px] text-tenue">{extra}</span>}
       </h2>
       {children}
     </section>
-  );
-}
-
-function Carrusel({ filas, favoritos }: { filas: Fila[]; favoritos: Favs }) {
-  return (
-    <div className="desliza -mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1">
-      {filas.map((f) => (
-        <div key={f.spot.id} className="w-[82%] max-w-[340px] shrink-0 snap-start">
-          <TarjetaSpot f={f} favoritos={favoritos} />
-        </div>
-      ))}
-    </div>
   );
 }

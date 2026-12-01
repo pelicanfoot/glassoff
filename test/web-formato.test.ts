@@ -37,10 +37,10 @@ describe('formato de la web', () => {
 });
 
 describe('filas de la lista de spots', () => {
-  const m = (nota: number, h: number) => ({ tiempo: '2026-12-01T10:00Z', horaLocal: 11, nota, alturaRompiente: h, viento: null, confianza: 'alta' as const });
+  const m = (nota: number, h: number) => ({ tiempo: '2026-12-01T10:00Z', horaLocal: 11, nota, alturaRompiente: h, viento: null, confianza: 'alta' as const, limitante: null });
   const s: ResumenSpotWeb = {
     id: 'x', nombre: 'X', localidad: 'X', region: 'cantabrico', lat: 43, lon: -2, verificado: false, confianzaSpot: 'media',
-    ahora: m(2, 1), proximas: m(3, 1.1),
+    ahora: m(2, 1), proximas: m(3, 1.1), zonaHoraria: 'Europe/Madrid', agua: 15, proximaMarea: null, dias: [],
     hoy: { fecha: '2026-12-01', mejor: m(3.5, 1.2), alturaMin: 0.9, alturaMax: 1.3 },
     manana: null,
   };

@@ -20,16 +20,13 @@ export function useLocal<T>(clave: string, inicial: T): [T, (v: T) => void] {
   return [valor, guardar];
 }
 
-export type PreferenciaTema = 'auto' | 'claro' | 'oscuro';
-
 function oscuroDelSistema(): boolean {
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-/** Aplica el tema al <html> y devuelve el efectivo. */
-export function useTema(): { preferencia: PreferenciaTema; efectivo: 'claro' | 'oscuro'; cambiar: (p: PreferenciaTema) => void } {
-  const [preferencia, cambiar] = useLocal<PreferenciaTema>('tema', 'auto');
-  const sistema = useSyncExternalStore(
+/** Tema siempre automático: sigue al sistema (claro u oscuro del iPhone). */
+export function useTema(): 'claro' | 'oscuro' {
+  const oscuro = useSyncExternalStore(
     (cb) => {
       const m = window.matchMedia('(prefers-color-scheme: dark)');
       m.addEventListener('change', cb);
@@ -37,11 +34,14 @@ export function useTema(): { preferencia: PreferenciaTema; efectivo: 'claro' | '
     },
     oscuroDelSistema,
   );
-  const efectivo = preferencia === 'auto' ? (sistema ? 'oscuro' : 'claro') : preferencia;
+  const efectivo = oscuro ? 'oscuro' : 'claro';
   useEffect(() => {
     document.documentElement.dataset.tema = efectivo;
+    // Restos de versiones anteriores (tema y paleta elegibles).
+    localStorage.removeItem('glassoff:tema');
+    localStorage.removeItem('glassoff:paleta');
   }, [efectivo]);
-  return { preferencia, efectivo, cambiar };
+  return efectivo;
 }
 
 export function useFavoritos(): { favoritos: string[]; esFavorito: (id: string) => boolean; alternar: (id: string) => void } {
@@ -95,16 +95,6 @@ export function useMedia(consulta: string): boolean {
   );
 }
 
-export type Paleta = 'bn' | 'clasica' | 'mar' | 'turquesa' | 'indigo' | 'arena';
-
-/** Paleta de colores. Se aplica como atributo en <html>. */
-export function usePaleta(): [Paleta, (p: Paleta) => void] {
-  const [paleta, cambiar] = useLocal<Paleta>('paleta', 'bn');
-  useEffect(() => {
-    document.documentElement.dataset.paleta = paleta;
-  }, [paleta]);
-  return [paleta, cambiar];
-}
 
 export interface PerfilUsuario {
   alturaMin: number;

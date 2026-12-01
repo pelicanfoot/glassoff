@@ -128,67 +128,6 @@ export function useFiabilidad(): Estado<RespuestaFiabilidad> {
   return useDatos<RespuestaFiabilidad>('/api/fiabilidad?dias=60', 60);
 }
 
-export interface SesionWeb {
-  id: number;
-  spotId: string;
-  inicio: string;
-  duracionMin: number;
-  notaReal: number;
-  tamano: string;
-  viento: 'calma' | 'terral' | 'cruzado' | 'de-mar' | null;
-  comentario: string;
-  creada: string;
-  previsto: {
-    emitida: string;
-    nota: number;
-    notaMax: number;
-    alturaRompiente: number;
-    vientoTipo: 'calma' | 'offshore' | 'cruzado' | 'onshore' | null;
-    limitante: string | null;
-  } | null;
-}
-
-export interface RespuestaSesiones {
-  sesiones: SesionWeb[];
-  resumen: {
-    n: number;
-    comparables: number;
-    sesgoNota: number | null;
-    maeNota: number | null;
-    ratioAltura: number | null;
-    aciertoViento: number | null;
-    porSpot: Array<{ spotId: string; n: number; sesgoNota: number }>;
-  };
-}
-
-export function useSesiones(perfil: PerfilUsuario): Estado<RespuestaSesiones> {
-  return useDatos<RespuestaSesiones>(`/api/sesiones?${qPerfil(perfil)}`, 60);
-}
-
-export type NuevaSesionWeb = Omit<SesionWeb, 'id' | 'creada' | 'previsto'>;
-
-export async function crearSesion(s: NuevaSesionWeb, perfil: PerfilUsuario): Promise<SesionWeb> {
-  const r = await fetch(`/api/sesiones?${qPerfil(perfil)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ErrorApi((j as { error?: string }).error ?? `Error ${r.status}`);
-  return j as SesionWeb;
-}
-
-export async function borrarSesion(id: number): Promise<void> {
-  const r = await fetch(`/api/sesiones/${id}`, { method: 'DELETE' });
-  if (!r.ok && r.status !== 404) throw new ErrorApi(`Error ${r.status}`);
-}
-
-export interface SpotBasico {
-  id: string;
-  nombre: string;
-  zonaHoraria: string;
-}
-
-export function useSpots(): Estado<SpotBasico[]> {
-  return useDatos<SpotBasico[]>('/api/spots', 24 * 60);
-}
-
 export interface VarianteWeb {
   pesos: Record<string, number>;
   mae: number;

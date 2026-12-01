@@ -1,43 +1,45 @@
 import { creditos } from '@core/openmeteo/modelos.ts';
-import { usePrevision, useResumen, useSpots, type Estado } from './api.ts';
+import { usePrevision, useResumen, type Estado } from './api.ts';
 import { Fiabilidad } from './paginas/Fiabilidad.tsx';
 import { Logo } from './componentes/basicos.tsx';
 import {
-  PERFIL_INICIAL, useFavoritos, usePaleta, usePerfil, useRuta, useTema,
-  type Paleta, type PerfilUsuario, type PreferenciaTema, type Ruta,
+  PERFIL_INICIAL, useFavoritos, usePerfil, useRuta, useTema,
+  type PerfilUsuario, type Ruta,
 } from './estado.ts';
 import { num } from './formato.ts';
 import { Favoritos, ListaSpots } from './paginas/Inicio.tsx';
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useState } from 'react';
+import { Buscador } from './componentes/Buscador.tsx';
 // El mapa (MapLibre, ~1 MB) se carga solo al abrir su pestaña: la lista arranca mucho antes en el móvil.
 const PaginaMapa = lazy(() => import('./paginas/PaginaMapa.tsx').then((m) => ({ default: m.PaginaMapa })));
 import { Spot } from './paginas/Spot.tsx';
 
-const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'fiabilidad' | 'ajustes'; texto: string; href: string; icono: React.ReactNode }> = [
-  { id: 'spots', texto: 'Spots', href: '#/', icono: <path d="M4 6h16M4 12h16M4 18h10" /> },
+const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'ajustes'; texto: string; href: string; icono: React.ReactNode }> = [
+  // Spots: tres olas (propias, trazo redondeado como el resto de iconos).
+  { id: 'spots', texto: 'Spots', href: '#/', icono: <path d="M3 7.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 4.3-1.6 5 -0.9M3 12.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 4.3-1.6 5-0.9M3 17.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 4.3-1.6 5-0.9" /> },
   { id: 'mapa', texto: 'Mapa', href: '#/mapa', icono: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" /> },
   { id: 'favoritos', texto: 'Favoritos', href: '#/favoritos', icono: <path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z" /> },
-  { id: 'fiabilidad', texto: 'Fiabilidad', href: '#/fiabilidad', icono: <path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /> },
   { id: 'ajustes', texto: 'Ajustes', href: '#/ajustes', icono: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></> },
 ];
 
 function seccionActiva(r: Ruta): string {
-  return r.pagina === 'spot' ? 'spots' : r.pagina;
+  if (r.pagina === 'spot') return 'spots';
+  if (r.pagina === 'fiabilidad') return 'ajustes';
+  return r.pagina;
 }
 
 export function App() {
   const ruta = useRuta();
   const tema = useTema();
   const favoritos = useFavoritos();
-  const [paleta, setPaleta] = usePaleta();
   const [perfil, setPerfil] = usePerfil();
   const resumen = useResumen(perfil);
-  const spots = useSpots();
   const activa = seccionActiva(ruta);
+  const [buscando, setBuscando] = useState(false);
 
   return (
-    <div className="min-h-dvh pb-[calc(64px+env(safe-area-inset-bottom))] lg:pb-0">
-      <header className="sticky top-0 z-30 border-b border-borde bg-fondo/90 backdrop-blur">
+    <div className="min-h-dvh pb-[calc(84px+env(safe-area-inset-bottom))] lg:pb-0">
+      <header className="sticky top-0 z-30 border-b border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150">
         <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between px-4">
           <a href="#/" aria-label="Glassoff, inicio">
             <Logo />
@@ -48,66 +50,83 @@ export function App() {
                 key={s.id}
                 href={s.href}
                 aria-current={activa === s.id ? 'page' : undefined}
-                className={`rounded-lg px-3 py-1.5 text-[14px] font-medium ${activa === s.id ? 'bg-superficie text-tinta ring-1 ring-borde' : 'text-tenue hover:text-tinta'}`}
+                className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium ${activa === s.id ? 'bg-superficie text-tinta ring-1 ring-borde' : 'text-tenue hover:text-tinta'}`}
               >
                 {s.texto}
               </a>
             ))}
+            <button onClick={() => setBuscando(true)} className="ml-1 rounded-full px-3.5 py-1.5 text-[14px] font-medium text-tenue hover:text-tinta">
+              Buscar
+            </button>
           </nav>
-          {resumen.datos && (
-            <span className="text-[11.5px] text-tenue lg:hidden" title="Hora de la última descarga de datos">
-              {new Date(resumen.datos.emitida).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
-            </span>
-          )}
+          <a
+            href="#/ajustes"
+            aria-label="Ajustes"
+            className={`vidrio pulsable grid h-10 w-10 place-items-center rounded-full lg:hidden ${activa === 'ajustes' ? 'vidrio-lente' : ''}`}
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              {/* Rueda dentada clásica (Ajustes): contorno fino con 8 dientes y eje. */}
+              <path d="M19.05 10.11 L21.41 10.68 L21.41 13.32 L19.05 13.89 L18.32 15.65 L19.59 17.72 L17.72 19.59 L15.65 18.32 L13.89 19.05 L13.32 21.41 L10.68 21.41 L10.11 19.05 L8.35 18.32 L6.28 19.59 L4.41 17.72 L5.68 15.65 L4.95 13.89 L2.59 13.32 L2.59 10.68 L4.95 10.11 L5.68 8.35 L4.41 6.28 L6.28 4.41 L8.35 5.68 L10.11 4.95 L10.68 2.59 L13.32 2.59 L13.89 4.95 L15.65 5.68 L17.72 4.41 L19.59 6.28 L18.32 8.35 Z" strokeLinejoin="round" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </a>
         </div>
       </header>
 
       <main>
         {ruta.pagina === 'spot' && <PaginaSpot key={ruta.id} id={ruta.id} perfil={perfil} favoritos={favoritos} />}
         {ruta.pagina === 'spots' && (
-          <Cargando estado={resumen}>{(d) => <ListaSpots resumen={d.resumen} favoritos={favoritos} />}</Cargando>
+          <Cargando estado={resumen}>{(d) => <ListaSpots resumen={d.resumen} favoritos={favoritos} ahora={Date.parse(d.generado)} emitida={d.emitida} />}</Cargando>
         )}
         {ruta.pagina === 'favoritos' && (
-          <Cargando estado={resumen}>{(d) => <Favoritos resumen={d.resumen} favoritos={favoritos} />}</Cargando>
+          <Cargando estado={resumen}>{(d) => <Favoritos resumen={d.resumen} favoritos={favoritos} ahora={Date.parse(d.generado)} />}</Cargando>
         )}
         {ruta.pagina === 'mapa' && (
           <Cargando estado={resumen}>
             {(d) => (
               <Suspense fallback={<div className="h-[60dvh] animate-pulse bg-superficie-2" />}>
-                <PaginaMapa key={paleta} resumen={d.resumen} tema={tema.efectivo} favoritos={favoritos} />
+                <PaginaMapa resumen={d.resumen} tema={tema} favoritos={favoritos} />
               </Suspense>
             )}
           </Cargando>
         )}
-        {ruta.pagina === 'fiabilidad' && <Fiabilidad perfil={perfil} spots={spots.datos ?? []} />}
+        {ruta.pagina === 'fiabilidad' && <Fiabilidad perfil={perfil} />}
         {ruta.pagina === 'ajustes' && (
-          <Ajustes preferencia={tema.preferencia} cambiar={tema.cambiar} paleta={paleta} cambiarPaleta={setPaleta} perfil={perfil} cambiarPerfil={setPerfil} />
+          <Ajustes perfil={perfil} cambiarPerfil={setPerfil} />
         )}
       </main>
 
-      {ruta.pagina !== 'mapa' && <Pie />}
 
-      {/* Barra inferior (móvil) */}
-      <nav
-        aria-label="Secciones"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-borde bg-superficie/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
-      >
-        <div className="grid h-16 grid-cols-5">
-          {SECCIONES.map((s) => (
+      {/* Barra inferior flotante (móvil) + botón de búsqueda */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end gap-2.5 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] lg:hidden">
+        <nav aria-label="Secciones" className="vidrio vidrio-fuerte pointer-events-auto grid h-[64px] flex-1 grid-cols-3 rounded-full p-1.5">
+          {SECCIONES.filter((x) => x.id !== 'ajustes').map((s) => (
             <a
               key={s.id}
               href={s.href}
               aria-current={activa === s.id ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${activa === s.id ? 'text-tinta' : 'text-tenue'}`}
+              className={`pulsable flex flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-semibold ${activa === s.id ? 'vidrio-lente text-tinta' : 'text-tinta-2'}`}
             >
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={activa === s.id ? 2.2 : 1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {s.icono}
               </svg>
               {s.texto}
             </a>
           ))}
-        </div>
-      </nav>
+        </nav>
+        <button
+          onClick={() => setBuscando(true)}
+          aria-label="Buscar spot"
+          className="vidrio vidrio-fuerte pulsable pointer-events-auto grid h-[64px] w-[64px] shrink-0 place-items-center rounded-full"
+        >
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m20 20-4.2-4.2" />
+          </svg>
+        </button>
+      </div>
+
+      {buscando && <Buscador spots={resumen.datos?.resumen ?? []} onCerrar={() => setBuscando(false)} />}
     </div>
   );
 }
@@ -124,7 +143,7 @@ function PaginaSpot({
   const prev = usePrevision(id, perfil);
   return (
     <Cargando estado={prev}>
-      {(d) => <Spot prev={d} ahora={Date.parse(d.generado)} favorito={favoritos.esFavorito(id)} onFavorito={() => favoritos.alternar(id)} perfil={perfil} />}
+      {(d) => <Spot prev={d} ahora={Date.parse(d.generado)} favorito={favoritos.esFavorito(id)} onFavorito={() => favoritos.alternar(id)} />}
     </Cargando>
   );
 }
@@ -152,21 +171,6 @@ function Cargando<T>({ estado, children }: { estado: Estado<T>; children: (d: T)
   );
 }
 
-const TEMAS: Array<{ id: PreferenciaTema; texto: string }> = [
-  { id: 'auto', texto: 'Automático' },
-  { id: 'claro', texto: 'Claro' },
-  { id: 'oscuro', texto: 'Oscuro' },
-];
-
-const PALETAS: Array<{ id: Paleta; nombre: string; descripcion: string }> = [
-  { id: 'bn', nombre: 'Blanco y negro', descripcion: 'Interfaz en blanco y negro; solo la nota tiene color' },
-  { id: 'clasica', nombre: 'Clásica', descripcion: 'Tinta y papel, azul marino sobrio' },
-  { id: 'mar', nombre: 'Mar', descripcion: 'Azul océano sobre gris frío' },
-  { id: 'turquesa', nombre: 'Turquesa', descripcion: 'Verde agua, más tropical' },
-  { id: 'indigo', nombre: 'Índigo', descripcion: 'Violeta profundo, más nocturno' },
-  { id: 'arena', nombre: 'Arena', descripcion: 'Azul océano sobre fondos cálidos' },
-];
-
 const NIVELES: Array<{ nombre: string; perfil: PerfilUsuario }> = [
   { nombre: 'Iniciación', perfil: { alturaMin: 0.3, alturaMax: 0.9 } },
   { nombre: 'Principiante-intermedio', perfil: PERFIL_INICIAL },
@@ -177,21 +181,7 @@ const NIVELES: Array<{ nombre: string; perfil: PerfilUsuario }> = [
 
 const titulo = 'mb-2 text-[13px] font-semibold uppercase tracking-wide text-tenue';
 
-function Ajustes({
-  preferencia,
-  cambiar,
-  paleta,
-  cambiarPaleta,
-  perfil,
-  cambiarPerfil,
-}: {
-  preferencia: PreferenciaTema;
-  cambiar: (p: PreferenciaTema) => void;
-  paleta: Paleta;
-  cambiarPaleta: (p: Paleta) => void;
-  perfil: PerfilUsuario;
-  cambiarPerfil: (p: PerfilUsuario) => void;
-}) {
+function Ajustes({ perfil, cambiarPerfil }: { perfil: PerfilUsuario; cambiarPerfil: (p: PerfilUsuario) => void }) {
   const ajustar = (campo: keyof PerfilUsuario, delta: number) => {
     const v = Math.round((perfil[campo] + delta) * 10) / 10;
     const nuevo = { ...perfil, [campo]: v };
@@ -203,16 +193,18 @@ function Ajustes({
 
       <section>
         <h2 className={titulo}>Tus olas</h2>
-        <div className="rounded-xl border border-borde bg-superficie p-4">
-          <p className="text-[14px] text-tinta-2">Altura en rompiente con la que disfrutas. Todas las notas se calculan para ti con este rango.</p>
+        <div className="vidrio rounded-3xl p-4">
+          <p className="text-[14px] text-tinta-2">
+            El tamaño de ola con el que disfrutas (en la orilla). Las notas se calculan para ti: una ola fuera de este rango puntúa menos aunque las condiciones sean buenas.
+          </p>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {(['alturaMin', 'alturaMax'] as const).map((campo) => (
               <div key={campo}>
                 <div className="text-[12px] font-medium text-tenue">{campo === 'alturaMin' ? 'Desde' : 'Hasta'}</div>
-                <div className="mt-1 flex items-center justify-between rounded-xl ring-1 ring-borde">
-                  <button onClick={() => ajustar(campo, -0.1)} className="h-11 w-11 text-[20px] font-semibold" aria-label={`Bajar ${campo === 'alturaMin' ? 'mínimo' : 'máximo'}`}>−</button>
+                <div className="vidrio-lente mt-1 flex items-center justify-between rounded-2xl">
+                  <button onClick={() => ajustar(campo, -0.1)} className="pulsable h-11 w-11 text-[20px] font-semibold" aria-label={`Bajar ${campo === 'alturaMin' ? 'mínimo' : 'máximo'}`}>−</button>
                   <span className="text-[20px] font-bold tabular-nums">{num(perfil[campo])} m</span>
-                  <button onClick={() => ajustar(campo, 0.1)} className="h-11 w-11 text-[20px] font-semibold" aria-label={`Subir ${campo === 'alturaMin' ? 'mínimo' : 'máximo'}`}>+</button>
+                  <button onClick={() => ajustar(campo, 0.1)} className="pulsable h-11 w-11 text-[20px] font-semibold" aria-label={`Subir ${campo === 'alturaMin' ? 'mínimo' : 'máximo'}`}>+</button>
                 </div>
               </div>
             ))}
@@ -224,7 +216,7 @@ function Ajustes({
                 <button
                   key={n.nombre}
                   onClick={() => cambiarPerfil(n.perfil)}
-                  className={`h-8 rounded-full px-3 text-[13px] font-medium ${activo ? 'bg-tinta text-fondo' : 'text-tinta-2 ring-1 ring-borde'}`}
+                  className={`pulsable h-8 rounded-full px-3 text-[13px] font-medium ${activo ? 'bg-tinta text-fondo' : 'vidrio-lente text-tinta-2'}`}
                 >
                   {n.nombre}
                 </button>
@@ -235,61 +227,33 @@ function Ajustes({
       </section>
 
       <section>
-        <h2 className={titulo}>Apariencia</h2>
-        <div role="radiogroup" className="grid grid-cols-3 gap-2">
-          {TEMAS.map((t) => (
-            <button
-              key={t.id}
-              role="radio"
-              aria-checked={preferencia === t.id}
-              onClick={() => cambiar(t.id)}
-              className={`rounded-xl border px-3 py-3 text-[14px] font-medium ${preferencia === t.id ? 'border-tinta text-tinta' : 'border-borde text-tinta-2'}`}
-            >
-              {t.texto}
-            </button>
-          ))}
-        </div>
+        <h2 className={titulo}>Fiabilidad</h2>
+        <a href="#/fiabilidad" className="vidrio pulsable flex items-center gap-3 rounded-3xl p-4">
+          <span className="vidrio-lente grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-semibold">¿Cuánto acierta Glassoff?</span>
+            <span className="block text-[12.5px] text-tenue">Cada modelo frente a las boyas de Puertos del Estado y propuestas de calibración</span>
+          </span>
+          <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-tenue" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </a>
       </section>
 
       <section>
-        <h2 className={titulo}>Colores</h2>
-        <div role="radiogroup" className="grid gap-2">
-          {PALETAS.map((p) => (
-            <button
-              key={p.id}
-              role="radio"
-              aria-checked={paleta === p.id}
-              onClick={() => cambiarPaleta(p.id)}
-              data-paleta={p.id}
-              className={`flex items-center gap-3 rounded-xl border p-3 text-left ${paleta === p.id ? 'border-tinta ring-1 ring-[var(--c-tinta)]' : 'border-borde'}`}
-              style={{ background: 'var(--c-superficie)' }}
-            >
-              <span className="flex overflow-hidden rounded-md" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <span key={i} className="h-9 w-5" style={{ background: `var(--n${i})` }} />
-                ))}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[15px] font-semibold text-tinta">{p.nombre}</span>
-                <span className="block text-[12.5px] text-tenue">{p.descripcion}</span>
-              </span>
-              <span className="h-8 w-8 shrink-0 rounded-full ring-1 ring-borde" style={{ background: 'var(--c-fondo)' }} aria-hidden="true" />
-            </button>
-          ))}
+        <h2 className={titulo}>Fuentes de datos</h2>
+        <div className="vidrio space-y-2 rounded-3xl p-4 text-[12.5px] leading-relaxed text-tinta-2">
+          <p className="font-semibold text-tinta">Glassoff · uso personal, no comercial</p>
+          <ul className="space-y-1">
+            {creditos().map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+            <li>Boyas: Puertos del Estado vía Copernicus Marine Service</li>
+            <li>Fotos aéreas: PNOA cedido por © Instituto Geográfico Nacional</li>
+            <li>Mapa: © colaboradores de OpenStreetMap, teselas OpenFreeMap</li>
+          </ul>
         </div>
       </section>
     </div>
-  );
-}
-
-function Pie() {
-  return (
-    <footer className="mt-6 border-t border-borde px-4 py-6 text-[11.5px] leading-relaxed text-tenue">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-1 font-medium text-tinta-2">Glassoff · uso personal, no comercial</p>
-        <p>{creditos().join(' · ')}</p>
-        <p>Boyas: Puertos del Estado vía Copernicus Marine Service. Mapa: © colaboradores de OpenStreetMap, teselas OpenFreeMap.</p>
-      </div>
-    </footer>
   );
 }
