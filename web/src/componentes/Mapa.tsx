@@ -24,8 +24,12 @@ const VISTAS = {
   canarias: [[-18.3, 27.5], [-13.2, 29.5]] as [[number, number], [number, number]],
 };
 
-/** Margen para encuadrar: arriba, los controles; abajo, el carrusel de tarjetas. */
-const MARGEN = { top: 100, bottom: 150, left: 24, right: 24 };
+/**
+ * Margen para encuadrar: arriba, los controles; abajo, el carrusel de tarjetas (y en el móvil,
+ * además, la barra de navegación flotante, que va encima del mapa).
+ */
+const MOVIL = typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches;
+const MARGEN = { top: 100, bottom: MOVIL ? 236 : 150, left: 24, right: 24 };
 
 const ESTILO = {
   claro: 'https://tiles.openfreemap.org/styles/positron',
@@ -107,6 +111,7 @@ export function Mapa({
   tema,
   satelite = false,
   seleccion,
+  centrarEn,
   onElegir,
   onVisibles,
   className = '',
@@ -115,7 +120,10 @@ export function Mapa({
   puntos: PuntoMapa[];
   tema: 'claro' | 'oscuro';
   satelite?: boolean;
+  /** Spot marcado (cambia en directo al deslizar el carrusel). */
   seleccion: string | null;
+  /** Spot que el mapa debe traer a la vista si queda fuera (al soltar el carrusel). */
+  centrarEn: { id: string } | null;
   onElegir: (id: string) => void;
   /** Spots dentro del encuadre, al cargar y tras cada movimiento del usuario. */
   onVisibles: (ids: string[]) => void;
@@ -229,10 +237,10 @@ export function Mapa({
       pitchWithRotate: false,
     });
     m.touchZoomRotate.disableRotation();
-    // En el móvil se hace zoom con los dedos (como en Mapas); los botones, solo con ratón.
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-    }
+    // Con ratón: botones de zoom y nombre al pasar por encima. En el móvil nada de eso: zoom con
+    // los dedos (como en Mapas) y, al tocar, el spot se elige directamente.
+    const raton = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (raton) m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     m.on('style.load', () => {
       rotularEnEspanol(m);
       calmarMapaBase(m);
@@ -254,16 +262,18 @@ export function Mapa({
       avisarVisibles(m);
     });
 
-    const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
-    m.on('mouseenter', 'spots-punto', (e) => {
-      m.getCanvas().style.cursor = 'pointer';
-      const f = e.features?.[0];
-      if (f) popup.setLngLat(coordenadas(f)).setText((f.properties as { nombre: string }).nombre).addTo(m);
-    });
-    m.on('mouseleave', 'spots-punto', () => {
-      m.getCanvas().style.cursor = '';
-      popup.remove();
-    });
+    if (raton) {
+      const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
+      m.on('mouseenter', 'spots-punto', (e) => {
+        m.getCanvas().style.cursor = 'pointer';
+        const f = e.features?.[0];
+        if (f) popup.setLngLat(coordenadas(f)).setText((f.properties as { nombre: string }).nombre).addTo(m);
+      });
+      m.on('mouseleave', 'spots-punto', () => {
+        m.getCanvas().style.cursor = '';
+        popup.remove();
+      });
+    }
 
     // Toque generoso: el spot más cercano en un radio de 24 px.
     m.on('click', (e) => {
@@ -286,10 +296,17 @@ export function Mapa({
       if (id) elegirRef.current(id);
     });
 
+    // Si el contenedor cambia de tamaño (la pestaña del mapa se oculta y vuelve), se reajusta.
+    const ro = new ResizeObserver(() => {
+      if (contenedor.current && contenedor.current.clientWidth > 0) m.resize();
+    });
+    ro.observe(contenedor.current);
+
     mapa.current = m;
     if (import.meta.env.DEV) (window as unknown as { __mapa: maplibregl.Map }).__mapa = m;
     m.on('error', (e) => console.warn('[mapa]', e.error?.message ?? e));
     return () => {
+      ro.disconnect();
       marcador.current?.remove();
       m.remove();
       mapa.current = null;
@@ -321,13 +338,19 @@ export function Mapa({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puntos]);
 
-  // Spot elegido: se marca y, si queda fuera de la zona útil (tapado por el carrusel o fuera de
-  // la pantalla), el mapa lo trae suavemente.
+  // Spot elegido: se marca al momento.
   useEffect(() => {
     const m = mapa.current;
-    if (!m || !m.getSource('elegido')) return;
-    marcarElegido(m);
-    const p = puntosRef.current.find((x) => x.id === seleccion);
+    if (m?.getSource('elegido')) marcarElegido(m);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seleccion]);
+
+  // Si queda fuera de la zona útil (tapado por el carrusel o fuera de la pantalla), el mapa lo
+  // trae suavemente.
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !centrarEn) return;
+    const p = puntosRef.current.find((x) => x.id === centrarEn.id);
     if (!p) return;
     const q = m.project([p.lon, p.lat]);
     const { clientWidth: w, clientHeight: h } = m.getContainer();
@@ -336,10 +359,9 @@ export function Mapa({
     const dentro = q.x > lado && q.x < w - lado && q.y > MARGEN.top && q.y < h - MARGEN.bottom;
     if (!dentro) {
       movimientoPropio.current = true;
-      m.easeTo({ center: [p.lon, p.lat], padding: MARGEN, duration: 650 });
+      m.easeTo({ center: [p.lon, p.lat], padding: MARGEN, duration: 700, easing: (t) => 1 - Math.pow(1 - t, 3) });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seleccion]);
+  }, [centrarEn]);
 
   const ir = (v: keyof typeof VISTAS) => mapa.current?.fitBounds(VISTAS[v], { padding: MARGEN, duration: 800 });
   return (

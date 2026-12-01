@@ -31,6 +31,7 @@ export function PaginaMapa({
   const [satelite, setSatelite] = useLocal('glassoff:satelite', false);
   const [visibles, setVisibles] = useState<string[] | null>(null);
   const [seleccion, setSeleccion] = useState<string | null>(null);
+  const [centrarEn, setCentrarEn] = useState<{ id: string } | null>(null);
   const segmentos = useIndicador<HTMLDivElement>(OPCIONES.findIndex((o) => o.id === momento));
 
   const filas = useMemo(() => resumen.map((s) => fila(s, momento)), [resumen, momento]);
@@ -72,31 +73,54 @@ export function PaginaMapa({
     if (c && t) desplazar(t.offsetLeft - (c.clientWidth - t.offsetWidth) / 2, suave);
   };
 
-  // Al soltar el carrusel, la tarjeta central pasa a ser la elegida.
+  // Mientras deslizas, la tarjeta central se marca en el mapa (con un toque de vibración por
+  // tarjeta, como los rodillos de iOS); al soltar, el mapa la trae a la vista si hace falta.
+  const marcada = useRef<string | null>(null);
+  marcada.current = seleccion;
   useEffect(() => {
     const c = carrusel.current;
     if (!c) return;
     let t: ReturnType<typeof setTimeout> | undefined;
-    const alParar = () => {
-      if (desplazamientoPropio.current) {
-        desplazamientoPropio.current = false;
-        return;
-      }
+    let cuadro = 0;
+    const central = () => {
       const medio = c.scrollLeft + c.clientWidth / 2;
       let mejor: { id: string; d: number } | null = null;
       for (const el of c.querySelectorAll<HTMLElement>('[data-id]')) {
         const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - medio);
         if (!mejor || d < mejor.d) mejor = { id: el.dataset.id!, d };
       }
-      if (mejor) setSeleccion((s) => (s === mejor.id ? s : (vibrar(), mejor.id)));
+      return mejor?.id ?? null;
     };
     const alDesplazar = () => {
+      if (!cuadro) {
+        cuadro = requestAnimationFrame(() => {
+          cuadro = 0;
+          if (desplazamientoPropio.current) return;
+          const id = central();
+          if (id && id !== marcada.current) {
+            marcada.current = id;
+            vibrar();
+            setSeleccion(id);
+          }
+        });
+      }
       clearTimeout(t);
-      t = setTimeout(alParar, 110);
+      t = setTimeout(() => {
+        if (desplazamientoPropio.current) {
+          desplazamientoPropio.current = false;
+          return;
+        }
+        const id = central();
+        if (id) {
+          setSeleccion(id);
+          setCentrarEn({ id });
+        }
+      }, 120);
     };
     c.addEventListener('scroll', alDesplazar, { passive: true });
     return () => {
       clearTimeout(t);
+      cancelAnimationFrame(cuadro);
       c.removeEventListener('scroll', alDesplazar);
     };
   }, []);
@@ -120,12 +144,13 @@ export function PaginaMapa({
   };
 
   return (
-    <div className="relative h-[calc(100dvh-var(--alto-cabecera)-64px-env(safe-area-inset-bottom))] lg:h-[calc(100dvh-var(--alto-cabecera))]">
+    <div className="relative h-[calc(100dvh-var(--alto-cabecera))]">
       <Mapa
         puntos={puntos}
         tema={tema}
         satelite={satelite}
         seleccion={seleccion}
+        centrarEn={centrarEn}
         onElegir={elegirEnMapa}
         onVisibles={setVisibles}
         className="h-full w-full"
@@ -172,7 +197,7 @@ export function PaginaMapa({
       {/* Carrusel de spots del encuadre */}
       <div
         ref={carrusel}
-        className="sin-barra absolute inset-x-0 bottom-3 z-20 flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[7%] lg:px-[calc(50%-190px)]"
+        className="sin-barra absolute inset-x-0 bottom-[calc(86px+env(safe-area-inset-bottom))] z-20 flex lg:bottom-3 snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[7%] lg:px-[calc(50%-190px)]"
         aria-label="Spots en el mapa"
       >
         {tarjetas.map((f) => (
@@ -182,7 +207,7 @@ export function PaginaMapa({
         ))}
       </div>
       {visibles && tarjetas.length === 0 && (
-        <p className="vidrio vidrio-fuerte aparecer absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium text-tinta-2">
+        <p className="vidrio vidrio-fuerte aparecer absolute bottom-[calc(100px+env(safe-area-inset-bottom))] left-1/2 z-20 lg:bottom-6 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium text-tinta-2">
           No hay spots en esta zona
         </p>
       )}

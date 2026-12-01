@@ -31,7 +31,19 @@ const TRAMOS: Array<[string, number, number]> = [
   ['tarde', 16, 21],
 ];
 
-export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpotWeb; ahora: number; favorito: boolean; onFavorito: () => void }) {
+export function Spot({
+  prev,
+  ahora,
+  favorito,
+  onFavorito,
+  volver = '#/',
+}: {
+  prev: PrevisionSpotWeb;
+  ahora: number;
+  favorito: boolean;
+  onFavorito: () => void;
+  volver?: string;
+}) {
   const { spot, horas } = prev;
   const iAhora = Math.max(0, horas.findLastIndex((h) => Date.parse(h.tiempo) <= ahora));
   const actual = horas[iAhora]!;
@@ -69,7 +81,7 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
               </svg>
               Mapa
             </span>
-            <a href="#/" className="vidrio-foto pulsable absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full" aria-label="Volver">
+            <a href={volver} className="vidrio-foto pulsable absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full" aria-label="Volver">
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </a>
             <span className="vidrio-foto absolute right-3 top-3 rounded-full">

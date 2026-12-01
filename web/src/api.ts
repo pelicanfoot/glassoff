@@ -47,12 +47,11 @@ interface SeriesSpot {
 
 export class ErrorApi extends Error {}
 
-async function pedir<T>(ruta: string, senal?: AbortSignal): Promise<T> {
+async function pedir<T>(ruta: string): Promise<T> {
   let r: Response;
   try {
-    r = await fetch(ruta, { signal: senal, cache: 'no-cache' });
-  } catch (e) {
-    if ((e as Error).name === 'AbortError') throw e;
+    r = await fetch(ruta, { cache: 'no-cache' });
+  } catch {
     throw new ErrorApi('Sin conexión y sin datos guardados. Inténtalo de nuevo cuando tengas cobertura.');
   }
   if (r.status === 404) throw new ErrorApi('No hay datos publicados para esta consulta.');
@@ -67,32 +66,73 @@ export interface Estado<T> {
   recargar: () => void;
 }
 
+// --- Memoria de la sesión ---------------------------------------------------
+// Lo ya descargado se muestra al instante al volver a una pantalla (sin esqueleto) mientras se
+// comprueba en segundo plano si hay algo nuevo. Las peticiones en curso se comparten.
+const memoria = new Map<string, unknown>();
+const enCurso = new Map<string, Promise<unknown>>();
+
+function cargar<T>(ruta: string): Promise<T> {
+  const ya = enCurso.get(ruta);
+  if (ya) return ya as Promise<T>;
+  const p = pedir<T>(ruta)
+    .then((d) => {
+      memoria.set(ruta, d);
+      return d;
+    })
+    .finally(() => enCurso.delete(ruta));
+  enCurso.set(ruta, p);
+  return p;
+}
+
+const rutaSeries = (id: string) => `${BASE}series/${encodeURIComponent(id)}.json`;
+
+/** Adelanta la descarga de un spot en cuanto se toca su enlace (antes de soltar el dedo). */
+export function activarPrecarga(): void {
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#/spot/"]');
+      const id = a?.getAttribute('href')?.slice('#/spot/'.length);
+      if (id) {
+        const ruta = rutaSeries(decodeURIComponent(id));
+        if (!memoria.has(ruta)) cargar(ruta).catch(() => {});
+      }
+    },
+    { capture: true, passive: true },
+  );
+}
+
 /** Pide al montar y cuando cambia la ruta; vuelve a pedir cada `cadaMin` minutos. */
 function useFichero<T>(ruta: string | null, cadaMin = 10): Estado<T> {
-  const [datos, setDatos] = useState<T | null>(null);
+  const [datos, setDatos] = useState<T | null>(() => (ruta ? ((memoria.get(ruta) as T | undefined) ?? null) : null));
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
   const [vuelta, setVuelta] = useState(0);
-  const ultima = useRef<string | null>(null);
+  const ultima = useRef<string | null>(ruta);
 
   useEffect(() => {
     if (!ruta) return;
-    const ctrl = new AbortController();
+    let vivo = true;
     if (ultima.current !== ruta) {
-      setDatos(null);
+      setDatos((memoria.get(ruta) as T | undefined) ?? null);
       ultima.current = ruta;
     }
     setCargando(true);
-    pedir<T>(ruta, ctrl.signal)
+    cargar<T>(ruta)
       .then((d) => {
+        if (!vivo) return;
         setDatos(d);
         setError(null);
       })
       .catch((e: Error) => {
-        if (e.name !== 'AbortError') setError(e.message);
+        // Sin conexión pero con datos ya mostrados: se siguen viendo, sin mensaje de error.
+        if (vivo && !memoria.has(ruta)) setError(e.message);
       })
-      .finally(() => !ctrl.signal.aborted && setCargando(false));
-    return () => ctrl.abort();
+      .finally(() => vivo && setCargando(false));
+    return () => {
+      vivo = false;
+    };
   }, [ruta, vuelta]);
 
   useEffect(() => {
@@ -140,7 +180,7 @@ export function useResumen(nivel: IdNivel): Estado<RespuestaResumen> {
 }
 
 export function usePrevision(id: string, perfil: Perfil): Estado<RespuestaPrevision> {
-  const f = useFichero<SeriesSpot>(`${BASE}series/${encodeURIComponent(id)}.json`);
+  const f = useFichero<SeriesSpot>(rutaSeries(id));
   const ahora = useAhora();
   const datos = useMemo(() => {
     if (!f.datos) return null;

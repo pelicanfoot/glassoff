@@ -11,7 +11,7 @@ import { num } from './formato.ts';
 import { NIVELES, nivel, type IdNivel } from '@core/niveles.ts';
 import type { Perfil } from '@core/perfil.ts';
 import { Favoritos, ListaSpots } from './paginas/Inicio.tsx';
-import { Suspense, lazy, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Buscador } from './componentes/Buscador.tsx';
 // El mapa (MapLibre, ~1 MB) se carga solo al abrir su pestaña: la lista arranca mucho antes en el móvil.
 const PaginaMapa = lazy(() => import('./paginas/PaginaMapa.tsx').then((m) => ({ default: m.PaginaMapa })));
@@ -25,10 +25,39 @@ const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'ajustes'; texto: 
   { id: 'ajustes', texto: 'Ajustes', href: '#/ajustes', icono: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></> },
 ];
 
-function seccionActiva(r: Ruta): string {
-  if (r.pagina === 'spot') return 'spots';
-  if (r.pagina === 'fiabilidad') return 'ajustes';
-  return r.pagina;
+type Seccion = 'spots' | 'mapa' | 'favoritos' | 'ajustes';
+const RAIZ: Record<Seccion, string> = { spots: '#/', mapa: '#/mapa', favoritos: '#/favoritos', ajustes: '#/ajustes' };
+const hashDe = (r: Ruta) => (r.pagina === 'spot' ? `#/spot/${encodeURIComponent(r.id)}` : r.pagina === 'spots' ? '#/' : `#/${r.pagina}`);
+/** Sección de una pantalla; un spot no tiene propia: es de la sección desde la que se abrió. */
+const seccionPropia = (r: Ruta): Seccion | null => (r.pagina === 'spot' ? null : r.pagina === 'fiabilidad' ? 'ajustes' : r.pagina);
+
+/**
+ * Pestañas con memoria, como en iOS: cada sección recuerda su última pantalla (p. ej. el spot que
+ * tenías abierto desde el mapa). Al cambiar de pestaña vuelves a ella; al tocar la pestaña en la
+ * que ya estás, vas a su inicio.
+ */
+function useSecciones(ruta: Ruta) {
+  const [seccion, setSeccion] = useState<Seccion>(seccionPropia(ruta) ?? 'spots');
+  const [previa, setPrevia] = useState(ruta);
+  /** Pestaña que se acaba de tocar: la pantalla a la que lleva es de esa sección. */
+  const destino = useRef<Seccion | null>(null);
+  let actual = seccion;
+  if (claveRuta(previa) !== claveRuta(ruta)) {
+    actual = seccionPropia(ruta) ?? destino.current ?? seccion;
+    setPrevia(ruta);
+    setSeccion(actual);
+  }
+  const ultima = useRef<Record<Seccion, string>>({ ...RAIZ });
+  useEffect(() => {
+    ultima.current[actual] = hashDe(ruta);
+    destino.current = null;
+  }, [actual, ruta]);
+  /** Enlace de una pestaña: su última pantalla, o su inicio si ya estás en ella. */
+  const enlace = (s: Seccion) => (s === actual ? RAIZ[s] : ultima.current[s]);
+  const tocar = (s: Seccion) => {
+    destino.current = s;
+  };
+  return { seccion: actual, enlace, tocar };
 }
 
 const PESTANAS = SECCIONES.filter((x) => x.id !== 'ajustes');
@@ -55,15 +84,29 @@ export function App() {
   const [idNivel, setNivel] = useNivel();
   const perfil = nivel(idNivel).perfil;
   const resumen = useResumen(idNivel);
-  const activa = seccionActiva(ruta);
+  const { seccion: activa, enlace, tocar } = useSecciones(ruta);
   const [buscando, setBuscando] = useState(false);
   const entrada = useEntrada(ruta);
+  const [mapaVisitado, setMapaVisitado] = useState(ruta.pagina === 'mapa');
+  if (ruta.pagina === 'mapa' && !mapaVisitado) setMapaVisitado(true);
+  // En el mapa la página no se desplaza: solo se mueve el mapa.
+  const enMapa = ruta.pagina === 'mapa';
+  useEffect(() => {
+    if (!enMapa) return;
+    const raiz = document.documentElement;
+    raiz.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      raiz.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+  }, [enMapa]);
   const pestana = PESTANAS.findIndex((s) => s.id === activa);
   const barra = useIndicador<HTMLElement>(pestana);
 
   return (
-    <div className="min-h-dvh overflow-x-clip pb-[calc(84px+env(safe-area-inset-bottom))] pt-[var(--alto-cabecera)] lg:pb-0">
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] pt-[env(safe-area-inset-top)] backdrop-blur-2xl backdrop-saturate-150">
+    <div className={`min-h-dvh overflow-x-clip pt-[var(--alto-cabecera)] lg:pb-0 ${ruta.pagina === 'mapa' ? '' : 'pb-[calc(84px+env(safe-area-inset-bottom))]'}`}>
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--c-borde-cabecera)] bg-[color:var(--c-cabecera)] pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
           <a href="#/" aria-label="Glassoff, inicio">
             <Logo />
@@ -72,7 +115,8 @@ export function App() {
             {SECCIONES.map((s) => (
               <a
                 key={s.id}
-                href={s.href}
+                href={enlace(s.id)}
+                onClick={() => tocar(s.id)}
                 aria-current={activa === s.id ? 'page' : undefined}
                 className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium ${activa === s.id ? 'bg-superficie text-tinta ring-1 ring-borde' : 'text-tenue hover:text-tinta'}`}
               >
@@ -84,7 +128,8 @@ export function App() {
             </button>
           </nav>
           <a
-            href="#/ajustes"
+            href={enlace('ajustes')}
+            onClick={() => tocar('ajustes')}
             aria-label="Ajustes"
             className={`vidrio pulsable grid h-9 w-9 place-items-center rounded-full lg:hidden ${activa === 'ajustes' ? 'vidrio-lente' : ''}`}
           >
@@ -98,14 +143,23 @@ export function App() {
       </header>
 
       <main key={claveRuta(ruta)} className={entrada}>
-        {ruta.pagina === 'spot' && <PaginaSpot key={ruta.id} id={ruta.id} perfil={perfil} favoritos={favoritos} />}
+        {ruta.pagina === 'spot' && <PaginaSpot key={ruta.id} id={ruta.id} perfil={perfil} favoritos={favoritos} volver={RAIZ[activa]} />}
         {ruta.pagina === 'spots' && (
           <Cargando estado={resumen}>{(d) => <ListaSpots resumen={d.resumen} favoritos={favoritos} ahora={Date.parse(d.generado)} emitida={d.emitida} />}</Cargando>
         )}
         {ruta.pagina === 'favoritos' && (
           <Cargando estado={resumen}>{(d) => <Favoritos resumen={d.resumen} favoritos={favoritos} ahora={Date.parse(d.generado)} />}</Cargando>
         )}
-        {ruta.pagina === 'mapa' && (
+        {ruta.pagina === 'fiabilidad' && <Fiabilidad />}
+        {ruta.pagina === 'ajustes' && (
+          <Ajustes nivelActual={idNivel} cambiarNivel={setNivel} />
+        )}
+      </main>
+
+      {/* El mapa, una vez abierto, se queda vivo al cambiar de pestaña: al volver está al instante y
+          donde lo dejaste (sin recargar MapLibre ni las teselas). */}
+      {mapaVisitado && (
+        <div className={ruta.pagina === 'mapa' ? entrada || 'entrar-suave' : 'hidden'} aria-hidden={ruta.pagina !== 'mapa'}>
           <Cargando estado={resumen}>
             {(d) => (
               <Suspense fallback={<div className="h-[60dvh] animate-pulse bg-superficie-2" />}>
@@ -113,12 +167,8 @@ export function App() {
               </Suspense>
             )}
           </Cargando>
-        )}
-        {ruta.pagina === 'fiabilidad' && <Fiabilidad />}
-        {ruta.pagina === 'ajustes' && (
-          <Ajustes nivelActual={idNivel} cambiarNivel={setNivel} />
-        )}
-      </main>
+        </div>
+      )}
 
 
       {/* Barra inferior flotante (móvil) + botón de búsqueda */}
@@ -129,8 +179,11 @@ export function App() {
             <a
               key={s.id}
               data-opcion
-              href={s.href}
-              onClick={() => activa !== s.id && vibrar()}
+              href={enlace(s.id)}
+              onClick={() => {
+                tocar(s.id);
+                if (activa !== s.id) vibrar();
+              }}
               aria-current={activa === s.id ? 'page' : undefined}
               className={`pulsable relative flex flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-semibold transition-colors ${activa === s.id ? 'text-tinta' : 'text-tinta-2'}`}
             >
@@ -162,15 +215,18 @@ function PaginaSpot({
   id,
   perfil,
   favoritos,
+  volver,
 }: {
   id: string;
   perfil: Perfil;
   favoritos: { esFavorito: (id: string) => boolean; alternar: (id: string) => void };
+  /** Adónde lleva la flecha de volver: la sección desde la que se abrió el spot. */
+  volver: string;
 }) {
   const prev = usePrevision(id, perfil);
   return (
     <Cargando estado={prev}>
-      {(d) => <Spot prev={d} ahora={Date.parse(d.generado)} favorito={favoritos.esFavorito(id)} onFavorito={() => favoritos.alternar(id)} />}
+      {(d) => <Spot prev={d} ahora={Date.parse(d.generado)} favorito={favoritos.esFavorito(id)} onFavorito={() => favoritos.alternar(id)} volver={volver} />}
     </Cargando>
   );
 }

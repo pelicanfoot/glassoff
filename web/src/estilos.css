@@ -62,12 +62,23 @@
   /* Cabecera fija: barra de 48 px más la zona de la barra de estado (iPhone a pantalla completa). */
   --alto-barra: 48px;
   --alto-cabecera: calc(var(--alto-barra) + env(safe-area-inset-top));
+  /* Opaca a propósito: en iOS 26, bajo una cabecera translúcida Safari pone su propio velo
+     difuminado (y tapa el logo); con una opaca, extiende su color a la barra de estado. */
+  --c-cabecera: #f2f4f6;
+  --c-borde-cabecera: rgb(0 0 0 / 0.07);
+}
+[data-tema='oscuro'] {
+  --c-cabecera: #0e1013;
+  --c-borde-cabecera: rgb(255 255 255 / 0.07);
 }
 
 html {
   /* Sin rebote al tirar más allá del principio o del final: la cabecera y el fondo no se
      despegan (en iOS el rebote dejaba ver una franja sobre la cabecera). */
   overscroll-behavior-y: none;
+  /* Sin zoom de página ni doble toque para ampliar (como una app): se desplaza con un dedo y
+     el pellizco solo lo usa el mapa, que gestiona sus propios gestos. */
+  touch-action: pan-x pan-y;
   font-family: var(--font-sans);
   color: var(--c-tinta);
   -webkit-font-smoothing: antialiased;
@@ -122,7 +133,13 @@ html .maplibregl-ctrl.maplibregl-ctrl-group {
    inicio del iPhone (mapa satélite a pantalla completa). */
 .mapa-carrusel .maplibregl-ctrl-bottom-right,
 .mapa-carrusel .maplibregl-ctrl-bottom-left {
-  bottom: 108px;
+  bottom: calc(190px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .mapa-carrusel .maplibregl-ctrl-bottom-right,
+  .mapa-carrusel .maplibregl-ctrl-bottom-left {
+    bottom: 108px;
+  }
 }
 .mapa-completo .maplibregl-ctrl-bottom-right {
   bottom: env(safe-area-inset-bottom);
