@@ -5,3 +5,4 @@ data/cache/
 salida/
 .DS_Store
 dist/
+web/public/datos/

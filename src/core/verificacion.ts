@@ -206,6 +206,10 @@ export interface Conclusion {
  */
 export function conclusiones(ms: Metrica[], nombre: (modelo: string) => string): Conclusion[] {
   const out: Conclusion[] = [];
+  const inicio = (id: string) => {
+    const n = nombre(id);
+    return n.charAt(0).toUpperCase() + n.slice(1);
+  };
   const regiones = [...new Set(ms.map((m) => m.region))];
   for (const region of regiones) {
     const altura1 = ms.filter((m) => m.region === region && m.variable === 'altura' && m.diaPrevio === 1 && m.suficiente);
@@ -213,14 +217,14 @@ export function conclusiones(ms: Metrica[], nombre: (modelo: string) => string):
       const mejor = [...altura1].sort((a, b) => a.mae - b.mae)[0]!;
       out.push({
         region,
-        texto: `${nombre(mejor.modelo)} es el que mejor acierta la altura a 1 día (error medio ±${mejor.mae.toFixed(2).replace('.', ',')} m).`,
+        texto: `${inicio(mejor.modelo)} es el que mejor acierta la altura a 1 día (error medio ±${mejor.mae.toFixed(2).replace('.', ',')} m).`,
       });
     }
     for (const m of altura1) {
       if (m.sesgoRelativo !== null && Math.abs(m.sesgoRelativo) >= 0.1) {
         out.push({
           region,
-          texto: `${nombre(m.modelo)} ${m.sesgoRelativo > 0 ? 'sobrestima' : 'subestima'} la altura un ${Math.round(Math.abs(m.sesgoRelativo) * 100)} %.`,
+          texto: `${inicio(m.modelo)} ${m.sesgoRelativo > 0 ? 'sobrestima' : 'subestima'} la altura un ${Math.round(Math.abs(m.sesgoRelativo) * 100)} %.`,
         });
       }
     }

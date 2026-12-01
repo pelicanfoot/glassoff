@@ -32,15 +32,15 @@ export function etiquetaNota(nota: number, limitante: string | null | undefined,
   if (nota >= 0.5 || alturaRompiente < 0.25) return nivelDeNota(nota).etiqueta;
   switch (limitante) {
     case 'tamano':
-      return alturaRompiente >= 1 ? 'Grande para ti' : 'Muy pequeño';
+      return alturaRompiente >= 1 ? 'Grande para tu nivel' : 'Demasiado pequeño';
     case 'viento':
       return 'Revuelto';
     case 'direccion':
-      return 'No entra';
+      return 'Dirección desfavorable';
     case 'periodo':
       return 'Mar de viento';
     case 'marea':
-      return 'Marea mala';
+      return 'Marea desfavorable';
     default:
       return nivelDeNota(nota).etiqueta;
   }

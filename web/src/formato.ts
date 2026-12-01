@@ -44,7 +44,7 @@ export const diaLargo = (fecha: string) => {
   const p = partes(fecha);
   return `${DIAS_LARGOS[p.dow]} ${p.d} ${MESES[p.m - 1]}`;
 };
-export const hh = (h: number) => `${String(h).padStart(2, '0')}h`;
+export const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
 
 export function horaLocal(iso: string, zona: string): string {
   return new Intl.DateTimeFormat('es-ES', { timeZone: zona, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));

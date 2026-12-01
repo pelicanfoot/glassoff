@@ -3,7 +3,6 @@ import { REGIONES } from '@core/spots.ts';
 import { useCalibracion, useFiabilidad, type MetricaWeb, type RespuestaCalibracion, type RespuestaFiabilidad } from '../api.ts';
 import { Tarjeta } from '../componentes/basicos.tsx';
 import { useAncho } from '../componentes/GraficoDia.tsx';
-import type { PerfilUsuario } from '../estado.ts';
 import { NOMBRE_REGION, diaLargo, num } from '../formato.ts';
 import { NOMBRE_CORTO } from './Inicio.tsx';
 
@@ -47,9 +46,9 @@ const NOMBRES: Record<string, string> = {
   dmi_harmonie_arome_europe: 'HARMONIE (DMI)',
 };
 
-export function Fiabilidad({ perfil }: { perfil: PerfilUsuario }) {
+export function Fiabilidad() {
   const fiab = useFiabilidad();
-  const cal = useCalibracion(perfil);
+  const cal = useCalibracion();
 
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-5">
@@ -81,7 +80,7 @@ function Modelos({ datos }: { datos: RespuestaFiabilidad }) {
   if (datos.comparaciones === 0) {
     return (
       <Tarjeta titulo="Modelos frente a boyas">
-        <p className="text-[14px] text-tinta-2">Aún no hay datos de verificación. Ejecuta <code>npm run glassoff -- verificacion</code> para descargar los últimos 60 días.</p>
+        <p className="text-[14px] text-tinta-2">Todavía no hay datos de verificación. Se generan automáticamente en las próximas horas.</p>
       </Tarjeta>
     );
   }
@@ -247,7 +246,7 @@ function Calibracion({ datos }: { datos: RespuestaCalibracion }) {
   return (
     <Tarjeta titulo="Propuestas de calibración">
       <p className="text-[13.5px] text-tinta-2">
-        Glassoff no cambia nada solo. Estas son las mejoras que se podrían aplicar, medidas con los últimos 20 días (que el ajuste no ha visto).
+        Ningún ajuste se aplica automáticamente. Estas son las mejoras posibles, evaluadas con los últimos 20 días, que el ajuste no ha utilizado.
       </p>
       {filas.length > 0 ? (
         <div className="-mx-1 mt-3 overflow-x-auto px-1">

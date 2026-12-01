@@ -86,6 +86,10 @@ CREATE TABLE IF NOT EXISTS sesiones (
   comentario   TEXT NOT NULL DEFAULT '',
   creada       TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS meta (
+  clave TEXT PRIMARY KEY,
+  valor TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS incidencias (
   ejecucion_id INTEGER NOT NULL REFERENCES ejecuciones(id) ON DELETE CASCADE,
   spot_id      TEXT,
@@ -346,6 +350,19 @@ export class BaseDeDatos {
       )
       .get(antesDe, spotId) as unknown as Ejecucion | undefined;
     return e ? { ejecucion: e, datos: this.datosDeEjecucion(e.id, spotId) } : null;
+  }
+
+  meta(clave: string): string | null {
+    const f = this.db.prepare('SELECT valor FROM meta WHERE clave = ?').get(clave) as { valor: string } | undefined;
+    return f?.valor ?? null;
+  }
+
+  ponerMeta(clave: string, valor: string): void {
+    this.db.prepare('INSERT INTO meta (clave, valor) VALUES (?, ?) ON CONFLICT (clave) DO UPDATE SET valor = excluded.valor').run(clave, valor);
+  }
+
+  hayPrevisionesBoya(): boolean {
+    return !!this.db.prepare('SELECT 1 FROM prevision_boya LIMIT 1').get();
   }
 
   /** Aplica la política de retención. Devuelve cuántas ejecuciones se borraron. */

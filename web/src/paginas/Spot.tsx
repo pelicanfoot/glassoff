@@ -13,7 +13,7 @@ import { NOMBRE_REGION, cardinal, diaCorto, diaLargo, hh, horaLocal, nombreModel
 
 const NOMBRE_FACTOR: Record<NombreFactor, string> = {
   direccion: 'Dirección del swell',
-  tamano: 'Tamaño para ti',
+  tamano: 'Tamaño para tu nivel',
   periodo: 'Periodo',
   viento: 'Viento',
   marea: 'Marea',
@@ -95,8 +95,8 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
             </div>
             <details className="group mt-4 border-t border-borde pt-3">
               <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-medium">
-                <span>Por qué un {num(actual.nota)}</span>
-                <span className="text-[12.5px] text-tenue group-open:hidden">{actual.limitante ? `limita: ${NOMBRE_FACTOR[actual.limitante].toLowerCase()}` : 'ver'}</span>
+                <span>Por qué esta nota</span>
+                <span className="text-[12.5px] text-tenue group-open:hidden">{actual.limitante ? `Factor limitante: ${NOMBRE_FACTOR[actual.limitante].toLowerCase()}` : 'Ver detalle'}</span>
               </summary>
               <div className="mt-3">
                 <Factores h={actual} />
@@ -131,7 +131,7 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
           )}
         </div>
 
-        <Tarjeta titulo="Surf" extra={<span className="text-[12px] text-tenue">toca una hora</span>}>
+        <Tarjeta titulo="Surf" extra={<span className="text-[12px] text-tenue">Toca una hora para ver el detalle</span>}>
           {hSel && <LecturaHora h={hSel} />}
           <div className="mt-3">
             <GraficoDia horas={horasDia} seleccion={hSel?.tiempo ?? null} onSeleccion={setSel} escalaMax={escalaMax} />
@@ -160,7 +160,7 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
                         <strong className="tabular-nums">{num(c.altura)} m</strong> · {num(c.periodo, 0)} s · {cardinal(c.direccion)}
                       </div>
                       <div className="text-[12px] text-tenue">
-                        {NOMBRE_COMPONENTE[c.tipo]} · {c.deTierra ? 'no entra' : c.factorDireccion >= 0.99 ? 'entra de lleno' : `entra al ${Math.round(c.factorDireccion * 100)} %`}
+                        {NOMBRE_COMPONENTE[c.tipo]} · {c.deTierra ? 'no llega: viene de tierra' : c.factorDireccion >= 0.99 ? 'dentro de la ventana' : `aprovechamiento del ${Math.round(c.factorDireccion * 100)} %`}
                       </div>
                     </div>
                   </li>
@@ -334,7 +334,7 @@ function ComparaModelos({ h }: { h: HoraWeb }) {
           ))}
         </tbody>
       </table>
-      <p className="text-[12px] text-tenue">Cada fila: la nota que saldría con ese modelo. Si difieren mucho, baja la fiabilidad ({h.confianza.motivo}).</p>
+      <p className="text-[12px] text-tenue">Cada fila muestra la nota que resultaría con ese modelo. Cuanto más difieren, menor es la fiabilidad ({h.confianza.motivo}).</p>
     </div>
   );
 }

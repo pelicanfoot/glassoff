@@ -200,9 +200,9 @@ describe('escala', () => {
 
 describe('etiqueta con motivo', () => {
   it('no dice "Plato" si hay olas pero la nota es ~0', () => {
-    expect(etiquetaNota(0, 'tamano', 1.9)).toBe('Grande para ti');
+    expect(etiquetaNota(0, 'tamano', 1.9)).toBe('Grande para tu nivel');
     expect(etiquetaNota(0.2, 'viento', 0.8)).toBe('Revuelto');
-    expect(etiquetaNota(0, 'direccion', 0.6)).toBe('No entra');
+    expect(etiquetaNota(0, 'direccion', 0.6)).toBe('Dirección desfavorable');
     expect(etiquetaNota(0, 'tamano', 0.1)).toBe('Plato');
     expect(etiquetaNota(3.2, 'viento', 1)).toBe('Merece la pena');
   });

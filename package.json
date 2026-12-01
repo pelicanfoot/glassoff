@@ -20,7 +20,9 @@
     "web": "vite",
     "dev": "tsx scripts/dev.ts",
     "servidor": "tsx src/server/servidor.ts",
-    "build": "vite build"
+    "build": "vite build",
+    "publicar": "tsx scripts/publicar.ts",
+    "datos:local": "tsx scripts/publicar.ts --salida web/public/datos --sin-descarga"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

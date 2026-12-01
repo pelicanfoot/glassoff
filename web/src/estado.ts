@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { NIVEL_POR_DEFECTO, nivelMasCercano, type IdNivel } from '@core/niveles.ts';
 
 /** Estado persistente en localStorage (favoritos, perfil, tema). */
 export function useLocal<T>(clave: string, inicial: T): [T, (v: T) => void] {
@@ -96,14 +97,24 @@ export function useMedia(consulta: string): boolean {
 }
 
 
-export interface PerfilUsuario {
-  alturaMin: number;
-  alturaMax: number;
-}
-
-export const PERFIL_INICIAL: PerfilUsuario = { alturaMin: 0.5, alturaMax: 1.3 };
-
-/** Tu rango de altura preferido (m en rompiente). Viaja en cada petición a la API. */
-export function usePerfil(): [PerfilUsuario, (p: PerfilUsuario) => void] {
-  return useLocal<PerfilUsuario>('perfil', PERFIL_INICIAL);
+/** Nivel de "Tus olas" (rango fijo de altura). Migra el rango libre guardado por versiones anteriores. */
+export function useNivel(): [IdNivel, (n: IdNivel) => void] {
+  const inicial = (): IdNivel => {
+    try {
+      const n = localStorage.getItem('glassoff:nivel');
+      if (n) return JSON.parse(n) as IdNivel;
+      const p = localStorage.getItem('glassoff:perfil');
+      if (p) return nivelMasCercano(JSON.parse(p));
+    } catch {
+      /* valores corruptos: nivel por defecto */
+    }
+    return NIVEL_POR_DEFECTO;
+  };
+  const [n, setN] = useState<IdNivel>(inicial);
+  const cambiar = useCallback((x: IdNivel) => {
+    setN(x);
+    localStorage.setItem('glassoff:nivel', JSON.stringify(x));
+    localStorage.removeItem('glassoff:perfil');
+  }, []);
+  return [n, cambiar];
 }

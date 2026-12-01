@@ -12,10 +12,10 @@
  * recalcula con la misma lógica pura de src/core, así no hay dos implementaciones.
  */
 import { Hono } from 'hono';
-import { MODELOS_OLEAJE, MODELOS_VIENTO, creditos } from '../core/openmeteo/modelos.ts';
-import { proponerPesos, proponerPorSesiones } from '../core/calibracion.ts';
+import { creditos } from '../core/openmeteo/modelos.ts';
+import { proponerPorSesiones } from '../core/calibracion.ts';
+import { informeCalibracion, informeFiabilidad } from './informes.ts';
 import { esquemaNuevaSesion, resumirSesiones, type Sesion, type SesionComparada } from '../core/sesiones.ts';
-import { CONSENSO, calcularMetricas, comparaciones, conclusiones } from '../core/verificacion.ts';
 import { PERFIL_POR_DEFECTO, type Perfil } from '../core/perfil.ts';
 import { construirPrevision } from '../core/prevision.ts';
 import type { Spot } from '../core/spots.ts';
@@ -36,10 +36,7 @@ export interface OpcionesApi {
 
 export class ErrorPerfil extends Error {}
 
-export function nombreModelo(id: string): string {
-  if (id === CONSENSO) return 'El consenso de Glassoff';
-  return MODELOS_OLEAJE.find((m) => m.id === id)?.nombre ?? MODELOS_VIENTO.find((m) => m.id === id)?.nombre ?? id;
-}
+export { nombreModelo } from './informes.ts';
 
 /** Lee y valida el perfil de la query (?min=&max=). Admite coma decimal. */
 export function leerPerfil(min: string | undefined, max: string | undefined): Perfil {
@@ -165,24 +162,7 @@ export function crearApi(o: OpcionesApi): Hono {
   app.get('/api/fiabilidad', (c) => {
     const dias = Math.min(60, Math.max(1, Number(c.req.query('dias') ?? 60)));
     if (cacheFiabilidad && cacheFiabilidad.dias === dias && Date.now() - cacheFiabilidad.t < 10 * 60_000) return c.json(cacheFiabilidad.datos);
-    const t = ahora();
-    const desde = new Date(t.getTime() - dias * 86400_000).toISOString().slice(0, 16) + 'Z';
-    const regionDe = new Map(o.boyas.map((b) => [b.id, b.region]));
-    const pares = o.db.paresVerificacion(desde);
-    const cs = comparaciones(pares, (id) => regionDe.get(id));
-    const metricas = calcularMetricas(cs);
-    const rango = o.db.rangoObservaciones();
-    const datos = {
-      generado: t.toISOString(),
-      dias,
-      desde: pares.reduce<string | null>((m, p) => (m === null || p.valido < m ? p.valido : m), null),
-      hasta: pares.reduce<string | null>((m, p) => (m === null || p.valido > m ? p.valido : m), null),
-      boyas: new Set(pares.map((p) => p.boyaId)).size,
-      comparaciones: cs.length,
-      observaciones: rango.n,
-      metricas,
-      conclusiones: conclusiones(metricas, nombreModelo),
-    };
+    const datos = informeFiabilidad(o.db, o.boyas, ahora(), dias);
     cacheFiabilidad = { t: Date.now(), dias, datos };
     return c.json(datos);
   });
@@ -191,14 +171,8 @@ export function crearApi(o: OpcionesApi): Hono {
   app.get('/api/calibracion', (c) => {
     const perfil = leerPerfil(c.req.query('min'), c.req.query('max'));
     const t = ahora();
-    const desde = new Date(t.getTime() - 60 * 86400_000).toISOString().slice(0, 16) + 'Z';
-    const regionDe = new Map(o.boyas.map((b) => [b.id, b.region]));
     const sesiones = o.db.sesiones().map((s) => comparar(s, perfil));
-    return c.json({
-      pesos: proponerPesos(o.db.paresVerificacion(desde), (id) => regionDe.get(id)),
-      sesiones: proponerPorSesiones(resumirSesiones(sesiones)),
-      nombres: Object.fromEntries([...MODELOS_OLEAJE, ...MODELOS_VIENTO].map((m) => [m.id, m.nombre])),
-    });
+    return c.json({ ...informeCalibracion(o.db, o.boyas, t), sesiones: proponerPorSesiones(resumirSesiones(sesiones)) });
   });
 
   app.get('/api/boyas/:id', async (c) => {

@@ -21,7 +21,10 @@ export interface BoyaRef {
 
 export interface MomentoWeb {
   tiempo: string;
+  /** Fecha local (AAAA-MM-DD) en la zona del spot. */
+  fecha: string;
   horaLocal: number;
+  deDia: boolean;
   nota: number;
   alturaRompiente: number;
   viento: { velocidad: number; direccion: number; tipo: TipoViento } | null;
@@ -57,6 +60,13 @@ export interface ResumenSpotWeb {
   proximaMarea: { tipo: 'pleamar' | 'bajamar'; tiempo: string } | null;
   /** Hoy y los 4 días siguientes, con tres tramos (mañana, mediodía, tarde). */
   dias: DiaTramosWeb[];
+  /**
+   * Horas desde 1 h antes de generar hasta 36 h después. Permiten recalcular "ahora" y
+   * "próximas horas" en el móvil cuando el resumen publicado tiene unas horas.
+   */
+  horas: MomentoWeb[];
+  /** Próximas pleamares y bajamares. */
+  mareas: Array<{ tipo: 'pleamar' | 'bajamar'; tiempo: string }>;
 }
 
 export interface TramoWeb {
@@ -141,7 +151,9 @@ export function momento(h: HoraPrevision | null | undefined): MomentoWeb | null 
   if (!h) return null;
   return {
     tiempo: h.tiempo,
+    fecha: h.local.fecha,
     horaLocal: h.local.hora,
+    deDia: h.esDeDia,
     nota: h.valoracion.nota,
     alturaRompiente: h.valoracion.alturaRompiente,
     viento: h.viento && h.valoracion.viento
@@ -193,7 +205,11 @@ export function resumenSpot(spot: Spot, p: Prevision, ahora: Date): ResumenSpotW
       const m = p.mareas.find((x) => Date.parse(x.tiempo) > ahora.getTime());
       return m ? { tipo: m.tipo, tiempo: m.tiempo } : null;
     })(),
-    dias: hoyFecha ? diasConTramos(p, hoyFecha, 5) : [],
+    dias: hoyFecha ? diasConTramos(p, hoyFecha, 6) : [],
+    horas: p.horas
+      .filter((h) => Date.parse(h.tiempo) >= ahora.getTime() - 3600_000 && Date.parse(h.tiempo) <= ahora.getTime() + 36 * 3600_000)
+      .map((h) => momento(h)!),
+    mareas: p.mareas.filter((m) => Date.parse(m.tiempo) > ahora.getTime()).slice(0, 6).map((m) => ({ tipo: m.tipo, tiempo: m.tiempo })),
   };
 }
 
@@ -247,5 +263,41 @@ export function previsionWeb(spot: Spot, p: Prevision, emitida: string, ahora: D
     mareas: p.mareas.filter((m) => Date.parse(m.tiempo) >= desde),
     avisos: p.avisos,
     boya: boyaMasCercana(spot.playa, boyas),
+  };
+}
+
+/**
+ * Pone al día un resumen generado antes (publicación estática): elige la hora actual,
+ * las próximas 6 h, la próxima marea y, si ha cambiado el día, hoy/mañana y la tira de días.
+ * Función pura: el móvil la aplica con su propio reloj.
+ */
+export function refrescarResumen(r: ResumenSpotWeb, ahora: Date, hoyLocal: string): ResumenSpotWeb {
+  const t = ahora.getTime();
+  const pasadas = r.horas.filter((h) => Date.parse(h.tiempo) <= t);
+  const actual = pasadas.at(-1) ?? r.ahora;
+  const ventana = r.horas.filter((h) => h.deDia && Date.parse(h.tiempo) >= t - 3600_000 && Date.parse(h.tiempo) <= t + 6 * 3600_000);
+  const proximas = ventana.reduce<MomentoWeb | null>((m, h) => (!m || h.nota > m.nota ? h : m), null);
+  const mareas = r.mareas.filter((m) => Date.parse(m.tiempo) > t);
+
+  let hoy = r.hoy;
+  let manana = r.manana;
+  if (hoy && hoy.fecha < hoyLocal) {
+    hoy = manana && manana.fecha === hoyLocal ? manana : null;
+    manana = null;
+  }
+  // La mejor hora de hoy no puede ser una que ya pasó: se recalcula con las horas disponibles.
+  if (hoy) {
+    const restantes = r.horas.filter((h) => h.fecha === hoy!.fecha && h.deDia && Date.parse(h.tiempo) >= t - 3600_000);
+    const mejor = restantes.reduce<MomentoWeb | null>((m, h) => (!m || h.nota > m.nota ? h : m), null);
+    hoy = { ...hoy, mejor: mejor ?? (hoy.fecha === r.hoy?.fecha ? null : hoy.mejor) };
+  }
+  return {
+    ...r,
+    ahora: actual,
+    proximas,
+    hoy,
+    manana,
+    proximaMarea: mareas[0] ?? null,
+    dias: r.dias.filter((d) => d.fecha >= hoyLocal).slice(0, 5),
   };
 }

@@ -3,10 +3,12 @@ import { usePrevision, useResumen, type Estado } from './api.ts';
 import { Fiabilidad } from './paginas/Fiabilidad.tsx';
 import { Logo } from './componentes/basicos.tsx';
 import {
-  PERFIL_INICIAL, useFavoritos, usePerfil, useRuta, useTema,
-  type PerfilUsuario, type Ruta,
+  useFavoritos, useNivel, useRuta, useTema,
+  type Ruta,
 } from './estado.ts';
 import { num } from './formato.ts';
+import { NIVELES, nivel, type IdNivel } from '@core/niveles.ts';
+import type { Perfil } from '@core/perfil.ts';
 import { Favoritos, ListaSpots } from './paginas/Inicio.tsx';
 import { Suspense, lazy, useState } from 'react';
 import { Buscador } from './componentes/Buscador.tsx';
@@ -32,8 +34,9 @@ export function App() {
   const ruta = useRuta();
   const tema = useTema();
   const favoritos = useFavoritos();
-  const [perfil, setPerfil] = usePerfil();
-  const resumen = useResumen(perfil);
+  const [idNivel, setNivel] = useNivel();
+  const perfil = nivel(idNivel).perfil;
+  const resumen = useResumen(idNivel);
   const activa = seccionActiva(ruta);
   const [buscando, setBuscando] = useState(false);
 
@@ -90,9 +93,9 @@ export function App() {
             )}
           </Cargando>
         )}
-        {ruta.pagina === 'fiabilidad' && <Fiabilidad perfil={perfil} />}
+        {ruta.pagina === 'fiabilidad' && <Fiabilidad />}
         {ruta.pagina === 'ajustes' && (
-          <Ajustes perfil={perfil} cambiarPerfil={setPerfil} />
+          <Ajustes nivelActual={idNivel} cambiarNivel={setNivel} />
         )}
       </main>
 
@@ -137,7 +140,7 @@ function PaginaSpot({
   favoritos,
 }: {
   id: string;
-  perfil: PerfilUsuario;
+  perfil: Perfil;
   favoritos: { esFavorito: (id: string) => boolean; alternar: (id: string) => void };
 }) {
   const prev = usePrevision(id, perfil);
@@ -171,54 +174,38 @@ function Cargando<T>({ estado, children }: { estado: Estado<T>; children: (d: T)
   );
 }
 
-const NIVELES: Array<{ nombre: string; perfil: PerfilUsuario }> = [
-  { nombre: 'Iniciación', perfil: { alturaMin: 0.3, alturaMax: 0.9 } },
-  { nombre: 'Principiante-intermedio', perfil: PERFIL_INICIAL },
-  { nombre: 'Intermedio', perfil: { alturaMin: 0.8, alturaMax: 1.8 } },
-  { nombre: 'Avanzado', perfil: { alturaMin: 1.2, alturaMax: 2.5 } },
-  { nombre: 'Experto', perfil: { alturaMin: 1.8, alturaMax: 4 } },
-];
 
 const titulo = 'mb-2 text-[13px] font-semibold uppercase tracking-wide text-tenue';
 
-function Ajustes({ perfil, cambiarPerfil }: { perfil: PerfilUsuario; cambiarPerfil: (p: PerfilUsuario) => void }) {
-  const ajustar = (campo: keyof PerfilUsuario, delta: number) => {
-    const v = Math.round((perfil[campo] + delta) * 10) / 10;
-    const nuevo = { ...perfil, [campo]: v };
-    if (nuevo.alturaMin >= 0.1 && nuevo.alturaMax <= 8 && nuevo.alturaMax - nuevo.alturaMin >= 0.2) cambiarPerfil(nuevo);
-  };
+function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarNivel: (n: IdNivel) => void }) {
   return (
     <div className="mx-auto max-w-xl space-y-7 px-4 py-5">
       <h1 className="text-[30px] font-bold tracking-[-0.03em]">Ajustes</h1>
 
       <section>
         <h2 className={titulo}>Tus olas</h2>
-        <div className="vidrio rounded-3xl p-4">
-          <p className="text-[14px] text-tinta-2">
-            El tamaño de ola con el que disfrutas (en la orilla). Las notas se calculan para ti: una ola fuera de este rango puntúa menos aunque las condiciones sean buenas.
+        <div className="vidrio rounded-3xl p-2">
+          <p className="px-2 pb-2 pt-1 text-[13.5px] text-tinta-2">
+            El tamaño de ola con el que disfrutas, medido en la orilla. Las notas se calculan para tu nivel.
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {(['alturaMin', 'alturaMax'] as const).map((campo) => (
-              <div key={campo}>
-                <div className="text-[12px] font-medium text-tenue">{campo === 'alturaMin' ? 'Desde' : 'Hasta'}</div>
-                <div className="vidrio-lente mt-1 flex items-center justify-between rounded-2xl">
-                  <button onClick={() => ajustar(campo, -0.1)} className="pulsable h-11 w-11 text-[20px] font-semibold" aria-label={`Bajar ${campo === 'alturaMin' ? 'mínimo' : 'máximo'}`}>−</button>
-                  <span className="text-[20px] font-bold tabular-nums">{num(perfil[campo])} m</span>
-                  <button onClick={() => ajustar(campo, 0.1)} className="pulsable h-11 w-11 text-[20px] font-semibold" aria-label={`Subir ${campo === 'alturaMin' ? 'mínimo' : 'máximo'}`}>+</button>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div role="radiogroup" aria-label="Nivel" className="space-y-1">
             {NIVELES.map((n) => {
-              const activo = n.perfil.alturaMin === perfil.alturaMin && n.perfil.alturaMax === perfil.alturaMax;
+              const activo = n.id === nivelActual;
               return (
                 <button
-                  key={n.nombre}
-                  onClick={() => cambiarPerfil(n.perfil)}
-                  className={`pulsable h-8 rounded-full px-3 text-[13px] font-medium ${activo ? 'bg-tinta text-fondo' : 'vidrio-lente text-tinta-2'}`}
+                  key={n.id}
+                  role="radio"
+                  aria-checked={activo}
+                  onClick={() => cambiarNivel(n.id)}
+                  className={`pulsable flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left ${activo ? 'vidrio-lente' : ''}`}
                 >
-                  {n.nombre}
+                  <span className="text-[15px] font-semibold">{n.nombre}</span>
+                  <span className="flex items-center gap-2 text-[13.5px] tabular-nums text-tinta-2">
+                    {num(n.perfil.alturaMin)}–{num(n.perfil.alturaMax)} m
+                    <span className={`grid h-5 w-5 place-items-center rounded-full ${activo ? 'bg-tinta text-fondo' : 'ring-1 ring-borde'}`} aria-hidden="true">
+                      {activo && <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5 9-10" /></svg>}
+                    </span>
+                  </span>
                 </button>
               );
             })}

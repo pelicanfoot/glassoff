@@ -53,7 +53,7 @@ export function Buscador({ spots, onCerrar }: { spots: ResumenSpotWeb[]; onCerra
             </button>
           </li>
         ))}
-        {res.length === 0 && <li className="px-2 py-6 text-[14px] text-tenue">No hay spots con "{q}".</li>}
+        {res.length === 0 && <li className="px-2 py-6 text-[14px] text-tenue">Sin resultados para «{q}».</li>}
       </ul>
     </div>
   );

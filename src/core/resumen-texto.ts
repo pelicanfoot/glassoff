@@ -11,14 +11,15 @@ export interface TextoResumen {
 }
 
 function categoria(nota: number): string {
-  if (nota < 0.5) return 'Plato';
-  if (nota < 1.5) return 'Poca cosa';
-  if (nota < 2.5) return 'Surfeable';
+  if (nota < 0.5) return 'Sin olas';
+  if (nota < 1.5) return 'Condiciones flojas';
+  if (nota < 2.5) return 'Condiciones aceptables';
   if (nota < 3.5) return 'Buenas condiciones';
   return 'Muy buenas condiciones';
 }
 
 const num = (x: number) => x.toFixed(1).replace('.', ',');
+const hora = (h: number) => `${String(h).padStart(2, '0')}:00`;
 const rango = (a: number, b: number) => (Math.abs(b - a) < 0.1 ? `${num(a)} m` : `${num(a)}–${num(b)} m`);
 
 /** @param ambito por ejemplo "en el Cantábrico" o "en tus favoritos" */
@@ -31,14 +32,14 @@ export function resumenTexto(spots: ResumenSpotWeb[], ambito: string): TextoResu
   const mejorManana = conManana.reduce<ResumenSpotWeb | null>((m, s) => (!m || s.manana!.mejor!.nota > m.manana!.mejor!.nota ? s : m), null);
 
   let titular: string;
-  if (!mejorHoy) titular = `Se acabó la luz por hoy ${ambito}.`;
+  if (!mejorHoy) titular = `No quedan horas de luz hoy ${ambito}.`;
   else {
     const n = mejorHoy.hoy!.mejor!.nota;
     const c = categoria(n);
     titular =
       n < 0.5
         ? `${c} el resto del día ${ambito}.`
-        : `${c} el resto del día: lo mejor, ${mejorHoy.nombre} a las ${mejorHoy.hoy!.mejor!.horaLocal} h.`;
+        : `${c} el resto del día. Mejor opción: ${mejorHoy.nombre} a las ${hora(mejorHoy.hoy!.mejor!.horaLocal)}.`;
   }
 
   let detalle = '';
@@ -46,11 +47,11 @@ export function resumenTexto(spots: ResumenSpotWeb[], ambito: string): TextoResu
     const nM = mejorManana.manana!.mejor!.nota;
     const nH = mejorHoy?.hoy?.mejor?.nota ?? 0;
     const d = mejorManana.manana!;
-    const tendencia = nM - nH >= 0.7 ? 'Mañana mejora' : nH - nM >= 0.7 ? 'Mañana empeora' : 'Mañana, parecido';
+    const tendencia = nM - nH >= 0.7 ? 'Mañana mejora' : nH - nM >= 0.7 ? 'Mañana empeora' : 'Mañana, condiciones similares';
     detalle =
       nM < 0.5
-        ? `${tendencia}: plato.`
-        : `${tendencia}: ${mejorManana.nombre}, ${rango(d.alturaMin ?? d.mejor!.alturaRompiente, d.alturaMax ?? d.mejor!.alturaRompiente)} a las ${d.mejor!.horaLocal} h${d.mejor!.viento?.tipo === 'offshore' ? ' con terral' : ''}.`;
+        ? `${tendencia}: sin olas.`
+        : `${tendencia}: ${mejorManana.nombre}, ${rango(d.alturaMin ?? d.mejor!.alturaRompiente, d.alturaMax ?? d.mejor!.alturaRompiente)} a las ${hora(d.mejor!.horaLocal)}${d.mejor!.viento?.tipo === 'offshore' ? ' con terral' : ''}.`;
   }
   return { titular, detalle };
 }

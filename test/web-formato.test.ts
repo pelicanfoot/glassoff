@@ -30,17 +30,17 @@ describe('formato de la web', () => {
   it('fechas y horas en español y en la zona del spot', () => {
     expect(diaCorto('2026-12-01')).toBe('Mar 1');
     expect(diaLargo('2026-12-06')).toBe('domingo 6 dic');
-    expect(hh(8)).toBe('08h');
+    expect(hh(8)).toBe('08:00');
     expect(horaLocal('2026-12-01T13:00Z', 'Europe/Madrid')).toBe('14:00');
     expect(horaLocal('2026-12-01T13:00Z', 'Atlantic/Canary')).toBe('13:00');
   });
 });
 
 describe('filas de la lista de spots', () => {
-  const m = (nota: number, h: number) => ({ tiempo: '2026-12-01T10:00Z', horaLocal: 11, nota, alturaRompiente: h, viento: null, confianza: 'alta' as const, limitante: null });
+  const m = (nota: number, h: number) => ({ tiempo: '2026-12-01T10:00Z', fecha: '2026-12-01', horaLocal: 11, deDia: true, nota, alturaRompiente: h, viento: null, confianza: 'alta' as const, limitante: null });
   const s: ResumenSpotWeb = {
     id: 'x', nombre: 'X', localidad: 'X', region: 'cantabrico', lat: 43, lon: -2, verificado: false, confianzaSpot: 'media',
-    ahora: m(2, 1), proximas: m(3, 1.1), zonaHoraria: 'Europe/Madrid', agua: 15, proximaMarea: null, dias: [],
+    ahora: m(2, 1), proximas: m(3, 1.1), zonaHoraria: 'Europe/Madrid', agua: 15, proximaMarea: null, dias: [], horas: [], mareas: [],
     hoy: { fecha: '2026-12-01', mejor: m(3.5, 1.2), alturaMin: 0.9, alturaMax: 1.3 },
     manana: null,
   };

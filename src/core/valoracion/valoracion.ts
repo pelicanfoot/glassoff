@@ -266,6 +266,6 @@ function explicar(
   } else {
     partes.push('sin dato de viento');
   }
-  if (limitante) partes.push(`limita: ${NOMBRES_FACTOR[limitante]}`);
+  if (limitante) partes.push(`factor limitante: ${NOMBRES_FACTOR[limitante]}`);
   return partes.join(' · ');
 }

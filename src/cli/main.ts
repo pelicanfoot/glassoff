@@ -284,7 +284,7 @@ function imprimirPrevision(
       h.viento?.rachas != null ? `${Math.round(h.viento.rachas)}` : '–',
       h.marea ? `${Math.round(h.marea.relativa * 100)}% ${h.marea.tendencia === 'subiendo' ? '↑' : h.marea.tendencia === 'bajando' ? '↓' : '='}` : '–',
       conf,
-      tenue(h.valoracion.limitante ? `limita: ${h.valoracion.motivo.split('limita: ')[1]}` : ''),
+      tenue(h.valoracion.limitante ? `limita: ${h.valoracion.motivo.split('factor limitante: ')[1]}` : ''),
     ];
   });
   console.log(

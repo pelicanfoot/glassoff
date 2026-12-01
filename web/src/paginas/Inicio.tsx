@@ -118,7 +118,7 @@ function Parte({ spots, ambito, emitida }: { spots: ResumenSpotWeb[]; ambito: st
     <section className="vidrio rounded-[28px] px-4 py-4" aria-label="Resumen">
       <p className="flex items-center gap-2 text-[13px] text-tenue">
         <span className="font-bold tracking-[-0.04em] text-tinta">glass<span className="text-marca">off</span></span>
-        · parte de hace {hace === 0 ? 'menos de 1 h' : `${hace} h`}
+        · actualizado hace {hace === 0 ? 'menos de 1 h' : `${hace} h`}
       </p>
       <p className="mt-1.5 text-[19px] font-bold leading-snug tracking-[-0.02em]">{t.titular}</p>
       {t.detalle && <p className="mt-1 text-[15px] text-tinta-2">{t.detalle}</p>}
@@ -142,7 +142,7 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
 
       <Parte spots={enRegion} ambito={region === 'todas' ? 'en la costa española' : AMBITO[region]} emitida={emitida} />
 
-      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'toca ☆ para fijar un spot'}>
+      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Marca la estrella para fijar tus spots'}>
         <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {destacados.map((s) => (
             <div key={s.id} className="w-[91%] max-w-[420px] shrink-0 snap-center lg:w-auto lg:max-w-none">
@@ -175,7 +175,7 @@ export function Favoritos({ resumen, favoritos, ahora }: { resumen: ResumenSpotW
       <h1 className="text-[30px] font-bold tracking-[-0.03em]">Favoritos</h1>
       {favs.length === 0 ? (
         <p className="vidrio rounded-3xl p-5 text-[14px] text-tinta-2">
-          Aún no tienes favoritos. Toca la estrella de cualquier spot para tenerlo aquí.
+          Aún no tienes favoritos. Marca la estrella de un spot para verlo aquí.
         </p>
       ) : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

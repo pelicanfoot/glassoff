@@ -1,0 +1,67 @@
+# Publica Glassoff cada 3 horas: descarga previsión, boyas y verificación, genera los datos
+# estáticos y despliega la web en Cloudflare Pages. No hay servidor que mantener.
+#
+# Secretos necesarios (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   token con permiso "Cloudflare Pages: Edit"
+#   CLOUDFLARE_ACCOUNT_ID  identificador de la cuenta de Cloudflare
+name: Publicar
+
+on:
+  schedule:
+    - cron: '7 */3 * * *' # cada 3 h, a y 7 (los modelos se actualizan cada 6–12 h)
+  workflow_dispatch: {} # botón "Run workflow" para publicar a mano
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # La base de datos (histórico de verificación y boyas) se conserva entre ejecuciones en la
+      # caché de GitHub. Si se perdiera, la verificación se vuelve a rellenar sola (60 días).
+      - name: Restaurar base de datos
+        uses: actions/cache/restore@v4
+        with:
+          path: data/glassoff.sqlite*
+          key: glassoff-db-${{ github.run_id }}
+          restore-keys: glassoff-db-
+
+      - name: Tests
+        run: npm test
+
+      - name: Compilar la web
+        run: npm run build
+
+      - name: Descargar y generar datos
+        run: npx tsx scripts/publicar.ts --salida dist/web/datos
+
+      - name: Guardar base de datos
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/glassoff.sqlite*
+          key: glassoff-db-${{ github.run_id }}
+
+      - name: Desplegar en Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # La primera vez crea el proyecto "glassoff" en Pages (si ya existe, sigue).
+          preCommands: npx wrangler pages project create glassoff --production-branch=main || true
+          command: pages deploy dist/web --project-name=glassoff --branch=main --commit-dirty=true
