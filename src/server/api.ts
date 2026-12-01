@@ -12,7 +12,10 @@
  * recalcula con la misma lógica pura de src/core, así no hay dos implementaciones.
  */
 import { Hono } from 'hono';
-import { creditos } from '../core/openmeteo/modelos.ts';
+import { MODELOS_OLEAJE, MODELOS_VIENTO, creditos } from '../core/openmeteo/modelos.ts';
+import { proponerPesos, proponerPorSesiones } from '../core/calibracion.ts';
+import { esquemaNuevaSesion, resumirSesiones, type Sesion, type SesionComparada } from '../core/sesiones.ts';
+import { CONSENSO, calcularMetricas, comparaciones, conclusiones } from '../core/verificacion.ts';
 import { PERFIL_POR_DEFECTO, type Perfil } from '../core/perfil.ts';
 import { construirPrevision } from '../core/prevision.ts';
 import type { Spot } from '../core/spots.ts';
@@ -32,6 +35,11 @@ export interface OpcionesApi {
 }
 
 export class ErrorPerfil extends Error {}
+
+export function nombreModelo(id: string): string {
+  if (id === CONSENSO) return 'El consenso de Glassoff';
+  return MODELOS_OLEAJE.find((m) => m.id === id)?.nombre ?? MODELOS_VIENTO.find((m) => m.id === id)?.nombre ?? id;
+}
 
 /** Lee y valida el perfil de la query (?min=&max=). Admite coma decimal. */
 export function leerPerfil(min: string | undefined, max: string | undefined): Perfil {
@@ -104,6 +112,93 @@ export function crearApi(o: OpcionesApi): Hono {
     const p = construirPrevision(spot, g.datos, perfil, t);
     c.header('cache-control', 'no-store');
     return c.json({ generado: t.toISOString(), perfil, ...previsionWeb(spot, p, g.ejecucion.fin ?? g.ejecucion.inicio, t, o.boyas) });
+  });
+
+  /** Compara una sesión con la previsión publicada antes de que empezara. */
+  const comparar = (sesion: Sesion, perfil: Perfil): SesionComparada => {
+    const spot = porId.get(sesion.spotId);
+    const g = spot ? o.db.datosSpotAntesDe(spot.id, sesion.inicio) : null;
+    if (!spot || !g) return { ...sesion, previsto: null };
+    const emitida = g.ejecucion.fin!;
+    const p = construirPrevision(spot, g.datos, perfil, new Date(emitida));
+    const t0 = Math.floor(Date.parse(sesion.inicio) / 3600_000) * 3600_000;
+    const t1 = Date.parse(sesion.inicio) + sesion.duracionMin * 60_000;
+    const hs = p.horas.filter((h) => Date.parse(h.tiempo) >= t0 && Date.parse(h.tiempo) < t1);
+    if (!hs.length) return { ...sesion, previsto: null };
+    const notas = hs.map((h) => h.valoracion.nota);
+    return {
+      ...sesion,
+      previsto: {
+        emitida,
+        nota: Math.round((notas.reduce((a, b) => a + b, 0) / notas.length) * 10) / 10,
+        notaMax: Math.max(...notas),
+        alturaRompiente: Math.round((hs.reduce((a, h) => a + h.valoracion.alturaRompiente, 0) / hs.length) * 100) / 100,
+        vientoTipo: hs[0]!.valoracion.viento?.tipo ?? null,
+        limitante: hs[0]!.valoracion.limitante,
+      },
+    };
+  };
+
+  app.get('/api/sesiones', (c) => {
+    const perfil = leerPerfil(c.req.query('min'), c.req.query('max'));
+    const sesiones = o.db.sesiones().map((s) => comparar(s, perfil));
+    return c.json({ sesiones, resumen: resumirSesiones(sesiones) });
+  });
+
+  app.post('/api/sesiones', async (c) => {
+    const cuerpo = await c.req.json().catch(() => null);
+    const r = esquemaNuevaSesion.safeParse(cuerpo);
+    if (!r.success) return c.json({ error: `Sesión no válida: ${r.error.issues[0]?.path.join('.')} ${r.error.issues[0]?.message}` }, 400);
+    if (!porId.has(r.data.spotId)) return c.json({ error: 'Spot no encontrado' }, 404);
+    if (Date.parse(r.data.inicio) > ahora().getTime() + 3600_000) return c.json({ error: 'La sesión no puede estar en el futuro' }, 400);
+    const sesion = o.db.crearSesion(r.data, ahora());
+    return c.json(comparar(sesion, leerPerfil(c.req.query('min'), c.req.query('max'))), 201);
+  });
+
+  app.delete('/api/sesiones/:id', (c) => {
+    const id = Number(c.req.param('id'));
+    return o.db.borrarSesion(id) ? c.body(null, 204) : c.json({ error: 'Sesión no encontrada' }, 404);
+  });
+
+  // Métricas de acierto frente a boyas. Se recalculan como mucho cada 10 min.
+  let cacheFiabilidad: { t: number; dias: number; datos: unknown } | null = null;
+  app.get('/api/fiabilidad', (c) => {
+    const dias = Math.min(60, Math.max(1, Number(c.req.query('dias') ?? 60)));
+    if (cacheFiabilidad && cacheFiabilidad.dias === dias && Date.now() - cacheFiabilidad.t < 10 * 60_000) return c.json(cacheFiabilidad.datos);
+    const t = ahora();
+    const desde = new Date(t.getTime() - dias * 86400_000).toISOString().slice(0, 16) + 'Z';
+    const regionDe = new Map(o.boyas.map((b) => [b.id, b.region]));
+    const pares = o.db.paresVerificacion(desde);
+    const cs = comparaciones(pares, (id) => regionDe.get(id));
+    const metricas = calcularMetricas(cs);
+    const rango = o.db.rangoObservaciones();
+    const datos = {
+      generado: t.toISOString(),
+      dias,
+      desde: pares.reduce<string | null>((m, p) => (m === null || p.valido < m ? p.valido : m), null),
+      hasta: pares.reduce<string | null>((m, p) => (m === null || p.valido > m ? p.valido : m), null),
+      boyas: new Set(pares.map((p) => p.boyaId)).size,
+      comparaciones: cs.length,
+      observaciones: rango.n,
+      metricas,
+      conclusiones: conclusiones(metricas, nombreModelo),
+    };
+    cacheFiabilidad = { t: Date.now(), dias, datos };
+    return c.json(datos);
+  });
+
+  // Propuestas de calibración (no se aplican: solo se muestran).
+  app.get('/api/calibracion', (c) => {
+    const perfil = leerPerfil(c.req.query('min'), c.req.query('max'));
+    const t = ahora();
+    const desde = new Date(t.getTime() - 60 * 86400_000).toISOString().slice(0, 16) + 'Z';
+    const regionDe = new Map(o.boyas.map((b) => [b.id, b.region]));
+    const sesiones = o.db.sesiones().map((s) => comparar(s, perfil));
+    return c.json({
+      pesos: proponerPesos(o.db.paresVerificacion(desde), (id) => regionDe.get(id)),
+      sesiones: proponerPorSesiones(resumirSesiones(sesiones)),
+      nombres: Object.fromEntries([...MODELOS_OLEAJE, ...MODELOS_VIENTO].map((m) => [m.id, m.nombre])),
+    });
   });
 
   app.get('/api/boyas/:id', async (c) => {

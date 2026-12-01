@@ -7,6 +7,8 @@ import { Brujula } from '../componentes/Brujula.tsx';
 import { ChipNota, Confianza, Estrella, Flecha, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
 import { GraficoDia } from '../componentes/GraficoDia.tsx';
 import { useBoya } from '../api.ts';
+import { FormSesion } from '../componentes/FormSesion.tsx';
+import type { PerfilUsuario } from '../estado.ts';
 import { CurvaMarea } from '../componentes/Marea.tsx';
 import { NOMBRE_REGION, cardinal, diaCorto, diaLargo, hh, horaLocal, nombreModelo, num, referenciaCorporal, textoRango } from '../formato.ts';
 
@@ -26,7 +28,9 @@ const TRAMOS: Array<[string, number, number]> = [
   ['tarde', 16, 21],
 ];
 
-export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpotWeb; ahora: number; favorito: boolean; onFavorito: () => void }) {
+export function Spot({ prev, ahora, favorito, onFavorito, perfil }: { prev: PrevisionSpotWeb; ahora: number; favorito: boolean; onFavorito: () => void; perfil: PerfilUsuario }) {
+  const [registrando, setRegistrando] = useState(false);
+  const [registrada, setRegistrada] = useState(false);
   const { spot, horas } = prev;
   const iAhora = Math.max(0, horas.findLastIndex((h) => Date.parse(h.tiempo) <= ahora));
   const actual = horas[iAhora]!;
@@ -192,6 +196,25 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
             {spot.notas && <p className="mt-3 text-[13.5px] text-tinta-2">{spot.notas}</p>}
           </Tarjeta>
         </div>
+
+        <div className="rounded-xl border border-dashed border-borde p-4 text-center">
+          <p className="text-[14px] text-tinta-2">{registrada ? 'Sesión guardada. La verás comparada en Fiabilidad.' : '¿Has surfeado aquí? Apunta cómo estuvo de verdad para calibrar Glassoff.'}</p>
+          <button onClick={() => setRegistrando(true)} className="mt-2 h-10 rounded-full bg-tinta px-5 text-[14px] font-semibold text-fondo">
+            Registrar sesión
+          </button>
+        </div>
+        {registrando && (
+          <FormSesion
+            spots={[{ id: spot.id, nombre: spot.nombre, zonaHoraria: spot.zonaHoraria }]}
+            spotInicial={spot.id}
+            perfil={perfil}
+            onCerrar={() => setRegistrando(false)}
+            onGuardada={() => {
+              setRegistrando(false);
+              setRegistrada(true);
+            }}
+          />
+        )}
 
         <div className="space-y-1 text-[12px] text-tenue">
           {prev.avisos.map((a) => (

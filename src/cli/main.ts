@@ -20,6 +20,8 @@ import { actualizar } from '../server/actualizar.ts';
 import { BaseDeDatos } from '../server/db.ts';
 import { ClienteOpenMeteo } from '../server/openmeteo-cliente.ts';
 import { actualizarBoyas } from '../server/boyas.ts';
+import { actualizarVerificacion } from '../server/verificacion.ts';
+import { proponerPesos } from '../core/calibracion.ts';
 import { RUTA_DB, RUTA_SALIDA, cargarBoyas, cargarPerfil, cargarSpots } from '../server/rutas.ts';
 import {
   amarillo, direccion, leyenda, negrita, notaColor, num, nudos, pad, rojo, tabla, tenue, verde,
@@ -46,6 +48,9 @@ Uso:
   glassoff validar-spots [--red]                Revisa coherencia de spots.json y genera el mapa de revisión
                                                 (--red: comprueba además que cada punto de consulta está en el mar)
   glassoff estado                               Últimas ejecuciones del job
+  glassoff verificacion [--dias N]              Descarga boyas y previsiones pasadas en sus puntos (por defecto 60 días)
+                                                para medir el acierto de cada modelo (página Fiabilidad)
+  glassoff calibracion                          Propuestas de ajuste (pesos de modelos, altura en rompiente). No aplica nada.
 
 Regiones: ${REGIONES.join(', ')}
 `;
@@ -64,6 +69,12 @@ async function main(argv: string[]): Promise<number> {
       return cmdValidar(resto);
     case 'estado':
       return cmdEstado();
+    case 'verificacion':
+    case 'verificación':
+      return cmdVerificacion(resto);
+    case 'calibracion':
+    case 'calibración':
+      return cmdCalibracion();
     case undefined:
     case 'ayuda':
     case '--help':
@@ -383,6 +394,65 @@ async function cmdValidar(args: string[]): Promise<number> {
   writeFileSync(ruta, generarMapaRevision(spots, problemas));
   console.log(`Mapa de revisión: ${ruta}`);
   return errores.length ? 1 : 0;
+}
+
+async function cmdVerificacion(args: string[]): Promise<number> {
+  const { values } = parseArgs({ args, options: { dias: { type: 'string', default: '60' } } });
+  const dias = Math.min(60, Math.max(1, Number(values.dias)));
+  const boyas = cargarBoyas();
+  const db = new BaseDeDatos(RUTA_DB);
+  try {
+    console.log(`Observaciones de ${boyas.length} boyas (${dias} días)…`);
+    const b = await actualizarBoyas(db, boyas, { dias, registro: (m) => console.log(tenue(m)) });
+    console.log(`  ${b.guardadas} observaciones${b.sinDatos.length ? ` · sin datos: ${b.sinDatos.join(', ')}` : ''}`);
+    for (const e of b.errores.slice(0, 10)) console.log(amarillo(`  ⚠ ${e}`));
+    console.log(`Previsiones pasadas en los puntos de las boyas (${dias} días, horizontes 0–7)…`);
+    const cliente = new ClienteOpenMeteo({ registro: (m) => console.log(tenue(m)) });
+    const v = await actualizarVerificacion(db, cliente, boyas, { diasPasados: dias, registro: (m) => console.log(tenue(m)) });
+    console.log(`  ${v.guardadas} filas · ${cliente.peticiones} peticiones · ~${Math.round(cliente.llamadasEstimadas)} llamadas estimadas`);
+    for (const e of v.errores) console.log(amarillo(`  ⚠ ${e}`));
+    return v.errores.length && !v.guardadas ? 1 : 0;
+  } finally {
+    db.cerrar();
+  }
+}
+
+function cmdCalibracion(): number {
+  const db = new BaseDeDatos(RUTA_DB);
+  try {
+    const boyas = cargarBoyas();
+    const regionDe = new Map(boyas.map((b) => [b.id, b.region]));
+    const desde = new Date(Date.now() - 60 * 86400_000).toISOString().slice(0, 16) + 'Z';
+    const props = proponerPesos(db.paresVerificacion(desde), (id) => regionDe.get(id));
+    if (!props.length) {
+      console.log('Sin datos de verificación suficientes. Ejecuta antes: glassoff verificacion');
+      return 0;
+    }
+    const corto: Record<string, string> = { meteofrance_wave: 'MFWAM', ncep_gfswave016: 'GFS-Wave', dwd_gwam: 'GWAM', ecmwf_wam: 'ECMWF' };
+    const pesos = (p: Record<string, number>) => Object.entries(p).map(([k, v]) => `${corto[k] ?? k} ${num(v * 100, 0)}%`).join(' · ');
+    console.log(negrita('\nPesos de los modelos de oleaje (altura, horizontes 1–3 días)'));
+    console.log(tenue('Ajustados con los 40 primeros días y evaluados con los 20 últimos, que el ajuste no ha visto.\n'));
+    console.log(
+      tabla(
+        ['Región', 'Error actual', 'Ponderado', 'Mejora', 'Con ECMWF', 'Mejora', 'Pesos propuestos (sin ECMWF)'],
+        props.map((p) => [
+          p.region === 'todas' ? 'Toda España' : NOMBRE_REGION[p.region],
+          `${num(p.actual.mae, 3)} m`,
+          `${num(p.ponderado.mae, 3)} m`,
+          `${num(p.mejora * 100, 0)} %`,
+          `${num(p.conEcmwf.mae, 3)} m`,
+          `${num(p.mejoraConEcmwf * 100, 0)} %`,
+          pesos(p.ponderado.pesos),
+        ]),
+        [false, true, true, true, true, true],
+      ),
+    );
+    console.log(tenue('\n"Con ECMWF" requiere un cambio de diseño (ECMWF WAM no separa el swell): solo se aplicaría con tu OK.'));
+    console.log(tenue('Nada de esto se ha aplicado. Las constantes están en src/core/valoracion/config.ts y los pesos en src/core/openmeteo/modelos.ts.'));
+    return 0;
+  } finally {
+    db.cerrar();
+  }
 }
 
 function cmdEstado(): number {

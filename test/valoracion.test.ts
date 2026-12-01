@@ -191,7 +191,7 @@ describe('factores individuales', () => {
 
 describe('escala', () => {
   it('6 niveles con nombre y color propios', () => {
-    expect(ESCALA.map((n) => n.etiqueta)).toEqual(['Plato', 'Chapuzón', 'Surfeable', 'Merece la pena', 'Sesionazo', 'De recuerdo']);
+    expect(ESCALA.map((n) => n.etiqueta)).toEqual(['Plato', 'Chapuzón', 'Surfeable', 'Merece la pena', 'Top', 'De recuerdo']);
     expect(nivelDeNota(2.4).valor).toBe(2);
     expect(nivelDeNota(2.5).valor).toBe(3);
     expect(nivelDeNota(7).valor).toBe(5);

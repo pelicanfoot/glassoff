@@ -275,3 +275,12 @@ body {
   --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
   --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #000000; --n3-t: #000000; --n4-t: #000000; --n5-t: #000000;
 }
+
+/* Series categóricas para gráficos de comparación de modelos (paleta validada: CVD y contraste;
+   en claro, s3 y s4 quedan bajo 3:1 → siempre con etiqueta directa y tabla). */
+:root {
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+}
+[data-tema='oscuro'] {
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+}

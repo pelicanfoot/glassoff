@@ -19,6 +19,7 @@ import { crearApi, type OpcionesApi } from './api.ts';
 import { BaseDeDatos } from './db.ts';
 import { ClienteOpenMeteo } from './openmeteo-cliente.ts';
 import { actualizarBoyas } from './boyas.ts';
+import { actualizarVerificacion } from './verificacion.ts';
 import { RAIZ, RUTA_DB, cargarBoyas, cargarSpots } from './rutas.ts';
 
 const PUERTO = Number(process.env.PORT ?? 8787);
@@ -59,6 +60,18 @@ async function actualizarBoyasSiHaceFalta(): Promise<void> {
   }
 }
 
+let ultimaVerificacion = 0;
+async function actualizarVerificacionSiHaceFalta(): Promise<void> {
+  if (process.env.GLASSOFF_SIN_ACTUALIZAR || Date.now() - ultimaVerificacion < 6 * 3600_000) return;
+  ultimaVerificacion = Date.now();
+  try {
+    const r = await actualizarVerificacion(db, new ClienteOpenMeteo(), boyas, { diasPasados: 3 });
+    console.log(`[glassoff] verificación: ${r.guardadas} previsiones en puntos de boya${r.errores.length ? ` · ${r.errores.length} errores` : ''}`);
+  } catch (err) {
+    console.error('[glassoff] fallo en la verificación:', (err as Error).message);
+  }
+}
+
 const opciones: OpcionesApi = {
   db,
   spots,
@@ -84,8 +97,8 @@ serve({ fetch: app.fetch, port: PUERTO, hostname: '127.0.0.1' }, (i) => {
 });
 
 void actualizarSiHaceFalta();
-void actualizarBoyasSiHaceFalta();
+void actualizarBoyasSiHaceFalta().then(() => actualizarVerificacionSiHaceFalta());
 setInterval(() => {
   void actualizarSiHaceFalta();
-  void actualizarBoyasSiHaceFalta();
+  void actualizarBoyasSiHaceFalta().then(() => actualizarVerificacionSiHaceFalta());
 }, COMPROBAR_CADA_MIN * 60_000).unref();

@@ -1,5 +1,6 @@
 import { creditos } from '@core/openmeteo/modelos.ts';
-import { usePrevision, useResumen, type Estado } from './api.ts';
+import { usePrevision, useResumen, useSpots, type Estado } from './api.ts';
+import { Fiabilidad } from './paginas/Fiabilidad.tsx';
 import { Logo } from './componentes/basicos.tsx';
 import {
   PERFIL_INICIAL, useFavoritos, usePaleta, usePerfil, useRuta, useTema,
@@ -12,10 +13,11 @@ import { Suspense, lazy } from 'react';
 const PaginaMapa = lazy(() => import('./paginas/PaginaMapa.tsx').then((m) => ({ default: m.PaginaMapa })));
 import { Spot } from './paginas/Spot.tsx';
 
-const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'ajustes'; texto: string; href: string; icono: React.ReactNode }> = [
+const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'fiabilidad' | 'ajustes'; texto: string; href: string; icono: React.ReactNode }> = [
   { id: 'spots', texto: 'Spots', href: '#/', icono: <path d="M4 6h16M4 12h16M4 18h10" /> },
   { id: 'mapa', texto: 'Mapa', href: '#/mapa', icono: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" /> },
   { id: 'favoritos', texto: 'Favoritos', href: '#/favoritos', icono: <path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z" /> },
+  { id: 'fiabilidad', texto: 'Fiabilidad', href: '#/fiabilidad', icono: <path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /> },
   { id: 'ajustes', texto: 'Ajustes', href: '#/ajustes', icono: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></> },
 ];
 
@@ -30,6 +32,7 @@ export function App() {
   const [paleta, setPaleta] = usePaleta();
   const [perfil, setPerfil] = usePerfil();
   const resumen = useResumen(perfil);
+  const spots = useSpots();
   const activa = seccionActiva(ruta);
 
   return (
@@ -76,6 +79,7 @@ export function App() {
             )}
           </Cargando>
         )}
+        {ruta.pagina === 'fiabilidad' && <Fiabilidad perfil={perfil} spots={spots.datos ?? []} />}
         {ruta.pagina === 'ajustes' && (
           <Ajustes preferencia={tema.preferencia} cambiar={tema.cambiar} paleta={paleta} cambiarPaleta={setPaleta} perfil={perfil} cambiarPerfil={setPerfil} />
         )}
@@ -88,7 +92,7 @@ export function App() {
         aria-label="Secciones"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-borde bg-superficie/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
-        <div className="grid h-16 grid-cols-4">
+        <div className="grid h-16 grid-cols-5">
           {SECCIONES.map((s) => (
             <a
               key={s.id}
@@ -120,7 +124,7 @@ function PaginaSpot({
   const prev = usePrevision(id, perfil);
   return (
     <Cargando estado={prev}>
-      {(d) => <Spot prev={d} ahora={Date.parse(d.generado)} favorito={favoritos.esFavorito(id)} onFavorito={() => favoritos.alternar(id)} />}
+      {(d) => <Spot prev={d} ahora={Date.parse(d.generado)} favorito={favoritos.esFavorito(id)} onFavorito={() => favoritos.alternar(id)} perfil={perfil} />}
     </Cargando>
   );
 }

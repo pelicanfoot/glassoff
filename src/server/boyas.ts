@@ -30,6 +30,8 @@ export interface FilaObservacion {
   tiempo: string;
   alturaSignificativa: number | null;
   periodoPico: number | null;
+  /** Periodo medio Tm02 (s): el comparable con el periodo medio de los modelos. */
+  periodoMedio: number | null;
   direccionMedia: number | null;
   /** km/h */
   vientoVelocidad: number | null;
@@ -80,6 +82,7 @@ export async function parsearNetcdfBoya(bytes: Uint8Array, boyaId: string): Prom
     };
     const hs = variable('VHM0');
     const tp = variable('VTPK');
+    const tm = variable('VTM02');
     const dir = variable('VMDR');
     const ws = variable('WSPD');
     const wd = variable('WDIR');
@@ -91,6 +94,7 @@ export async function parsearNetcdfBoya(bytes: Uint8Array, boyaId: string): Prom
         tiempo: new Date(EPOCA_1950 + tiempo.valores[i]! * 86400_000).toISOString().slice(0, 16) + 'Z',
         alturaSignificativa: redondear(hs(i), 2),
         periodoPico: redondear(tp(i), 1),
+        periodoMedio: redondear(tm(i), 1),
         direccionMedia: redondear(dir(i), 0),
         vientoVelocidad: redondear(ws(i) === null ? null : ws(i)! * 3.6, 1),
         vientoDireccion: redondear(wd(i), 0),
@@ -103,7 +107,7 @@ export async function parsearNetcdfBoya(bytes: Uint8Array, boyaId: string): Prom
       const previa = porTiempo.get(fl.tiempo);
       if (!previa) porTiempo.set(fl.tiempo, fl);
       else
-        for (const k of ['alturaSignificativa', 'periodoPico', 'direccionMedia', 'vientoVelocidad', 'vientoDireccion'] as const) {
+        for (const k of ['alturaSignificativa', 'periodoPico', 'periodoMedio', 'direccionMedia', 'vientoVelocidad', 'vientoDireccion'] as const) {
           previa[k] ??= fl[k];
         }
     }
@@ -121,24 +125,39 @@ export function urlFicheroBoya(cmems: string, dia: Date): string {
   return `${BASE_COPERNICUS}/${f}/IR_TS_MO_${cmems}_${f}.nc`;
 }
 
+/** Fichero mensual (para meses anteriores: la carpeta "latest" solo guarda ~30 días). */
+export function urlMensualBoya(cmems: string, mes: Date): string {
+  const m = mes.toISOString().slice(0, 7).replace('-', '');
+  return `${BASE_COPERNICUS.replace(/\/latest$/, '')}/monthly/MO/${m}/IR_TS_MO_${cmems}_${m}.nc`;
+}
+
 /**
  * Descarga los ficheros de hoy y de ayer (UTC) de cada boya y devuelve todas las observaciones.
  * Una boya sin fichero (fuera de servicio) no es un error: se informa en `sinDatos`.
  */
 export async function descargarBoyas(
   boyas: BoyaRef[],
-  opciones: { ahora?: Date; fetchImpl?: typeof fetch; registro?: (m: string) => void } = {},
+  opciones: { ahora?: Date; fetchImpl?: typeof fetch; registro?: (m: string) => void; dias?: number } = {},
 ): Promise<{ filas: FilaObservacion[]; sinDatos: string[]; errores: string[] }> {
   const ahora = opciones.ahora ?? new Date();
   const fetchImpl = opciones.fetchImpl ?? fetch;
-  const dias = [ahora, new Date(ahora.getTime() - 86400_000)];
+  const nDias = opciones.dias ?? 2;
+  // Ficheros diarios de los últimos días (máx. ~30, lo que guarda "latest") y mensuales para lo anterior.
+  const urls = (b: BoyaRef) => {
+    const lista = Array.from({ length: Math.min(nDias, 30) }, (_, i) => urlFicheroBoya(b.cmems, new Date(ahora.getTime() - i * 86400_000)));
+    if (nDias > 30) {
+      const meses = new Set<string>();
+      for (let i = 30; i < nDias; i++) meses.add(new Date(ahora.getTime() - i * 86400_000).toISOString().slice(0, 7));
+      for (const m of meses) lista.push(urlMensualBoya(b.cmems, new Date(`${m}-01T00:00Z`)));
+    }
+    return lista;
+  };
   const filas: FilaObservacion[] = [];
   const sinDatos: string[] = [];
   const errores: string[] = [];
   for (const b of boyas) {
     let alguna = false;
-    for (const d of dias) {
-      const url = urlFicheroBoya(b.cmems, d);
+    for (const url of urls(b)) {
       try {
         const r = await fetchImpl(url, { signal: AbortSignal.timeout(30_000) });
         if (r.status === 404 || r.status === 403) continue;
@@ -160,7 +179,7 @@ export async function descargarBoyas(
 export async function actualizarBoyas(
   db: { guardarObservaciones: (f: FilaObservacion[], fuente: string, ahora: Date) => number },
   boyas: BoyaRef[],
-  opciones: { ahora?: Date; fetchImpl?: typeof fetch; registro?: (m: string) => void } = {},
+  opciones: { ahora?: Date; fetchImpl?: typeof fetch; registro?: (m: string) => void; dias?: number } = {},
 ): Promise<{ guardadas: number; sinDatos: string[]; errores: string[] }> {
   const r = await descargarBoyas(boyas, opciones);
   const guardadas = db.guardarObservaciones(r.filas, FUENTE_BOYAS, opciones.ahora ?? new Date());

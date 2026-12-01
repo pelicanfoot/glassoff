@@ -9,7 +9,7 @@ import { SPOT_PRUEBA, apiFalsa } from './ayudas.ts';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const json = async (r: Response): Promise<any> => r.json();
 
-const BOYAS = [{ id: 'bilbao-vizcaya', nombre: 'Bilbao-Vizcaya', red: 'REDEXT', portusId: 2136, cmems: '6200024', lat: 43.63, lon: -3.03 }];
+const BOYAS = [{ id: 'bilbao-vizcaya', nombre: 'Bilbao-Vizcaya', region: 'cantabrico' as const, red: 'REDEXT', portusId: 2136, cmems: '6200024', lat: 43.63, lon: -3.03 }];
 const AHORA = () => new Date('2026-12-01T10:00Z');
 const SEGUNDO = { ...SPOT_PRUEBA, id: 'segundo', nombre: 'Segundo', consulta: { lat: 43.36, lon: -1.9 } };
 

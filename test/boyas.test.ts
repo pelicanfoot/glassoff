@@ -7,7 +7,7 @@ import { SPOT_PRUEBA } from './ayudas.ts';
 
 /** Fichero real de Copernicus (boya Villano-Sisargas, 1 dic 2026). */
 const NC = new Uint8Array(readFileSync(new URL('./fixtures/boya-villano-6200083.nc', import.meta.url)));
-const VILLANO = { id: 'villano-sisargas', nombre: 'Villano-Sisargas', red: 'REDEXT', portusId: 2246, cmems: '6200083', lat: 43.5, lon: -9.21 };
+const VILLANO = { id: 'villano-sisargas', nombre: 'Villano-Sisargas', region: 'galicia' as const, red: 'REDEXT', portusId: 2246, cmems: '6200083', lat: 43.5, lon: -9.21 };
 const SILLEIRO = { ...VILLANO, id: 'cabo-silleiro', nombre: 'Cabo Silleiro', cmems: '6200084' };
 
 describe('NetCDF de boyas (Copernicus In Situ)', () => {

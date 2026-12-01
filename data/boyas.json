@@ -2,20 +2,155 @@
   "_fuente": "Puertos del Estado (PORTUS, portus.puertos.es) y Copernicus Marine In Situ TAC (INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033). Lista y estado comprobados el 2026-12-01; se usará en las fases 2 y 3.",
   "_estado_2026_12_01": "Cabo Silleiro fuera de servicio; Bilbao-Vizcaya figuraba 'a la deriva'. Varias boyas costeras en mantenimiento.",
   "boyas": [
-    { "id": "bilbao-vizcaya", "nombre": "Bilbao-Vizcaya", "red": "REDEXT", "portusId": 2136, "cmems": "6200024", "lat": 43.63, "lon": -3.03 },
-    { "id": "cabo-penas", "nombre": "Cabo de Peñas", "red": "REDEXT", "portusId": 2242, "cmems": "6200025", "lat": 43.75, "lon": -6.18 },
-    { "id": "estaca-de-bares", "nombre": "Estaca de Bares", "red": "REDEXT", "portusId": 2244, "cmems": "6200082", "lat": 44.12, "lon": -7.68 },
-    { "id": "villano-sisargas", "nombre": "Villano-Sisargas", "red": "REDEXT", "portusId": 2246, "cmems": "6200083", "lat": 43.5, "lon": -9.21 },
-    { "id": "cabo-silleiro", "nombre": "Cabo Silleiro", "red": "REDEXT", "portusId": 2248, "cmems": "6200084", "lat": 42.12, "lon": -9.43 },
-    { "id": "golfo-de-cadiz", "nombre": "Golfo de Cádiz", "red": "REDEXT", "portusId": 2342, "cmems": "6200085", "lat": 36.49, "lon": -6.96 },
-    { "id": "gran-canaria", "nombre": "Gran Canaria", "red": "REDEXT", "portusId": 2442, "cmems": "1300130", "lat": 28.2, "lon": -15.8 },
-    { "id": "tenerife-sur", "nombre": "Tenerife Sur", "red": "REDEXT", "portusId": 2446, "cmems": "1300131", "lat": 28.0, "lon": -16.61 },
-    { "id": "cabo-de-gata", "nombre": "Cabo de Gata", "red": "REDEXT", "portusId": 2548, "cmems": "6100198", "lat": 36.57, "lon": -2.34 },
-    { "id": "cabo-de-palos", "nombre": "Cabo de Palos", "red": "REDEXT", "portusId": 2610, "cmems": "6100417", "lat": 37.65, "lon": -0.31 },
-    { "id": "valencia", "nombre": "Valencia", "red": "REDEXT", "portusId": 2630, "cmems": "6100281", "lat": 39.51, "lon": 0.2 },
-    { "id": "tarragona", "nombre": "Tarragona", "red": "REDEXT", "portusId": 2720, "cmems": "6100280", "lat": 40.69, "lon": 1.47 },
-    { "id": "cabo-begur", "nombre": "Cabo Begur", "red": "REDEXT", "portusId": 2798, "cmems": "6100196", "lat": 41.9, "lon": 3.65 },
-    { "id": "dragonera", "nombre": "Dragonera", "red": "REDEXT", "portusId": 2820, "cmems": "6100430", "lat": 39.56, "lon": 2.1 },
-    { "id": "mahon", "nombre": "Mahón", "red": "REDEXT", "portusId": 2838, "cmems": "6100197", "lat": 39.71, "lon": 4.42 }
+    {
+      "id": "bilbao-vizcaya",
+      "nombre": "Bilbao-Vizcaya",
+      "red": "REDEXT",
+      "portusId": 2136,
+      "cmems": "6200024",
+      "lat": 43.63,
+      "lon": -3.03,
+      "region": "cantabrico"
+    },
+    {
+      "id": "cabo-penas",
+      "nombre": "Cabo de Peñas",
+      "red": "REDEXT",
+      "portusId": 2242,
+      "cmems": "6200025",
+      "lat": 43.75,
+      "lon": -6.18,
+      "region": "cantabrico"
+    },
+    {
+      "id": "estaca-de-bares",
+      "nombre": "Estaca de Bares",
+      "red": "REDEXT",
+      "portusId": 2244,
+      "cmems": "6200082",
+      "lat": 44.12,
+      "lon": -7.68,
+      "region": "galicia"
+    },
+    {
+      "id": "villano-sisargas",
+      "nombre": "Villano-Sisargas",
+      "red": "REDEXT",
+      "portusId": 2246,
+      "cmems": "6200083",
+      "lat": 43.5,
+      "lon": -9.21,
+      "region": "galicia"
+    },
+    {
+      "id": "cabo-silleiro",
+      "nombre": "Cabo Silleiro",
+      "red": "REDEXT",
+      "portusId": 2248,
+      "cmems": "6200084",
+      "lat": 42.12,
+      "lon": -9.43,
+      "region": "galicia"
+    },
+    {
+      "id": "golfo-de-cadiz",
+      "nombre": "Golfo de Cádiz",
+      "red": "REDEXT",
+      "portusId": 2342,
+      "cmems": "6200085",
+      "lat": 36.49,
+      "lon": -6.96,
+      "region": "atlantico-sur"
+    },
+    {
+      "id": "gran-canaria",
+      "nombre": "Gran Canaria",
+      "red": "REDEXT",
+      "portusId": 2442,
+      "cmems": "1300130",
+      "lat": 28.2,
+      "lon": -15.8,
+      "region": "canarias"
+    },
+    {
+      "id": "tenerife-sur",
+      "nombre": "Tenerife Sur",
+      "red": "REDEXT",
+      "portusId": 2446,
+      "cmems": "1300131",
+      "lat": 28.0,
+      "lon": -16.61,
+      "region": "canarias"
+    },
+    {
+      "id": "cabo-de-gata",
+      "nombre": "Cabo de Gata",
+      "red": "REDEXT",
+      "portusId": 2548,
+      "cmems": "6100198",
+      "lat": 36.57,
+      "lon": -2.34,
+      "region": "mediterraneo"
+    },
+    {
+      "id": "cabo-de-palos",
+      "nombre": "Cabo de Palos",
+      "red": "REDEXT",
+      "portusId": 2610,
+      "cmems": "6100417",
+      "lat": 37.65,
+      "lon": -0.31,
+      "region": "mediterraneo"
+    },
+    {
+      "id": "valencia",
+      "nombre": "Valencia",
+      "red": "REDEXT",
+      "portusId": 2630,
+      "cmems": "6100281",
+      "lat": 39.51,
+      "lon": 0.2,
+      "region": "mediterraneo"
+    },
+    {
+      "id": "tarragona",
+      "nombre": "Tarragona",
+      "red": "REDEXT",
+      "portusId": 2720,
+      "cmems": "6100280",
+      "lat": 40.69,
+      "lon": 1.47,
+      "region": "mediterraneo"
+    },
+    {
+      "id": "cabo-begur",
+      "nombre": "Cabo Begur",
+      "red": "REDEXT",
+      "portusId": 2798,
+      "cmems": "6100196",
+      "lat": 41.9,
+      "lon": 3.65,
+      "region": "mediterraneo"
+    },
+    {
+      "id": "dragonera",
+      "nombre": "Dragonera",
+      "red": "REDEXT",
+      "portusId": 2820,
+      "cmems": "6100430",
+      "lat": 39.56,
+      "lon": 2.1,
+      "region": "baleares"
+    },
+    {
+      "id": "mahon",
+      "nombre": "Mahón",
+      "red": "REDEXT",
+      "portusId": 2838,
+      "cmems": "6100197",
+      "lat": 39.71,
+      "lon": 4.42,
+      "region": "baleares"
+    }
   ]
 }

@@ -79,7 +79,7 @@ export function parsearRespuesta(json: unknown, modelos: readonly string[], vari
           anomalias.push({ ubicacion: i, modelo, variable, tipo: 'falta-variable', detalle: `no viene ${clave}` });
           continue;
         }
-        const [min, max] = RANGOS_VALIDOS[variable] ?? [-Infinity, Infinity];
+        const [min, max] = RANGOS_VALIDOS[variable.replace(/_previous_day\d+$/, '')] ?? [-Infinity, Infinity];
         valores[variable] = serie.map((v, k) => {
           if (v === null) return null;
           if (v < min || v > max) {

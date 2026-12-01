@@ -4,7 +4,7 @@ Previsión de surf **personal** (no comercial) para la costa española: Galicia,
 
 La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y (fase 3) medir cuánto acierta contra boyas y sesiones reales.
 
-> Estado: **fase 2** (interfaz web). La fase 1 (datos, lógica y CLI) está terminada.
+> Estado: **fase 3** (validación y calibración). Las fases 1 (datos, lógica y CLI) y 2 (interfaz web) están terminadas.
 
 ## Requisitos
 
@@ -45,12 +45,57 @@ npm run servidor   # API + web compilada en http://127.0.0.1:8787
 | `GET /api/resumen?min=0.5&max=1.3` | nota de cada spot (ahora / hoy / mañana) con ese perfil |
 | `GET /api/spots/:id/prevision?min&max` | previsión completa de un spot |
 | `GET /api/boyas/:id` | último dato medido por una boya |
+| `GET /api/fiabilidad` | métricas de acierto por modelo, región y horizonte, con conclusiones |
+| `GET/POST /api/sesiones`, `DELETE /api/sesiones/:id` | tus sesiones, comparadas con la previsión publicada antes |
+| `GET /api/calibracion` | propuestas de ajuste (no se aplican) |
 
 ### Boyas
 
 - Las 15 boyas de aguas profundas de Puertos del Estado se leen de **Copernicus Marine In Situ**: ficheros NetCDF-4 públicos, sin cuenta, con ~2 h de retraso, leídos con `h5wasm`.
 - Se guardan en SQLite (`observaciones_boya`). Servirán para medir el acierto en la fase 3.
 - Solo se aceptan datos con control de calidad bueno.
+
+## Fiabilidad (fase 3)
+
+La página **Fiabilidad** mide cuánto acierta Glassoff de dos formas.
+
+### 1. Modelos frente a boyas
+
+- Se compara cada modelo en la **posición exacta de las 15 boyas** de Puertos del Estado, en mar abierto. Es lo mismo frente a lo mismo, no un spot frente a una boya a 60 km.
+- Variables comparadas:
+  - altura (Hm0);
+  - periodo medio (Tm02);
+  - dirección (error circular);
+  - viento (la boya mide a ~3 m; se corrige a 10 m con el perfil logarítmico, ×1,12).
+- **Horizontes**: Open-Meteo guarda las ejecuciones anteriores de cada modelo (`_previous_dayN`), así que se mide el error con 0 a 7 días de antelación.
+- **Métricas**: sesgo, error medio absoluto, RMSE y correlación, por modelo, región y horizonte, más el consenso de Glassoff. Con menos de 30 comparaciones, la cifra aparece atenuada.
+- Se puede rellenar hasta 60 días hacia atrás:
+
+```bash
+npm run glassoff -- verificacion            # 60 días (~3 min por el límite por minuto de Open-Meteo)
+```
+
+El servidor lo mantiene al día solo: los últimos 3 días, cada 6 h.
+
+### 2. Tus sesiones
+
+- Después de surfear, registras "cómo estuvo de verdad": nota 0–5, tamaño con referencia corporal, viento y comentario. Se hace desde Fiabilidad o desde la página del spot.
+- Cada sesión se compara con **la previsión publicada antes** de que empezara.
+- Resumen:
+  - si Glassoff es optimista o pesimista;
+  - si las olas fueron más grandes o más pequeñas de lo previsto;
+  - el acierto del tipo de viento.
+
+### Calibración: propuestas, nunca automática
+
+```bash
+npm run glassoff -- calibracion
+```
+
+- Propone pesos de los modelos de oleaje por región, que dan más peso a los que más aciertan.
+- Los pesos se ajustan con los 40 primeros días y se **evalúan con los 20 últimos**, que el ajuste no ha visto.
+- Con 10 o más sesiones, propone también corregir la altura en rompiente.
+- **Nada se aplica solo.** También se ve en la página Fiabilidad.
 
 ## Uso de la CLI
 
@@ -101,7 +146,7 @@ Código: [`src/core/valoracion/valoracion.ts`](src/core/valoracion/valoracion.ts
 | 1 | Chapuzón | más baño que surf |
 | 2 | Surfeable | se puede coger alguna |
 | 3 | Merece la pena | buena sesión |
-| 4 | Sesionazo | condiciones muy buenas |
+| 4 | Top | condiciones muy buenas |
 | 5 | De recuerdo | de las que se cuentan |
 
 ### Consenso de modelos y confianza

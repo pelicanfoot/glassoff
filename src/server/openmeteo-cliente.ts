@@ -18,6 +18,8 @@ export interface PeticionOpenMeteo {
   modelos: readonly string[];
   variables: readonly string[];
   dias?: number;
+  /** Días pasados a incluir (verificación). */
+  diasPasados?: number;
 }
 
 export interface RespuestaCruda {
@@ -43,7 +45,7 @@ export const MAX_PUNTOS_POR_PETICION = 50;
 export function estimarLlamadas(p: PeticionOpenMeteo): number {
   const nVars = p.variables.length * p.modelos.length;
   const factorVars = Math.max(1, nVars / 10);
-  const factorDias = Math.max(1, (p.dias ?? DIAS_PREVISION) / 14);
+  const factorDias = Math.max(1, ((p.dias ?? DIAS_PREVISION) + (p.diasPasados ?? 0)) / 14);
   return p.puntos.length * factorVars * factorDias;
 }
 
@@ -58,6 +60,7 @@ export function construirUrl(p: PeticionOpenMeteo): string {
     cell_selection: 'sea',
     wind_speed_unit: 'kmh',
   });
+  if (p.diasPasados) q.set('past_days', String(p.diasPasados));
   return `${p.url}?${q.toString()}`;
 }
 
@@ -66,6 +69,8 @@ export function trocear<T>(xs: T[], n: number): T[][] {
   for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));
   return out;
 }
+
+const esperaReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export class ClienteOpenMeteo {
   private ultima = 0;
@@ -80,15 +85,35 @@ export class ClienteOpenMeteo {
       reintentos: opciones.reintentos ?? 3,
       timeoutMs: opciones.timeoutMs ?? 30_000,
       fetchImpl: opciones.fetchImpl ?? fetch,
-      esperar: opciones.esperar ?? ((ms) => new Promise((r) => setTimeout(r, ms))),
+      esperar: opciones.esperar ?? esperaReal,
       registro: opciones.registro,
     };
   }
 
+  /** Llamadas estimadas con su instante, para no pasar de ~550/min (límite gratuito: 600/min). */
+  private ventana: Array<{ t: number; n: number }> = [];
+  static readonly LIMITE_MINUTO = 550;
+
+  private async respetarLimiteMinuto(n: number): Promise<void> {
+    for (;;) {
+      const ahora = Date.now();
+      this.ventana = this.ventana.filter((x) => ahora - x.t < 60_000);
+      const usadas = this.ventana.reduce((s, x) => s + x.n, 0);
+      if (usadas === 0 || usadas + n <= ClienteOpenMeteo.LIMITE_MINUTO) return;
+      const espera = 60_000 - (ahora - this.ventana[0]!.t) + 250;
+      if (espera > 3000) this.o.registro?.(`  … esperando ${Math.ceil(espera / 1000)} s por el límite por minuto de Open-Meteo`);
+      await this.o.esperar(espera);
+      if (this.o.esperar !== esperaReal) this.ventana = []; // en tests, el tiempo no pasa de verdad
+    }
+  }
+
   async pedir(p: PeticionOpenMeteo): Promise<ResultadoParseo> {
     const url = construirUrl(p);
+    const n = estimarLlamadas(p);
+    await this.respetarLimiteMinuto(n);
     const json = await this.obtenerJson(url);
-    this.llamadasEstimadas += estimarLlamadas(p);
+    this.ventana.push({ t: Date.now(), n });
+    this.llamadasEstimadas += n;
     return parsearRespuesta(json, p.modelos, p.variables);
   }
 

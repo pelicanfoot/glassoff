@@ -18,7 +18,10 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Fuente } from '../core/openmeteo/modelos.ts';
 import type { Serie } from '../core/openmeteo/parse.ts';
 import type { DatosSpot } from '../core/prevision.ts';
+import type { NuevaSesion, Sesion } from '../core/sesiones.ts';
+import type { ParVerificacion } from '../core/verificacion.ts';
 import type { FilaObservacion } from './boyas.ts';
+import type { FilaPrevisionBoya } from './verificacion.ts';
 
 const ESQUEMA = `
 CREATE TABLE IF NOT EXISTS ejecuciones (
@@ -51,12 +54,37 @@ CREATE TABLE IF NOT EXISTS observaciones_boya (
   tiempo    TEXT NOT NULL,
   hs        REAL,
   tp        REAL,
+  tm        REAL,
   dir       REAL,
   viento_v  REAL,
   viento_d  REAL,
   fuente    TEXT NOT NULL,
   guardado  TEXT NOT NULL,
   PRIMARY KEY (boya_id, tiempo)
+);
+CREATE TABLE IF NOT EXISTS prevision_boya (
+  boya_id    TEXT NOT NULL,
+  modelo     TEXT NOT NULL,
+  dia_previo INTEGER NOT NULL,
+  valido     TEXT NOT NULL,
+  hs         REAL,
+  tm         REAL,
+  dir        REAL,
+  viento_v   REAL,
+  viento_d   REAL,
+  PRIMARY KEY (boya_id, modelo, dia_previo, valido)
+);
+CREATE INDEX IF NOT EXISTS prevision_boya_valido ON prevision_boya (valido);
+CREATE TABLE IF NOT EXISTS sesiones (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  spot_id      TEXT NOT NULL,
+  inicio       TEXT NOT NULL,
+  duracion_min INTEGER NOT NULL,
+  nota_real    REAL NOT NULL,
+  tamano       TEXT NOT NULL,
+  viento       TEXT,
+  comentario   TEXT NOT NULL DEFAULT '',
+  creada       TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS incidencias (
   ejecucion_id INTEGER NOT NULL REFERENCES ejecuciones(id) ON DELETE CASCADE,
@@ -95,6 +123,13 @@ export class BaseDeDatos {
     this.db = new DatabaseSync(ruta);
     this.db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
     this.db.exec(ESQUEMA);
+    this.migrar();
+  }
+
+  /** Migraciones aditivas para bases de datos creadas con versiones anteriores. */
+  private migrar(): void {
+    const columnas = (tabla: string) => (this.db.prepare(`PRAGMA table_info(${tabla})`).all() as Array<{ name: string }>).map((c) => c.name);
+    if (!columnas('observaciones_boya').includes('tm')) this.db.exec('ALTER TABLE observaciones_boya ADD COLUMN tm REAL');
   }
 
   cerrar(): void {
@@ -167,9 +202,13 @@ export class BaseDeDatos {
       )
       .get(spotId) as unknown as Ejecucion | undefined;
     if (!e) return null;
+    return { ejecucion: e, datos: this.datosDeEjecucion(e.id, spotId) };
+  }
+
+  private datosDeEjecucion(ejecucionId: number, spotId: string): DatosSpot {
     const filas = this.db
       .prepare(`SELECT fuente, modelo, celda_lat, celda_lon, datos FROM series WHERE ejecucion_id = ? AND spot_id = ?`)
-      .all(e.id, spotId) as Array<{ fuente: Fuente; modelo: string; celda_lat: number; celda_lon: number; datos: Uint8Array }>;
+      .all(ejecucionId, spotId) as Array<{ fuente: Fuente; modelo: string; celda_lat: number; celda_lon: number; datos: Uint8Array }>;
     const datos: DatosSpot = { oleaje: new Map(), mar: null, viento: new Map() };
     for (const f of filas) {
       const { tiempos, valores } = JSON.parse(gunzipSync(f.datos).toString('utf8'));
@@ -178,22 +217,22 @@ export class BaseDeDatos {
       else if (f.fuente === 'viento') datos.viento.set(f.modelo, s);
       else datos.mar = s;
     }
-    return { ejecucion: e, datos };
+    return datos;
   }
 
   /** Guarda (o actualiza) observaciones de boya. Devuelve cuántas filas se escribieron. */
   guardarObservaciones(filas: FilaObservacion[], fuente: string, ahora: Date): number {
     const st = this.db.prepare(
-      `INSERT INTO observaciones_boya (boya_id, tiempo, hs, tp, dir, viento_v, viento_d, fuente, guardado)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO observaciones_boya (boya_id, tiempo, hs, tp, tm, dir, viento_v, viento_d, fuente, guardado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (boya_id, tiempo) DO UPDATE SET
-         hs = excluded.hs, tp = excluded.tp, dir = excluded.dir,
+         hs = excluded.hs, tp = excluded.tp, tm = excluded.tm, dir = excluded.dir,
          viento_v = excluded.viento_v, viento_d = excluded.viento_d, guardado = excluded.guardado`,
     );
     this.db.exec('BEGIN');
     try {
       for (const f of filas) {
-        st.run(f.boyaId, f.tiempo, f.alturaSignificativa, f.periodoPico, f.direccionMedia, f.vientoVelocidad, f.vientoDireccion, fuente, ahora.toISOString());
+        st.run(f.boyaId, f.tiempo, f.alturaSignificativa, f.periodoPico, f.periodoMedio, f.direccionMedia, f.vientoVelocidad, f.vientoDireccion, fuente, ahora.toISOString());
       }
       this.db.exec('COMMIT');
     } catch (e) {
@@ -217,11 +256,96 @@ export class BaseDeDatos {
       tiempo: String(f['tiempo']),
       alturaSignificativa: f['hs'] as number | null,
       periodoPico: f['tp'] as number | null,
+      periodoMedio: f['tm'] as number | null,
       direccionMedia: f['dir'] as number | null,
       vientoVelocidad: f['viento_v'] as number | null,
       vientoDireccion: f['viento_d'] as number | null,
       fuente: String(f['fuente']),
     };
+  }
+
+  /** Guarda previsiones en puntos de boya (verificación). */
+  guardarPrevisionesBoya(filas: FilaPrevisionBoya[]): number {
+    const st = this.db.prepare(
+      `INSERT INTO prevision_boya (boya_id, modelo, dia_previo, valido, hs, tm, dir, viento_v, viento_d)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (boya_id, modelo, dia_previo, valido) DO UPDATE SET
+         hs = excluded.hs, tm = excluded.tm, dir = excluded.dir, viento_v = excluded.viento_v, viento_d = excluded.viento_d`,
+    );
+    this.db.exec('BEGIN');
+    try {
+      for (const f of filas) st.run(f.boyaId, f.modelo, f.diaPrevio, f.valido, f.hs, f.tm, f.dir, f.vientoV, f.vientoD);
+      this.db.exec('COMMIT');
+    } catch (e) {
+      this.db.exec('ROLLBACK');
+      throw e;
+    }
+    return filas.length;
+  }
+
+  /** Pares previsión–observación en los puntos de boya desde `desde` (ISO). */
+  paresVerificacion(desde: string): ParVerificacion[] {
+    return this.db
+      .prepare(
+        `SELECT p.boya_id AS boyaId, p.modelo, p.dia_previo AS diaPrevio, p.valido,
+                p.hs, p.tm, p.dir, p.viento_v AS vientoV, p.viento_d AS vientoD,
+                o.hs AS obsHs, o.tm AS obsTm, o.dir AS obsDir, o.viento_v AS obsVientoV, o.viento_d AS obsVientoD
+         FROM prevision_boya p
+         JOIN observaciones_boya o ON o.boya_id = p.boya_id AND o.tiempo = p.valido
+         WHERE p.valido >= ?`,
+      )
+      .all(desde) as unknown as ParVerificacion[];
+  }
+
+  /** Primera y última fecha con observaciones de boya. */
+  rangoObservaciones(): { desde: string | null; hasta: string | null; n: number } {
+    const f = this.db.prepare('SELECT MIN(tiempo) AS desde, MAX(tiempo) AS hasta, COUNT(*) AS n FROM observaciones_boya').get() as {
+      desde: string | null;
+      hasta: string | null;
+      n: number;
+    };
+    return f;
+  }
+
+  crearSesion(n: NuevaSesion, ahora: Date): Sesion {
+    const creada = ahora.toISOString();
+    const inicio = new Date(n.inicio).toISOString();
+    const r = this.db
+      .prepare(`INSERT INTO sesiones (spot_id, inicio, duracion_min, nota_real, tamano, viento, comentario, creada) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(n.spotId, inicio, n.duracionMin, n.notaReal, n.tamano, n.viento, n.comentario, creada);
+    return { ...n, inicio, id: Number(r.lastInsertRowid), creada };
+  }
+
+  sesiones(): Sesion[] {
+    const filas = this.db.prepare('SELECT * FROM sesiones ORDER BY inicio DESC').all() as Array<Record<string, string | number | null>>;
+    return filas.map((f) => ({
+      id: Number(f['id']),
+      spotId: String(f['spot_id']),
+      inicio: String(f['inicio']),
+      duracionMin: Number(f['duracion_min']),
+      notaReal: Number(f['nota_real']),
+      tamano: String(f['tamano']),
+      viento: (f['viento'] as Sesion['viento']) ?? null,
+      comentario: String(f['comentario'] ?? ''),
+      creada: String(f['creada']),
+    }));
+  }
+
+  borrarSesion(id: number): boolean {
+    return Number(this.db.prepare('DELETE FROM sesiones WHERE id = ?').run(id).changes) > 0;
+  }
+
+  /** Datos del spot en la última ejecución terminada ANTES de `antesDe` (para comparar sesiones). */
+  datosSpotAntesDe(spotId: string, antesDe: string): { ejecucion: Ejecucion; datos: DatosSpot } | null {
+    const e = this.db
+      .prepare(
+        `SELECT e.* FROM ejecuciones e
+         WHERE e.estado IN ('ok','parcial') AND e.fin IS NOT NULL AND e.fin <= ?
+           AND EXISTS (SELECT 1 FROM series s WHERE s.ejecucion_id = e.id AND s.spot_id = ?)
+         ORDER BY e.fin DESC LIMIT 1`,
+      )
+      .get(antesDe, spotId) as unknown as Ejecucion | undefined;
+    return e ? { ejecucion: e, datos: this.datosDeEjecucion(e.id, spotId) } : null;
   }
 
   /** Aplica la política de retención. Devuelve cuántas ejecuciones se borraron. */

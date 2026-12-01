@@ -11,6 +11,7 @@ import type { NombreFactor, TipoComponente, TipoViento } from './valoracion/valo
 export interface BoyaRef {
   id: string;
   nombre: string;
+  region: Region;
   red: string;
   portusId: number;
   cmems: string;

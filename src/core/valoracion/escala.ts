@@ -14,7 +14,7 @@ export const ESCALA: readonly Nivel[] = [
   { valor: 1, etiqueta: 'Chapuzón', descripcion: 'Más baño que surf', color: '#A9CBE8' },
   { valor: 2, etiqueta: 'Surfeable', descripcion: 'Se puede coger alguna', color: '#3FB8C4' },
   { valor: 3, etiqueta: 'Merece la pena', descripcion: 'Buena sesión', color: '#3DBA6F' },
-  { valor: 4, etiqueta: 'Sesionazo', descripcion: 'Condiciones muy buenas', color: '#F2A93B' },
+  { valor: 4, etiqueta: 'Top', descripcion: 'Condiciones muy buenas', color: '#F2A93B' },
   { valor: 5, etiqueta: 'De recuerdo', descripcion: 'De las que se cuentan', color: '#EF6A5B' },
 ];
 

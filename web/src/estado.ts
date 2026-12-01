@@ -58,6 +58,7 @@ export type Ruta =
   | { pagina: 'spots' }
   | { pagina: 'mapa' }
   | { pagina: 'favoritos' }
+  | { pagina: 'fiabilidad' }
   | { pagina: 'spot'; id: string }
   | { pagina: 'ajustes' };
 
@@ -65,7 +66,7 @@ function leerRuta(): Ruta {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [a, b] = h.split('/');
   if (a === 'spot' && b) return { pagina: 'spot', id: decodeURIComponent(b) };
-  if (a === 'mapa' || a === 'favoritos' || a === 'ajustes') return { pagina: a };
+  if (a === 'mapa' || a === 'favoritos' || a === 'ajustes' || a === 'fiabilidad') return { pagina: a };
   return { pagina: 'spots' };
 }
 
