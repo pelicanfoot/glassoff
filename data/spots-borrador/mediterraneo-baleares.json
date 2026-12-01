@@ -1,0 +1,888 @@
+[
+  {
+    "id": "el-faro-calaburras",
+    "nombre": "El Faro (Calaburras)",
+    "localidad": "Mijas",
+    "provincia": "Málaga",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.5074,
+      "lon": -4.6383
+    },
+    "consulta": {
+      "lat": 36.485,
+      "lon": -4.6196
+    },
+    "orientacion": 146,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 170
+    },
+    "vientoOffshore": 325,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Playa de arena y roca junto al faro de Calaburras. Funciona con mar de levante (E-SE) de temporal; mejor de otoño a invierno. Rocas en la orilla y el pico.",
+    "confianza": "media",
+    "notasConfianza": "Ventana y offshore deducidos de la orientación y de la regla general de la Costa del Sol (levante + mar del SE). Nivel estimado.",
+    "verificado": false
+  },
+  {
+    "id": "la-misericordia",
+    "nombre": "La Misericordia",
+    "localidad": "Málaga",
+    "provincia": "Málaga",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.691,
+      "lon": -4.4403
+    },
+    "consulta": {
+      "lat": 36.6796,
+      "lon": -4.4098
+    },
+    "orientacion": 115,
+    "ventanaSwell": {
+      "desde": 70,
+      "hasta": 160
+    },
+    "vientoOffshore": 295,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana al oeste del puerto de Málaga; entra con levante medio y mar del SE. Arena con algunas piedras/espigones. Olas variables y maniobrables.",
+    "confianza": "media",
+    "notasConfianza": "Rango exacto de la ventana de swell estimado; el puerto de Málaga puede bloquear parte del mar del E en el extremo este de la playa.",
+    "verificado": false
+  },
+  {
+    "id": "cabo-de-gata",
+    "nombre": "Cabo de Gata (San Miguel / Las Salinas)",
+    "localidad": "Almería",
+    "provincia": "Almería",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.7772,
+      "lon": -2.2428
+    },
+    "consulta": {
+      "lat": 36.7605,
+      "lon": -2.2694
+    },
+    "orientacion": 232,
+    "ventanaSwell": {
+      "desde": 200,
+      "hasta": 260
+    },
+    "vientoOffshore": 50,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena orientada al SW, entre Retamar y el cabo. Funciona con mar de viento de poniente (W-SW), normalmente con viento onshore o cruzado; mejor cuando el poniente amaina. Marea despreciable.",
+    "confianza": "baja",
+    "notasConfianza": "Pocas fuentes específicas: el poniente es el viento principal de surf en Almería, pero el pico exacto dentro de la playa y el nivel no están verificados. Offshore teórico (NE) casi nunca coincide con mar.",
+    "verificado": false
+  },
+  {
+    "id": "la-manga",
+    "nombre": "La Manga del Mar Menor",
+    "localidad": "San Javier",
+    "provincia": "Murcia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 37.7268,
+      "lon": -0.7385
+    },
+    "consulta": {
+      "lat": 37.7268,
+      "lon": -0.7044
+    },
+    "orientacion": 90,
+    "ventanaSwell": {
+      "desde": 40,
+      "hasta": 140
+    },
+    "vientoOffshore": 270,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas del lado Mediterráneo de La Manga; beach break expuesto e inconsistente que funciona con mar del E (levante) y viento del W. Ojo a corrientes con temporal.",
+    "confianza": "media",
+    "notasConfianza": "Punto elegido junto a Matas Gordas (San Javier), lado mediterráneo; no hay un pico de referencia concreto. La consulta a OSM falló aquí: la orientación (90°) se ha estimado con transectos de elevación (la franja va casi N-S en este tramo) y debe revisarse. Ventana deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "muchavista",
+    "nombre": "Muchavista",
+    "localidad": "El Campello",
+    "provincia": "Alicante",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 38.3914,
+      "lon": -0.4066
+    },
+    "consulta": {
+      "lat": 38.3881,
+      "lon": -0.3725
+    },
+    "orientacion": 97,
+    "ventanaSwell": {
+      "desde": 40,
+      "hasta": 140
+    },
+    "vientoOffshore": 280,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena entre San Juan y El Campello; uno de los spots principales de Alicante. Entra con mar de levante y gregal (E-NE), en otoño-invierno. Ola pequeña la mayoría de días.",
+    "confianza": "media",
+    "notasConfianza": "Punto 'playa' tomado cerca del área de autocaravanas de Muchavista (sin polígono de playa en OSM). Ventana y offshore deducidos de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "malvarrosa-patacona",
+    "nombre": "La Malvarrosa / Patacona",
+    "localidad": "València / Alboraia",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.4849,
+      "lon": -0.3235
+    },
+    "consulta": {
+      "lat": 39.4849,
+      "lon": -0.2885
+    },
+    "orientacion": 90,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 130
+    },
+    "vientoOffshore": 270,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas urbanas de Valencia al norte del puerto. Funcionan con levante y gregal (E-NE); el puerto bloquea el mar del S-SE. Bancos de arena y algunos espigones; muchas escuelas.",
+    "confianza": "media",
+    "notasConfianza": "Ventana estimada; el efecto exacto de sombra del puerto sobre el mar del SE no está cuantificado.",
+    "verificado": false
+  },
+  {
+    "id": "el-saler",
+    "nombre": "El Saler",
+    "localidad": "València",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.3828,
+      "lon": -0.3231
+    },
+    "consulta": {
+      "lat": 39.3893,
+      "lon": -0.2893
+    },
+    "orientacion": 76,
+    "ventanaSwell": {
+      "desde": 30,
+      "hasta": 130
+    },
+    "vientoOffshore": 255,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa natural de arena en la Devesa del Saler, al sur de Pinedo. Recibe mar de levante con algo más de exposición que las playas urbanas. Viento del W offshore.",
+    "confianza": "media",
+    "notasConfianza": "Pico concreto dentro de la playa no verificado (hay surf desde Pinedo hasta El Saler). Ventana deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "tavernes",
+    "nombre": "Platja de Tavernes",
+    "localidad": "Tavernes de la Valldigna",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.0932,
+      "lon": -0.217
+    },
+    "consulta": {
+      "lat": 39.102,
+      "lon": -0.1841
+    },
+    "orientacion": 71,
+    "ventanaSwell": {
+      "desde": 20,
+      "hasta": 120
+    },
+    "vientoOffshore": 250,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa abierta de arena en La Safor, de las más consistentes del litoral valenciano con mar de levante y gregal (NE-E). Viento de poniente (W) offshore.",
+    "confianza": "media",
+    "notasConfianza": "Consistencia relativa y ventana estimadas a partir de la orientación y de referencias generales; no hay ficha técnica detallada. La celda del modelo de olas (MeteoFrance) más cercana está a ~12,6 km del punto de consulta.",
+    "verificado": false
+  },
+  {
+    "id": "ahuir",
+    "nombre": "L'Ahuir",
+    "localidad": "Gandia",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.0301,
+      "lon": -0.1806
+    },
+    "consulta": {
+      "lat": 39.0436,
+      "lon": -0.1505
+    },
+    "orientacion": 60,
+    "ventanaSwell": {
+      "desde": 15,
+      "hasta": 110
+    },
+    "vientoOffshore": 245,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa natural al norte de la playa de Gandia, con escuelas de surf. Funciona con mar de levante/gregal (NE-E); el puerto de Gandia, al sur, abriga del mar del SE.",
+    "confianza": "media",
+    "notasConfianza": "Elegida en lugar de Oliva por estar algo mejor documentada; ambas son similares. Ventana deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "gurugu",
+    "nombre": "El Gurugú",
+    "localidad": "Castelló de la Plana",
+    "provincia": "Castellón",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.9993,
+      "lon": 0.0307
+    },
+    "consulta": {
+      "lat": 39.9914,
+      "lon": 0.0643
+    },
+    "orientacion": 107,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 135
+    },
+    "vientoOffshore": 290,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa al norte del Grau de Castelló, de las favoritas de los surfistas locales; buena en invierno con gregal y levante (NE-E).",
+    "confianza": "media",
+    "notasConfianza": "Ventana y offshore deducidos de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "benicassim",
+    "nombre": "Benicàssim (Torreó / Voramar)",
+    "localidad": "Benicàssim",
+    "provincia": "Castellón",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 40.0466,
+      "lon": 0.072
+    },
+    "consulta": {
+      "lat": 40.0259,
+      "lon": 0.0946
+    },
+    "orientacion": 140,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 160
+    },
+    "vientoOffshore": 315,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas urbanas de Benicàssim; la zona del Torreó es el centro de la escena local. Funciona con levante (E) y gregal (NE); más tranquila hacia Heliópolis.",
+    "confianza": "baja",
+    "notasConfianza": "Pico exacto (Torreó vs Voramar) no verificado; el punto se ha tomado cerca de la Torre de Sant Vicent. Ventana y offshore deducidos de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "bogatell",
+    "nombre": "Bogatell / Barceloneta",
+    "localidad": "Barcelona",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.3938,
+      "lon": 2.2072
+    },
+    "consulta": {
+      "lat": 41.3757,
+      "lon": 2.2339
+    },
+    "orientacion": 132,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 170
+    },
+    "vientoOffshore": 315,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas urbanas de Barcelona entre espigones; Bogatell suele ser algo más consistente que la Barceloneta. Mejor con mar del E-SE y viento del NW (mestral) offshore. Temporada de octubre a abril. Mucha gente y escuelas.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "masnou",
+    "nombre": "El Masnou",
+    "localidad": "El Masnou",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.4741,
+      "lon": 2.3017
+    },
+    "consulta": {
+      "lat": 41.4487,
+      "lon": 2.314
+    },
+    "orientacion": 160,
+    "ventanaSwell": {
+      "desde": 90,
+      "hasta": 190
+    },
+    "vientoOffshore": 340,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Playa del Maresme con espigones, punto de encuentro de surfistas con experiencia en Barcelona. Entra con mar del E-SE y también algo de S. Viento del NW offshore.",
+    "confianza": "media",
+    "notasConfianza": "Ventana estimada; la contribución del mar del S no está verificada.",
+    "verificado": false
+  },
+  {
+    "id": "montgat",
+    "nombre": "Montgat",
+    "localidad": "Montgat",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.466,
+      "lon": 2.2819
+    },
+    "consulta": {
+      "lat": 41.4437,
+      "lon": 2.302
+    },
+    "orientacion": 146,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 180
+    },
+    "vientoOffshore": 325,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas entre espigones al norte de Badalona; picos variables, alternativa cuando el Masnou está lleno. Mar del E-SE.",
+    "confianza": "media",
+    "notasConfianza": "Muy próxima a El Masnou (comparten celda de modelo). Ventana estimada.",
+    "verificado": false
+  },
+  {
+    "id": "sitges",
+    "nombre": "Sitges (Sant Sebastià / Cementiri)",
+    "localidad": "Sitges",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.2358,
+      "lon": 1.8145
+    },
+    "consulta": {
+      "lat": 41.2092,
+      "lon": 1.8207
+    },
+    "orientacion": 170,
+    "ventanaSwell": {
+      "desde": 110,
+      "hasta": 210
+    },
+    "vientoOffshore": 350,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa de arena dividida por espigones de roca, entre Sant Sebastià y el puerto de Aiguadolç; tradición longboard. Lefts y rights; la derecha del puerto de Aiguadolç es más hueca. Viento del N offshore.",
+    "confianza": "media",
+    "notasConfianza": "La dirección óptima de swell difiere entre fuentes (ESE/SE vs S/SSW); se ha puesto una ventana amplia SE-S.",
+    "verificado": false
+  },
+  {
+    "id": "castelldefels",
+    "nombre": "Castelldefels",
+    "localidad": "Castelldefels",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.2639,
+      "lon": 1.9775
+    },
+    "consulta": {
+      "lat": 41.2369,
+      "lon": 1.9775
+    },
+    "orientacion": 180,
+    "ventanaSwell": {
+      "desde": 120,
+      "hasta": 220
+    },
+    "vientoOffshore": 0,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa muy larga de arena fina orientada al S; adecuada para iniciarse. Recibe mar del SE-S y de garbí (SW). Parte de la playa es zona de kitesurf regulada.",
+    "confianza": "media",
+    "notasConfianza": "Ventana de swell estimada a partir de la orientación; preferencia entre mar del SE y del SW no contrastada.",
+    "verificado": false
+  },
+  {
+    "id": "pals",
+    "nombre": "Platja de Pals",
+    "localidad": "Pals",
+    "provincia": "Girona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.9929,
+      "lon": 3.2015
+    },
+    "consulta": {
+      "lat": 42.0008,
+      "lon": 3.2362
+    },
+    "orientacion": 73,
+    "ventanaSwell": {
+      "desde": 20,
+      "hasta": 120
+    },
+    "vientoOffshore": 255,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga y abierta de la Costa Brava orientada al E; recoge mar del NE-E (gregal, llevant) y mar de viento. La tramontana (N) suele ser cruzada.",
+    "confianza": "media",
+    "notasConfianza": "Alguna fuente la describe como orientada al N, lo que no cuadra con la geometría (la playa mira al E). Ventana estimada; las islas Medes y el cabo de Begur pueden dar sombra a parte del mar del N-NE.",
+    "verificado": false
+  },
+  {
+    "id": "son-serra-de-marina",
+    "nombre": "Son Serra de Marina",
+    "localidad": "Santa Margalida",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.7323,
+      "lon": 3.2362
+    },
+    "consulta": {
+      "lat": 39.7566,
+      "lon": 3.2516
+    },
+    "orientacion": 26,
+    "ventanaSwell": {
+      "desde": 340,
+      "hasta": 70
+    },
+    "vientoOffshore": 205,
+    "marea": null,
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "El spot más conocido de Mallorca, en la bahía de Alcúdia: arrecife/laja expuesta a la tramontana y el gregal (N-NE). Funciona pocas veces al año, plano en verano; con mar se llena. Hay varios picos (El Bunker, Dos Playas).",
+    "confianza": "media",
+    "notasConfianza": "Algunas guías turísticas lo describen como apto para principiantes; aquí se marca intermedio/avanzado por el fondo de roca. Ventana deducida de la orientación. La celda del modelo de olas más cercana está a ~13,6 km (en mar abierto al N, fuera de la bahía de Alcúdia): puede sobrestimar el tamaño.",
+    "verificado": false
+  },
+  {
+    "id": "cala-mesquida",
+    "nombre": "Cala Mesquida",
+    "localidad": "Capdepera",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.7448,
+      "lon": 3.4333
+    },
+    "consulta": {
+      "lat": 39.7684,
+      "lon": 3.4503
+    },
+    "orientacion": 29,
+    "ventanaSwell": {
+      "desde": 340,
+      "hasta": 70
+    },
+    "vientoOffshore": 210,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Beach break expuesto en el NE de Mallorca, de los más fiables de la isla con mar del N-NE en otoño-primavera. Corrientes fuertes con mar; plano en verano.",
+    "confianza": "media",
+    "notasConfianza": "Ventana y offshore deducidos de la orientación. La celda del modelo de olas más cercana está a ~11,9 km al N.",
+    "verificado": false
+  },
+  {
+    "id": "cala-agulla",
+    "nombre": "Cala Agulla",
+    "localidad": "Capdepera",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.7228,
+      "lon": 3.4525
+    },
+    "consulta": {
+      "lat": 39.7288,
+      "lon": 3.4867
+    },
+    "orientacion": 77,
+    "ventanaSwell": {
+      "desde": 30,
+      "hasta": 120
+    },
+    "vientoOffshore": 255,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Cala de arena junto a Cala Rajada abierta al E-NE; funciona con gregal y levante (NE-E). Alternativa a Cala Mesquida con mar más del E.",
+    "confianza": "baja",
+    "notasConfianza": "Poca documentación específica como spot de surf (se cita Cala Rajada en general). Ventana, nivel y offshore estimados. La celda del modelo de olas más cercana está a ~11,8 km al SSE (al sur del cabo de Capdepera), poco representativa del mar del NE.",
+    "verificado": false
+  },
+  {
+    "id": "sa-rapita",
+    "nombre": "Sa Ràpita",
+    "localidad": "Campos",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.3613,
+      "lon": 2.9608
+    },
+    "consulta": {
+      "lat": 39.3368,
+      "lon": 2.9461
+    },
+    "orientacion": 205,
+    "ventanaSwell": {
+      "desde": 170,
+      "hasta": 250
+    },
+    "vientoOffshore": 25,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena y dunas en el sur de Mallorca (junto a Es Trenc). Considerada por locales de las mejores olas de la isla con mar del SW-W. Viento del NE offshore.",
+    "confianza": "media",
+    "notasConfianza": "Fondo: arena con zonas de roca no verificadas. Ventana deducida de la orientación y de referencias a vientos del W.",
+    "verificado": false
+  },
+  {
+    "id": "can-pastilla",
+    "nombre": "Can Pastilla",
+    "localidad": "Palma",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.534,
+      "lon": 2.7171
+    },
+    "consulta": {
+      "lat": 39.5095,
+      "lon": 2.7023
+    },
+    "orientacion": 205,
+    "ventanaSwell": {
+      "desde": 170,
+      "hasta": 240
+    },
+    "vientoOffshore": 25,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Zona de la bahía de Palma junto al aeropuerto; rompe con mar de fondo del S-SW. Fondo de arena con lajas de roca; urbano.",
+    "confianza": "baja",
+    "notasConfianza": "Spot poco documentado; solo se cita como comparable a Sa Ràpita. Pico exacto, fondo y ventana estimados.",
+    "verificado": false
+  },
+  {
+    "id": "son-bou",
+    "nombre": "Son Bou",
+    "localidad": "Alaior",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.9018,
+      "lon": 4.0672
+    },
+    "consulta": {
+      "lat": 39.8791,
+      "lon": 4.0481
+    },
+    "orientacion": 213,
+    "ventanaSwell": {
+      "desde": 170,
+      "hasta": 250
+    },
+    "vientoOffshore": 30,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa más larga de Menorca, abierta al S; funciona pocas veces al año con mar del S-SW y viento del NE offshore. Poca gente incluso cuando funciona.",
+    "confianza": "media",
+    "notasConfianza": "Ventana deducida de la orientación y de la ficha de surf-forecast (SSW + NE).",
+    "verificado": false
+  },
+  {
+    "id": "punta-prima",
+    "nombre": "Punta Prima",
+    "localidad": "Sant Lluís",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.8136,
+      "lon": 4.2806
+    },
+    "consulta": {
+      "lat": 39.7945,
+      "lon": 4.3054
+    },
+    "orientacion": 135,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 190
+    },
+    "vientoOffshore": 315,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa del SE de Menorca frente a la Illa de l'Aire, favorita de muchos surfistas locales. Recoge mar del SE-S y algo de E. Arena con rocas en los lados.",
+    "confianza": "baja",
+    "notasConfianza": "La Illa de l'Aire, a poco más de 1 km, puede dar sombra según la dirección; ventana y offshore estimados. Fondo mixto no verificado.",
+    "verificado": false
+  },
+  {
+    "id": "cala-tirant",
+    "nombre": "Cala Tirant",
+    "localidad": "Es Mercadal",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 40.045,
+      "lon": 4.1028
+    },
+    "consulta": {
+      "lat": 40.0808,
+      "lon": 4.1069
+    },
+    "orientacion": 20,
+    "ventanaSwell": {
+      "desde": 330,
+      "hasta": 50
+    },
+    "vientoOffshore": 200,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Cala de arena en la costa norte de Menorca, cerca de Fornells; recibe la mar de tramontana (N), más regular en esta costa. Viento del S offshore, poco frecuente con mar.",
+    "confianza": "baja",
+    "notasConfianza": "Pocas fuentes la describen como spot (solo aparece en listados). Ventana, nivel y fondo estimados; orientación fijada a 20° (apertura de la bahía) porque la geometría local daba 24-50°. La celda del modelo de olas más cercana está a ~14 km al N.",
+    "verificado": false
+  },
+  {
+    "id": "cala-nova",
+    "nombre": "Cala Nova",
+    "localidad": "Santa Eulària des Riu",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.0087,
+      "lon": 1.5819
+    },
+    "consulta": {
+      "lat": 38.9973,
+      "lon": 1.6134
+    },
+    "orientacion": 115,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 160
+    },
+    "vientoOffshore": 295,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "El spot más conocido de Ibiza: beach break con zonas de laja/arrecife, lefts y rights. Mejor con mar del E-SE y viento del NW offshore. Inconsistente; rocas en el pico.",
+    "confianza": "media",
+    "notasConfianza": "Ventana estimada a partir de la ficha de surf-forecast (SE óptimo) y la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "platja-d-en-bossa",
+    "nombre": "Platja d'en Bossa",
+    "localidad": "Sant Josep de sa Talaia",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 38.8855,
+      "lon": 1.4071
+    },
+    "consulta": {
+      "lat": 38.8753,
+      "lon": 1.4393
+    },
+    "orientacion": 112,
+    "ventanaSwell": {
+      "desde": 60,
+      "hasta": 180
+    },
+    "vientoOffshore": 292,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena al S de Ibiza ciudad; solo rompe con mar del SE-S de cierto tamaño. Muy turística en verano.",
+    "confianza": "baja",
+    "notasConfianza": "No se han encontrado fuentes que la documenten como spot de surf; incluida por sugerencia del usuario y por exposición al S-SE. Revisar o sustituir (p. ej., por Punta Xarraca o Cala Martina).",
+    "verificado": false
+  }
+]

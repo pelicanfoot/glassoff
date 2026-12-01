@@ -1,0 +1,146 @@
+# Glassoff
+
+Previsión de surf **personal** (no comercial) para la costa española: Galicia, Cantábrico, Atlántico sur, Mediterráneo, Baleares y Canarias.
+
+La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y (fase 3) medir cuánto acierta contra boyas y sesiones reales.
+
+> Estado: **fase 1** (datos y lógica). Por ahora hay CLI; la web llega en la fase 2.
+
+## Requisitos
+
+- Node.js ≥ 22.13 (probado con 24). Usa el módulo integrado `node:sqlite`, así que no hay dependencias nativas.
+
+## Instalación
+
+```bash
+npm install
+```
+
+## Uso
+
+```bash
+# Descarga la previsión de todos los spots (no hace nada si los datos tienen < 3 h; --forzar para obligar)
+npm run glassoff -- actualizar
+
+# Previsión de un spot (por id o parte del nombre). Si no hay datos recientes, los descarga.
+npm run glassoff -- prevision zurriola
+npm run glassoff -- prevision famara --dias 3 --cada 2 --modelos
+npm run glassoff -- prevision somo --altura-min 1 --altura-max 2   # otro perfil, solo esta vez
+npm run glassoff -- prevision somo --json                          # todo el detalle en JSON
+
+# Lista de spots y revisión
+npm run glassoff -- spots --region galicia
+npm run glassoff -- validar-spots          # coherencia + mapa en salida/revision-spots.html
+npm run glassoff -- validar-spots --red    # además comprueba con Open-Meteo que los puntos están en el mar
+npm run glassoff -- estado                 # últimas descargas
+```
+
+Con `npm link` puedes usar directamente `glassoff prevision zurriola`.
+
+### Perfil
+
+Copia `data/perfil.ejemplo.json` a `data/perfil.json` y ajusta tu rango de altura en rompiente (m). Por defecto es 0,5–1,3 m (principiante-intermedio).
+
+## Cómo se calcula la nota (0–5)
+
+Código: [`src/core/valoracion/valoracion.ts`](src/core/valoracion/valoracion.ts). Constantes comentadas: [`config.ts`](src/core/valoracion/config.ts).
+
+1. **Dirección.** Cada componente (swell 1, swell 2, mar de viento) tiene un factor de dirección: 1 dentro de la ventana del spot, caída suave hasta 0 a 40° fuera de ella, y 0 si viene de tierra.
+2. **Altura útil** = √(Σ H²·fDir). Solo cuenta lo que entra. Se corrige por el periodo para estimar la altura en rompiente (asomeramiento aproximado).
+3. **Factores (0–1):**
+
+   | Factor | Qué mide |
+   |---|---|
+   | dirección | lo limpio que entra el swell; uno refractado es más pequeño y además menos ordenado |
+   | tamaño | encaje de la altura en rompiente con tu perfil |
+   | periodo | 5 s → 0,25; 13 s → 1 |
+   | viento | offshore suave = 1; la componente onshore o cruzada penaliza con la velocidad; el offshore muy fuerte y las rachas también penalizan |
+   | marea | solo si hay dato y el spot tiene preferencia |
+
+4. **Nota** = 5 × dirección × tamaño × periodo × viento × marea. Cada hora indica el factor que más limita.
+
+| Nota | Etiqueta | |
+|---|---|---|
+| 0 | Plato | no hay nada que surfear |
+| 1 | Chapuzón | más baño que surf |
+| 2 | Surfeable | se puede coger alguna |
+| 3 | Merece la pena | buena sesión |
+| 4 | Sesionazo | condiciones muy buenas |
+| 5 | De recuerdo | de las que se cuentan |
+
+### Consenso de modelos y confianza
+
+- **Oleaje.** La nota usa el consenso de los modelos que separan el swell: Météo-France MFWAM, NOAA GFS-Wave 0,16° y DWD GWAM. ECMWF WAM solo da el oleaje total, así que entra en la comparación y en la confianza, pero no en la nota.
+- **Viento.** Media ponderada de AROME HD/AROME, HARMONIE (KNMI/DMI), ICON-EU, ECMWF IFS y GFS, con los que cubran el punto. Los de alta resolución solo llegan a 2–3 días, y en Cádiz, Málaga y Canarias no hay ninguno.
+- **Confianza** (alta, media o baja). Combina:
+  - la dispersión de la altura entre modelos;
+  - la dispersión de la nota según cada modelo de oleaje y de viento;
+  - el horizonte de la previsión.
+
+  Siempre dice qué es lo que más le resta. Código: [`src/core/confianza.ts`](src/core/confianza.ts).
+
+### Marea
+
+Se usa `sea_level_height_msl` de Météo-France SMOC (~8 km), que incluye marea astronómica y efecto de la presión. La referencia es el nivel medio del mar, por eso se usa la marea **relativa** (0 = bajamar, 1 = pleamar de las ±12 h) y no la altura absoluta. Es aproximada en rías y bahías. En el Mediterráneo apenas hay marea y se ignora.
+
+## Datos y límites
+
+- El job pide cada modelo de oleaje por separado y todos los de viento juntos, en lotes de hasta 50 puntos, con pausa entre peticiones y reintentos.
+- Una descarga completa de 100 spots son 12 peticiones (~6 s) y ~750 "llamadas" estimadas según las reglas del plan gratuito de Open-Meteo (10.000 al día). Actualizar cada 3–6 h queda muy por debajo del límite.
+- Si un modelo no tiene datos en el punto de consulta (celda costera), el job reintenta desplazándolo +3 km y luego +6 km mar adentro, y lo registra como incidencia.
+- SQLite en `data/glassoff.sqlite`:
+  - cada serie se guarda con su fecha de emisión, que hace falta para la verificación de la fase 3;
+  - se conservan las ejecuciones de las últimas 48 h y una por día de antes.
+- Las horas se guardan en UTC y se muestran en hora local: Europe/Madrid, o Atlantic/Canary en Canarias.
+
+## Añadir o corregir spots
+
+Los spots están en `data/spots.json`. El esquema está definido y comentado en [`src/core/spots.ts`](src/core/spots.ts).
+
+Convenciones:
+- `orientacion`: hacia dónde **mira** la playa (grados, 0 = N).
+- `ventanaSwell.desde → hasta`: direcciones **de donde viene** el swell, en sentido horario.
+- `vientoOffshore`: dirección **de donde viene** el viento offshore.
+- `consulta`: punto 1–5 km mar adentro, en aguas abiertas, en la dirección a la que mira la playa.
+- Si no estás seguro de algo, pon `confianza: "baja"` y explícalo en `notasConfianza`. Cuando lo hayas comprobado en persona, pon `verificado: true`.
+
+Después de editar:
+
+```bash
+npm run glassoff -- validar-spots --red
+```
+
+Abre `salida/revision-spots.html` para revisarlos en el mapa: ventana de swell, orientación, viento offshore y punto de consulta.
+
+Los borradores originales por región están en `data/spots-borrador/`. `npm run spots:unir` regenera `spots.json` a partir de ellos (**sobrescribe** las correcciones hechas a mano).
+
+## Tests
+
+```bash
+npm test           # Vitest
+npm run check      # tipos + tests
+```
+
+## Estructura
+
+```
+src/core/     lógica pura y portable (valoración, consenso, confianza, marea, parseo, spots); servirá también para la web
+src/server/   Node: cliente HTTP, SQLite, job de actualización
+src/cli/      línea de comandos y mapa de revisión
+data/         spots.json, boyas.json, perfil
+test/         tests y respuestas reales de la API como fixtures
+```
+
+## Fuentes y atribución
+
+Uso exclusivamente personal y no comercial.
+
+- Datos meteorológicos: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+- Oleaje:
+  - Météo-France MFWAM y SMOC (generado con información del Servicio Marino Copernicus de la UE);
+  - NOAA NCEP GFS-Wave;
+  - DWD GWAM;
+  - ECMWF WAM.
+- Viento: Météo-France AROME, KNMI y DMI HARMONIE-AROME, DWD ICON-EU, ECMWF IFS, NOAA GFS.
+- Boyas (fases 2 y 3): Puertos del Estado, vía Copernicus Marine In Situ TAC (DOI 10.48670/moi-00043).
+- Mapa de revisión: © colaboradores de OpenStreetMap.

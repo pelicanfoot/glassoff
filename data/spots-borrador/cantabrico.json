@@ -1,0 +1,978 @@
+[
+  {
+    "id": "tapia",
+    "nombre": "Tapia (La Grande / Anguileiro)",
+    "localidad": "Tapia de Casariego",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5656,
+      "lon": -6.9487
+    },
+    "consulta": {
+      "lat": 43.5917,
+      "lon": -6.9583
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 165,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Las guías apuntan a marea baja y media; los bancos de arena cambian tras temporales."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa urbana con varios picos según los bancos. Funciona con mar de fondo del NW y viento del S-SE. Corrientes fuertes, sobre todo con mar grande y en bajamar. Se llena en verano y con campeonatos.",
+    "confianza": "media",
+    "notasConfianza": "La playa forma una pequeña ensenada en la desembocadura del Anguileiro y la orientación calculada fue poco coherente (302°–350°); se fijó en 345° a criterio. Preferencia de marea según una sola guía de surf. Nivel principiante dudoso por corrientes; no incluido.",
+    "verificado": false
+  },
+  {
+    "id": "otur",
+    "nombre": "Otur",
+    "localidad": "Otur, Valdés",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5533,
+      "lon": -6.5972
+    },
+    "consulta": {
+      "lat": 43.5794,
+      "lon": -6.5876
+    },
+    "orientacion": 15,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 195,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Sin dato fiable de marea; se asume media por defecto."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa abierta y bastante expuesta del occidente asturiano. Recibe bien los swells del NW-N; mejor con viento del S-SW. Bloques de roca en los extremos.",
+    "confianza": "baja",
+    "notasConfianza": "No se ha contrastado con guías: marea preferida, ventana de swell, viento offshore exacto y nivel son estimaciones. Orientación OSM entre 19° y 28°, fijada en 15° a criterio; revisar.",
+    "verificado": false
+  },
+  {
+    "id": "salinas",
+    "nombre": "Salinas",
+    "localidad": "Salinas, Castrillón",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5805,
+      "lon": -5.96
+    },
+    "consulta": {
+      "lat": 43.6066,
+      "lon": -5.9696
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 165,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona en casi todas las mareas; la calidad depende de los bancos de arena."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga y consistente (continúa en El Espartal). Picos repartidos; la zona de La Peñona/El Pez es la más conocida. Mejor con swell NW y viento S-SE. Mucha gente y escuelas.",
+    "confianza": "media",
+    "notasConfianza": "Coordenada playa en el tramo de Salinas, no en el centroide de El Espartal. Preferencia de marea 'todas' no contrastada con una fuente concreta.",
+    "verificado": false
+  },
+  {
+    "id": "xago",
+    "nombre": "Xagó",
+    "localidad": "Xagó, Gozón",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.6043,
+      "lon": -5.9194
+    },
+    "consulta": {
+      "lat": 43.6243,
+      "lon": -5.9443
+    },
+    "orientacion": 318,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 360
+    },
+    "vientoOffshore": 140,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Muy expuesta; parece funcionar a casi todas las mareas, sin dato contrastado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa muy expuesta al W-NW, de las que más tamaño recoge de la zona; con mar grande se vuelve dura. Corrientes fuertes. Mejor con viento del SE y swell pequeño-medio.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea y nivel estimados, no contrastados. El polígono OSM dio una orientación anómala (253°); se usó la línea de costa cercana (~315°).",
+    "verificado": false
+  },
+  {
+    "id": "san-lorenzo",
+    "nombre": "San Lorenzo",
+    "localidad": "Gijón / Xixón",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5419,
+      "lon": -5.6536
+    },
+    "consulta": {
+      "lat": 43.5685,
+      "lon": -5.6471
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "En pleamar el agua llega al muro y hay resaca; mejor de bajamar a media."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana en bahía que necesita swell del NW-N con algo de tamaño para entrar. Picos junto a La Escalerona y hacia el Piles. Mejor con viento S-SW. Mucha gente.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea basada en conocimiento general (pleamar contra el muro), no verificada con guía. La playa es curva; la orientación (10°) es una media.",
+    "verificado": false
+  },
+  {
+    "id": "rodiles",
+    "nombre": "Rodiles",
+    "localidad": "Villaviciosa",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5338,
+      "lon": -5.3797
+    },
+    "consulta": {
+      "lat": 43.5604,
+      "lon": -5.3862
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 350
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "La izquierda de la ría funciona mejor en bajamar subiendo; corrientes fuertes en los cambios de marea."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "desembocadura",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "La famosa izquierda de la desembocadura de la ría de Villaviciosa (junto al muro) necesita swell NW grande y ordenado y viento S-SW; es SOLO para avanzados, con corrientes muy fuertes y mucha gente local. El resto de la playa es beach break más asequible.",
+    "confianza": "media",
+    "notasConfianza": "Coordenada playa en el centroide de la playa, no en la izquierda (que rompe en el extremo W, junto a la ría). Marea y viento según guías de surf; el nivel principiante se omite por la desembocadura.",
+    "verificado": false
+  },
+  {
+    "id": "vega",
+    "nombre": "Vega",
+    "localidad": "Vega, Ribadesella",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4795,
+      "lon": -5.1433
+    },
+    "consulta": {
+      "lat": 43.5064,
+      "lon": -5.1465
+    },
+    "orientacion": 355,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 20
+    },
+    "vientoOffshore": 175,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Sin preferencia clara contrastada."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga y expuesta, muy consistente. Recoge mucho swell del NW-N; mejor con viento del S. Zonas de roca y corrientes fuertes.",
+    "confianza": "baja",
+    "notasConfianza": "Fondo (mixto), preferencia de marea, ventana y nivel estimados de memoria; no contrastados con guías.",
+    "verificado": false
+  },
+  {
+    "id": "oyambre",
+    "nombre": "Oyambre",
+    "localidad": "Oyambre, Valdáliga / San Vicente de la Barquera",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3929,
+      "lon": -4.3314
+    },
+    "consulta": {
+      "lat": 43.4163,
+      "lon": -4.3128
+    },
+    "orientacion": 30,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona en casi todas las mareas según bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga en parque natural, buena para aprender con mar pequeño. Entra bien el swell NW-N. Corrientes en la zona de la ría de La Rabia (extremo E).",
+    "confianza": "media",
+    "notasConfianza": "La costa OSM da una orientación hacia el NNE (~30–40°); la fijé en 30°, pero muchas fuentes la describen como orientada al N-NW. Viento offshore (S-SW) estimado a partir de esa orientación; revisar.",
+    "verificado": false
+  },
+  {
+    "id": "comillas",
+    "nombre": "Comillas",
+    "localidad": "Comillas",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3891,
+      "lon": -4.2853
+    },
+    "consulta": {
+      "lat": 43.4145,
+      "lon": -4.2726
+    },
+    "orientacion": 20,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; bahía pequeña con bancos cambiantes."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa resguardada que necesita un swell NW-N de cierto tamaño para funcionar; con mar grande es buena alternativa a las playas expuestas. Apta para iniciación.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana de swell y viento offshore estimados, no contrastados. Orientación OSM 17°–21°.",
+    "verificado": false
+  },
+  {
+    "id": "los-locos",
+    "nombre": "Los Locos",
+    "localidad": "Suances",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4384,
+      "lon": -4.0469
+    },
+    "consulta": {
+      "lat": 43.4498,
+      "lon": -4.0806
+    },
+    "orientacion": 295,
+    "ventanaSwell": {
+      "desde": 270,
+      "hasta": 340
+    },
+    "vientoOffshore": 115,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Las guías dicen que funciona en casi todas las mareas."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Ensenada bajo acantilados orientada al WNW, muy consistente y resguardada de las nortadas de verano (NE). Mejor con viento del E-SE. Picos potentes con swell medio; mucha gente.",
+    "confianza": "media",
+    "notasConfianza": "Orientación OSM ~290° (WNW); las guías dicen W o NW. Viento offshore deducido de la orientación (E-SE). Nivel principiante omitido por falta de confirmación.",
+    "verificado": false
+  },
+  {
+    "id": "valdearenas",
+    "nombre": "Valdearenas (Liencres)",
+    "localidad": "Liencres, Piélagos",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4445,
+      "lon": -3.9721
+    },
+    "consulta": {
+      "lat": 43.4666,
+      "lon": -3.9934
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona en casi todas las mareas según bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga junto a las dunas de Liencres, muy consistente con swell NW. Mejor con viento SE. Corrientes peligrosas, especialmente cerca de la desembocadura del Pas (extremo W).",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Orientación OSM 318°–334°, fijada en 325°.",
+    "verificado": false
+  },
+  {
+    "id": "sardinero",
+    "nombre": "El Sardinero",
+    "localidad": "Santander",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.475,
+      "lon": -3.7845
+    },
+    "consulta": {
+      "lat": 43.493,
+      "lon": -3.7416
+    },
+    "orientacion": 60,
+    "ventanaSwell": {
+      "desde": 315,
+      "hasta": 20
+    },
+    "vientoOffshore": 240,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Estimado; en pleamar la playa se estrecha mucho."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana orientada al ENE, resguardada: solo funciona cuando entra un swell NW-N grande, que llega muy reducido. Mejor con viento SW-W. Buena para iniciación los días de mar grande.",
+    "confianza": "media",
+    "notasConfianza": "Ventana de swell y marea estimadas; la playa mira al ENE y depende de la refracción. El punto de consulta está a ~4 km para quedar fuera de la bahía.",
+    "verificado": false
+  },
+  {
+    "id": "somo",
+    "nombre": "Somo",
+    "localidad": "Somo, Ribamontán al Mar",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4591,
+      "lon": -3.7331
+    },
+    "consulta": {
+      "lat": 43.4812,
+      "lon": -3.7544
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona a todas las mareas según bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga y muy popular, con muchas escuelas. Funciona con swell NW-N; con viento SE-S está limpia. Corriente hacia El Puntal en el extremo W.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Coordenada playa en el centroide del tramo de Somo (sigue hacia Loredo).",
+    "verificado": false
+  },
+  {
+    "id": "berria",
+    "nombre": "Berria",
+    "localidad": "Santoña",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4656,
+      "lon": -3.466
+    },
+    "consulta": {
+      "lat": 43.4922,
+      "lon": -3.4595
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Sin preferencia clara contrastada."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga y abierta al N entre el Buciero y Noja, consistente con swell NW-N. Mejor con viento del S. Picos repartidos; algo más tranquila de gente que Somo.",
+    "confianza": "media",
+    "notasConfianza": "Marea y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "barinatxe",
+    "nombre": "Barinatxe (La Salvaje)",
+    "localidad": "Getxo / Sopela",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3835,
+      "lon": -3.0057
+    },
+    "consulta": {
+      "lat": 43.408,
+      "lon": -3.0214
+    },
+    "orientacion": 335,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 155,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa abierta al NW bajo acantilados, muy consistente. Mejor con viento SE. Corrientes fuertes y algunas rocas en los extremos.",
+    "confianza": "baja",
+    "notasConfianza": "Preferencia de marea, fondo y nivel no contrastados con guías; estimados de memoria.",
+    "verificado": false
+  },
+  {
+    "id": "sopela",
+    "nombre": "Sopela (Arrietara / Atxabiribil)",
+    "localidad": "Sopela",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3881,
+      "lon": -2.9965
+    },
+    "consulta": {
+      "lat": 43.4102,
+      "lon": -3.0178
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 360
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; algunos picos sobre plataformas rocosas cambian mucho con la marea."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Uno de los spots más consistentes de Bizkaia, con varios picos entre Arrietara y Atxabiribil. Recoge swell del W-NW-N; mejor con viento SE-E. Mucha gente y escuelas; rocas en algunos picos.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Fondo 'mixto' por las plataformas de roca; revisar.",
+    "verificado": false
+  },
+  {
+    "id": "menakoz",
+    "nombre": "Meñakoz",
+    "localidad": "Sopela / Barrika",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3951,
+      "lon": -2.9861
+    },
+    "consulta": {
+      "lat": 43.4142,
+      "lon": -3.0124
+    },
+    "orientacion": 315,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 350
+    },
+    "vientoOffshore": 155,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Dato no contrastado; ninguna fuente consultada da una marea clara."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Ola de olas grandes (derecha) sobre fondo de bolos y roca en una cala entre Sopela y Barrika. Solo funciona con swell grande del NW-NNW y viento SSE. SOLO PARA EXPERTOS: no es una playa de surf normal.",
+    "confianza": "baja",
+    "notasConfianza": "Preferencia de marea sin fuente fiable. Coordenada playa en la cala según OSM, no exactamente en el pico.",
+    "verificado": false
+  },
+  {
+    "id": "barrika",
+    "nombre": "Barrika",
+    "localidad": "Barrika",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4038,
+      "lon": -2.9744
+    },
+    "consulta": {
+      "lat": 43.4211,
+      "lon": -3.0029
+    },
+    "orientacion": 310,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 130,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Dato no contrastado; los picos sobre roca dependen mucho de la marea."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Picos sobre plataformas rocosas (flysch) frente a la playa. Funciona solo algunos días con swell NW. Rocas expuestas en bajamar: cuidado.",
+    "confianza": "baja",
+    "notasConfianza": "Muy poca información contrastada. Una guía da offshore ENE, lo que no cuadra con una costa orientada al NW; se puso SE (130°) por geometría. Marea y nivel estimados.",
+    "verificado": false
+  },
+  {
+    "id": "bakio",
+    "nombre": "Bakio",
+    "localidad": "Bakio",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4308,
+      "lon": -2.8048
+    },
+    "consulta": {
+      "lat": 43.4569,
+      "lon": -2.8144
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 165,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Sin preferencia clara contrastada."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa abierta al N, consistente con swell NW-N. Mejor con viento S-SSE. Picos de arena con algo de roca en los extremos; ambiente surfero y bastante gente.",
+    "confianza": "media",
+    "notasConfianza": "Marea y ventana estimadas, no contrastadas.",
+    "verificado": false
+  },
+  {
+    "id": "mundaka",
+    "nombre": "Mundaka",
+    "localidad": "Mundaka",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.41,
+      "lon": -2.6965
+    },
+    "consulta": {
+      "lat": 43.4534,
+      "lon": -2.7125
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 340
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "baja",
+      "nota": "Funciona en bajamar y con la marea empezando a subir; en pleamar no rompe."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "desembocadura",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "La famosa izquierda larga y tubera sobre el banco de arena de la ría de Urdaibai. Necesita swell NW grande y ordenado y viento S-SW. SOLO PARA AVANZADOS: corriente fortísima, ola rápida y mucho localismo. Muy inconstante (depende del banco).",
+    "confianza": "media",
+    "notasConfianza": "Orientación (345°) es el eje de la bocana, no la de una playa. Coordenada playa aproximada junto al puerto. Punto de consulta a 5 km para quedar en mar abierto.",
+    "verificado": false
+  },
+  {
+    "id": "laga",
+    "nombre": "Laga",
+    "localidad": "Ibarrangelu",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.409,
+      "lon": -2.6568
+    },
+    "consulta": {
+      "lat": 43.4356,
+      "lon": -2.6633
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa en Urdaibai al pie del Ogoño, abierta al N. Funciona con swell NW-N y viento S. Derecha junto a las rocas del Ogoño (extremo W) en algunos días.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana de swell y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "zurriola",
+    "nombre": "Zurriola",
+    "localidad": "Donostia / San Sebastián",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3263,
+      "lon": -1.9754
+    },
+    "consulta": {
+      "lat": 43.3529,
+      "lon": -1.9818
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 10
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; con pleamar y mar grande hay resaca contra el muro."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa urbana entre el Urgull y el Ulía, la más surfeada de Donostia. Funciona con swell NW-N; mejor con viento S. Muy masificada. Rocas y espigón en el extremo del Kursaal; calidad del agua peor tras lluvias.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Orientación OSM entre 315° y 353°; fijada en 350°.",
+    "verificado": false
+  },
+  {
+    "id": "zarautz",
+    "nombre": "Zarautz",
+    "localidad": "Zarautz",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.289,
+      "lon": -2.168
+    },
+    "consulta": {
+      "lat": 43.3159,
+      "lon": -2.1712
+    },
+    "orientacion": 355,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 175,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona a todas las mareas; mejor en general a media marea."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga muy consistente, con picos repartidos y muchas escuelas. Mejor con swell NW y viento S. El viento del NE en verano la estropea por la tarde.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "orio",
+    "nombre": "Orio (Antilla)",
+    "localidad": "Orio",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2889,
+      "lon": -2.1279
+    },
+    "consulta": {
+      "lat": 43.3155,
+      "lon": -2.1343
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "desembocadura",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa pequeña junto a la desembocadura del Oria, protegida por el espigón. Funciona con swell NW-N y viento S. Corrientes de la ría.",
+    "confianza": "baja",
+    "notasConfianza": "Poca información contrastada: no está claro qué parte se surfea (playa o barra de la ría), ni la marea preferida, ni el nivel. Orientación por geometría del polígono (~350°).",
+    "verificado": false
+  },
+  {
+    "id": "itzurun",
+    "nombre": "Itzurun",
+    "localidad": "Zumaia",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2999,
+      "lon": -2.2609
+    },
+    "consulta": {
+      "lat": 43.322,
+      "lon": -2.2822
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; con marea baja asoman las lajas de flysch."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa entre acantilados de flysch, expuesta al NW. Funciona con swell W-NW y viento SE. Rocas (lajas) en los laterales y en bajamar.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana, fondo y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "deba",
+    "nombre": "Deba (Santiago)",
+    "localidad": "Deba",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2982,
+      "lon": -2.3519
+    },
+    "consulta": {
+      "lat": 43.3252,
+      "lon": -2.3519
+    },
+    "orientacion": 0,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 180,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa abierta al N junto a la desembocadura del Deba. Funciona con swell NW-N y viento del S. Bancos de arena cambiantes junto a la ría.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "mutriku",
+    "nombre": "Mutriku",
+    "localidad": "Mutriku",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.311,
+      "lon": -2.379
+    },
+    "consulta": {
+      "lat": 43.3376,
+      "lon": -2.3726
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 350
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "baja",
+      "nota": "Las guías indican que funciona mejor en torno a la bajamar."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Izquierda de arrecife junto al puerto, inconstante: necesita swell NW de tamaño y viento S-SSW. SOLO PARA AVANZADOS: roca y corrientes; a veces mucha gente.",
+    "confianza": "media",
+    "notasConfianza": "Coordenada playa aproximada (zona del puerto); no se ha verificado el punto exacto del arrecife. Orientación (10°) estimada; la costa allí es irregular.",
+    "verificado": false
+  }
+]

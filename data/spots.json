@@ -1,0 +1,3515 @@
+[
+  {
+    "id": "rostro",
+    "nombre": "Praia do Rostro",
+    "localidad": "Fisterra",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 42.9665,
+      "lon": -9.2656
+    },
+    "consulta": {
+      "lat": 42.9779,
+      "lon": -9.299
+    },
+    "orientacion": 295,
+    "ventanaSwell": {
+      "desde": 250,
+      "hasta": 320
+    },
+    "vientoOffshore": 105,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Media marea; la pleamar da olas más rápidas y alguna sección de tubo según una guía."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Arenal salvaje de ~2 km abierto al Atlántico, al norte de Fisterra. Picos cambiantes según temporales. Muy expuesta: casi siempre hay algo, pero en invierno suele estar pasada. Mar del W-NW; terral del E (NE-SE). Corrientes de retorno muy fuertes, sin servicios, aislada y con pocos surfistas (locales). No apta para principiantes por encima de ~1 m. El nordés de verano la estropea por la tarde.",
+    "confianza": "media",
+    "notasConfianza": "Orientación: muestreo ≈292°, polígono ≈309°; se ha puesto 295°. Marea según una sola fuente. Lugar aislado: confirmar accesos.",
+    "verificado": false
+  },
+  {
+    "id": "nemina",
+    "nombre": "Praia de Nemiña",
+    "localidad": "Muxía",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.0076,
+      "lon": -9.262
+    },
+    "consulta": {
+      "lat": 42.9903,
+      "lon": -9.2903
+    },
+    "orientacion": 230,
+    "ventanaSwell": {
+      "desde": 240,
+      "hasta": 310
+    },
+    "vientoOffshore": 50,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Funciona en casi todas las mareas; mejor bajamar subiendo y media."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa salvaje en la boca de la ría de Lires, al sur del cabo Touriñán. Según los bancos, derecha larga al principio de la playa e izquierda hueca en el centro; bancos de arena entre rocas cerca de la desembocadura del río. Mejor con mar del W-NW con algo de tamaño. Terral de NE: queda resguardada del nordés típico del verano. Bastante gente en primavera-verano (muchos longboards).",
+    "confianza": "media",
+    "notasConfianza": "Orientación ≈230° (SW) por polígono y muestreo, pero las guías dicen que el mejor mar es del W/NW: la ventana 240–310° es una estimación. Una guía lista \"viento NW\" como bueno, lo que no encaja con la geometría; se ha optado por NE (coincide con surf-forecast). Rocas cerca de la desembocadura mencionadas por una sola fuente.",
+    "verificado": false
+  },
+  {
+    "id": "corrubedo-ladeira",
+    "nombre": "Praia da Ladeira (Corrubedo)",
+    "localidad": "Ribeira",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 42.5758,
+      "lon": -9.0548
+    },
+    "consulta": {
+      "lat": 42.5513,
+      "lon": -9.0703
+    },
+    "orientacion": 205,
+    "ventanaSwell": {
+      "desde": 220,
+      "hasta": 300
+    },
+    "vientoOffshore": 20,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Baja a media, mejor subiendo; depende de los bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa al pie de la gran duna del Parque Natural de Corrubedo, al resguardo del cabo. Es una opción para días de mar muy grande y viento del N, cuando las playas vecinas no se pueden surfear: el NW-W llega suavizado tras rodear la península. Terral del N (NNE). Olas más suaves y maniobrables, muy usada por escuelas. Parque natural: respetar pasarelas y normas.",
+    "confianza": "media",
+    "notasConfianza": "La playa mira al SSW (≈205°); el mejor mar según la guía es W-NW grande que rodea el cabo, por lo que la ventana óptima (220–300°) es estimada; el SW entra directo pero no consta como óptimo. Hay dos polígonos OSM \"Praia da Ladeira\"; se ha usado el mayor (~1,3 km). El nombre del spot en guías es \"Corrubedo - A Ladeira\".",
+    "verificado": false
+  },
+  {
+    "id": "a-lanzada",
+    "nombre": "Praia da Lanzada",
+    "localidad": "Sanxenxo / O Grove",
+    "provincia": "Pontevedra",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 42.4483,
+      "lon": -8.8787
+    },
+    "consulta": {
+      "lat": 42.4348,
+      "lon": -8.9104
+    },
+    "orientacion": 240,
+    "ventanaSwell": {
+      "desde": 240,
+      "hasta": 300
+    },
+    "vientoOffshore": 60,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Media a pleamar según las guías."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Arenal de más de 2 km con muchos picos; olas largas y la playa más concurrida de la ría de Pontevedra. Pico de izquierda junto a las rocas del extremo de Sanxenxo (sur). El mar del W entra directo y funciona con poco tamaño; el NW llega recortado por la punta de San Vicente (O Grove), así que las previsiones pueden exagerar. Terral de NE-E. Buena para iniciación en condiciones normales; escuelas y alquiler.",
+    "confianza": "media",
+    "notasConfianza": "Punto de playa en el centro del arenal; el pico de la izquierda está en el extremo sur. El istmo hace que el muestreo detecte agua también al NE (ensenada de O Grove), que no es mar de surf. Ventana 240–300° estimada a partir de la geometría y las guías.",
+    "verificado": false
+  },
+  {
+    "id": "montalvo",
+    "nombre": "Praia de Montalvo",
+    "localidad": "Sanxenxo",
+    "provincia": "Pontevedra",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 42.3972,
+      "lon": -8.8499
+    },
+    "consulta": {
+      "lat": 42.3751,
+      "lon": -8.8708
+    },
+    "orientacion": 215,
+    "ventanaSwell": {
+      "desde": 200,
+      "hasta": 280
+    },
+    "vientoOffshore": 30,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Media marea, mejor subiendo; también funciona en pleamar."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Arenal de ~500 m entre punta Montalvo y punta Paxariñas, en la boca de la ría de Pontevedra. Orilla corta, hueca y potente, normalmente con tres picos marcados; tubos con terral. Terral de N-NE (una brisa ligera del NE es lo ideal). Mejor y más constante en otoño-invierno. Corrientes junto a las rocas de los extremos con mar grande; tablas rotas frecuentes. Muy concurrida en verano y con buenas condiciones.",
+    "confianza": "media",
+    "notasConfianza": "Contradicción entre fuentes sobre el swell: surf-forecast indica SW como óptimo; surfmarket indica N/NW/W. Por geometría (mira al SW, dentro de la boca de la ría y tapada al N) se ha puesto 200–280°. El punto de consulta está en la boca de la ría, no en mar abierto; la celda del modelo coincide (~0,3 km) pero el modelo puede no reflejar el abrigo de Ons.",
+    "verificado": false
+  },
+  {
+    "id": "patos",
+    "nombre": "Praia de Patos",
+    "localidad": "Nigrán",
+    "provincia": "Pontevedra",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 42.1546,
+      "lon": -8.8271
+    },
+    "consulta": {
+      "lat": 42.1753,
+      "lon": -8.8505
+    },
+    "orientacion": 320,
+    "ventanaSwell": {
+      "desde": 270,
+      "hasta": 340
+    },
+    "vientoOffshore": 140,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Media a pleamar según las guías."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa entre Prado y el Pico de Patos, en la boca sur de la ría de Vigo. Olas cortas que cierran con frecuencia; picos de derecha e izquierda poco consistentes sobre arena y roca con bancos cambiantes. Necesita mar del W-NW con algo de tamaño porque las Cíes la tapan. Terral de S-SE (también E). Muy masificada todo el año (escuelas, cerca de Vigo).",
+    "confianza": "media",
+    "notasConfianza": "Orientación ≈320° calculada; el abanico de mar abierto está muy condicionado por las Cíes y Monteferro. El punto de consulta queda dentro de la boca de la ría de Vigo (no en mar abierto); el modelo usa una celda a ~4 km pero puede no representar bien el abrigo de las Cíes. Ventana de swell estimada.",
+    "verificado": false
+  },
+  {
+    "id": "malpica",
+    "nombre": "Praia de Area Maior (Malpica)",
+    "localidad": "Malpica de Bergantiños",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3233,
+      "lon": -8.8137
+    },
+    "consulta": {
+      "lat": 43.3499,
+      "lon": -8.8073
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Baja y media marea según las guías."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa en el centro del pueblo, resguardada por la península de Malpica: filtra el exceso de mar y queda más ordenada que las playas abiertas vecinas, por eso es referencia de escuelas. Izquierdas en el centro y al fondo, alguna derecha al principio. Necesita algo de mar del NW-N; terral de S. Hasta ~1 m para aprender; con 2 m+ es potente.",
+    "confianza": "media",
+    "notasConfianza": "Orientación incierta: el polígono (0,4 km) da ≈355° y el abanico de mar abierto ≈45°; se ha puesto 10°. La ventana de swell óptima (300–20°) asume que el NW entra rodeando la península; no verificado. Hay opiniones contradictorias sobre su consistencia.",
+    "verificado": false
+  },
+  {
+    "id": "razo",
+    "nombre": "Praia de Razo",
+    "localidad": "Carballo",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2899,
+      "lon": -8.7111
+    },
+    "consulta": {
+      "lat": 43.3165,
+      "lon": -8.7175
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Las guías indican baja y media, aunque también dicen que funciona en todas las fases."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Arenal muy expuesto (forma ~6 km con Baldaio) con muchos picos: Cabreira (más resguardado), Art, Teirón (con roca), Río, la Explanada (izquierda larga y derecha con fuerza) y el Cordobés (derecha de calidad). Coge el NW-N con poco tamaño; terral de S-SE-SW. Escuelas y surfcamps; rara vez se satura.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "baldaio",
+    "nombre": "Praia de Baldaio",
+    "localidad": "Carballo",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.298,
+      "lon": -8.6755
+    },
+    "consulta": {
+      "lat": 43.3234,
+      "lon": -8.6882
+    },
+    "orientacion": 340,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 20
+    },
+    "vientoOffshore": 160,
+    "marea": {
+      "preferencia": "baja",
+      "nota": "Una guía indica bajamar como la mejor; la calidad depende del estado de los bancos."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Continuación hacia el este de Razo, casi 4 km junto a la laguna de Baldaio (espacio protegido; acceso por pasarelas). Picos de izquierda y derecha sobre arena y algo de roca; funciona incluso con mar del NW-N muy pequeño. Terral de S-SE-SW. Sesiones tranquilas, la gente se reparte.",
+    "confianza": "media",
+    "notasConfianza": "Punto de playa en el centro del polígono OSM (3,6 km, incluye As Saíñas); el pico concreto puede variar. Marea \"baja\" según una sola fuente. Fondo \"mixto\" porque la guía menciona arena y roca.",
+    "verificado": false
+  },
+  {
+    "id": "orzan",
+    "nombre": "Praia do Orzán",
+    "localidad": "A Coruña",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3716,
+      "lon": -8.4052
+    },
+    "consulta": {
+      "lat": 43.3907,
+      "lon": -8.4315
+    },
+    "orientacion": 315,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 150,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Bajamar y media; la media subiendo es la clave. En pleamar el agua llega al muro del paseo."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa urbana muy expuesta con varios picos. El Bajo del Matadero (lado derecho) da la mejor derecha, larga y con días de tubo. El pico central suele cerrar; el Camallón da una derecha fácil, más en primavera-verano. Mar del NW-N (también W). Terral de S-SE. Corrientes fuertes en invierno y mucha gente de todos los niveles.",
+    "confianza": "media",
+    "notasConfianza": "Orientación: el polígono da ≈305° y el abanico de mar abierto ≈345°; se ha puesto 315° (NW). Las guías dan como viento bueno S y SW (no SE), probablemente por el abrigo de la ciudad; se ha puesto 150° como compromiso. Marea \"nota\" sobre el muro es de memoria, no verificada.",
+    "verificado": false
+  },
+  {
+    "id": "doninos",
+    "nombre": "Praia de Doniños (Outeiro)",
+    "localidad": "Ferrol",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.501,
+      "lon": -8.3192
+    },
+    "consulta": {
+      "lat": 43.5033,
+      "lon": -8.3563
+    },
+    "orientacion": 275,
+    "ventanaSwell": {
+      "desde": 260,
+      "hasta": 330
+    },
+    "vientoOffshore": 95,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Funciona en todas las mareas; mejor media marea subiendo. Con bajamar salen secciones tubulares."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Punto en el extremo norte (Outeiro), la zona más surfeada. Varios picos rápidos y potentes de derecha e izquierda, mejor entre 1 y 2 m. Le entra bien el W-NW con poco mar; terral de E (también NE/SE). Corriente fuerte junto a las rocas de la derecha (sirve para remontar) que es peligrosa con mar grande. Playa con dunas protegidas; mucha gente local en el pico norte. Secciones tubulares de bajamar solo para avanzados.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "san-xurxo",
+    "nombre": "Praia de San Xurxo",
+    "localidad": "Ferrol",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5269,
+      "lon": -8.3041
+    },
+    "consulta": {
+      "lat": 43.5442,
+      "lon": -8.3326
+    },
+    "orientacion": 310,
+    "ventanaSwell": {
+      "desde": 275,
+      "hasta": 345
+    },
+    "vientoOffshore": 130,
+    "marea": {
+      "preferencia": "baja",
+      "nota": "Una guía indica que funciona mejor en bajamar."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa en media luna de ~2 km al sur de Esmelle. Pico principal con izquierda larga y potente y derecha más corta y hueca; los bancos rompen más o menos cerca de las rocas. Hay un canal junto a las rocas para salir. Mar del NW-WNW; terral de SE (también S/SW). Corrientes fuertes con mar grande, sin socorrismo en temporada baja. Se masifica en días buenos.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de bajamar según una sola fuente. Orientación ≈310° calculada (polígono 318°, muestreo 307°).",
+    "verificado": false
+  },
+  {
+    "id": "ponzos",
+    "nombre": "Praia de Ponzos",
+    "localidad": "Ferrol",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5562,
+      "lon": -8.2662
+    },
+    "consulta": {
+      "lat": 43.5816,
+      "lon": -8.2789
+    },
+    "orientacion": 340,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 160,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Las guías no indican marea ideal clara; funciona en todas, se ha puesto media como valor neutro."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Picos variables a lo largo de 1,5 km, olas huecas y cortas. Coge bien el NW-N incluso pequeño; algo resguardada de los temporales del W. Hasta ~2 m es manejable; por encima es potente y peligrosa, no para principiantes. Rocas entre la arena. Se llena de locales y bodyboarders con buenas condiciones.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no confirmada por ninguna fuente (puesta \"media\" por defecto). Orientación calculada; ventana y viento según guías generales.",
+    "verificado": false
+  },
+  {
+    "id": "frouxeira",
+    "nombre": "Praia da Frouxeira",
+    "localidad": "Valdoviño",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.6134,
+      "lon": -8.1608
+    },
+    "consulta": {
+      "lat": 43.6388,
+      "lon": -8.1736
+    },
+    "orientacion": 340,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 160,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Media y pleamar; el pico de la Percebelleira (extremo derecho) va mejor en pleamar."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Arenal de unos 3 km con muchos picos de calidad variable, desde olas suaves para aprender hasta tubos con mar del NW. El pico más conocido es la derecha de la Percebelleira, junto a la roca del extremo derecho. Terral de S-SE-SW. Comunidad local fuerte en ese pico; el resto de la playa se reparte bien. Punto de playa en el centro del arenal (la Percebelleira está en un extremo).",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "pantin",
+    "nombre": "Praia de Pantín",
+    "localidad": "Valdoviño",
+    "provincia": "A Coruña",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.6391,
+      "lon": -8.1154
+    },
+    "consulta": {
+      "lat": 43.6625,
+      "lon": -8.134
+    },
+    "orientacion": 330,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 20
+    },
+    "vientoOffshore": 150,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Funciona en todas las mareas; la media subiendo suele ser la mejor. Pleamar: olas más largas y suaves; bajamar: más rápidas y cerca de la orilla."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Uno de los spots más consistentes de Galicia (sede del Pantín Classic). Varios picos de izquierda y derecha; las izquierdas del lado derecho de la playa suelen ser las mejores. Coge casi cualquier mar del W al N incluso con poco tamaño. Terral de S-SE-SW. Mucha gente en los picos principales los días buenos; corrientes con coeficientes de marea altos.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "san-roman-vicedo",
+    "nombre": "Praia de San Román",
+    "localidad": "O Vicedo",
+    "provincia": "Lugo",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.7189,
+      "lon": -7.6249
+    },
+    "consulta": {
+      "lat": 43.7396,
+      "lon": -7.6009
+    },
+    "orientacion": 40,
+    "ventanaSwell": {
+      "desde": 315,
+      "hasta": 30
+    },
+    "vientoOffshore": 220,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Bajamar y media; la media subiendo suele ser lo más regular, según bancos."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Playa entre acantilados frente a la isla Coelleira, poco concurrida. Picos maniobrables sobre arena y roca (una guía destaca una izquierda). Funciona con mar de fondo del NW que entra rodeando la costa; terral de S-SW. Con mar grande hay corrientes junto a las rocas y en los extremos. Mejor en otoño-invierno.",
+    "confianza": "media",
+    "notasConfianza": "La playa mira al NE (≈40°) según polígono y muestreo, lo que hace que el swell NW le llegue rodeando; la ventana óptima (315–30°) es una estimación razonada, no verificada. Hay dos polígonos OSM con el mismo nombre; se ha usado el mayor (Area Grande). Nivel: las guías dicen \"medio/apto para varios niveles\". Celda del modelo de olas (MF-WAM) a ~15 km.",
+    "verificado": false
+  },
+  {
+    "id": "esteiro-xove",
+    "nombre": "Praia de Esteiro",
+    "localidad": "Xove",
+    "provincia": "Lugo",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.7109,
+      "lon": -7.5596
+    },
+    "consulta": {
+      "lat": 43.7354,
+      "lon": -7.5754
+    },
+    "orientacion": 335,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 155,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Mejor en bajamar o con la marea subiendo hacia media; también funciona en pleamar según una fuente."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Arenal de ~400 m con varios picos rápidos de izquierda y derecha. Recibe bien el mar del NW-N y es bastante constante; con tamaño se vuelve rápida y exigente. Viento terral de S-SE. Pequeña desembocadura de un regato y formaciones de granito en los extremos.",
+    "confianza": "media",
+    "notasConfianza": "Orientación (≈335°) calculada de polígono pequeño (~0,5 km). Marea y viento según una sola guía (surfmarket) y coherentes con la geometría, pero sin contrastar. La celda del modelo de olas (MF-WAM) queda a ~16 km del punto de consulta.",
+    "verificado": false
+  },
+  {
+    "id": "peizas",
+    "nombre": "Praia de Peizás",
+    "localidad": "Foz",
+    "provincia": "Lugo",
+    "region": "galicia",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5879,
+      "lon": -7.2781
+    },
+    "consulta": {
+      "lat": 43.6133,
+      "lon": -7.2654
+    },
+    "orientacion": 20,
+    "ventanaSwell": {
+      "desde": 315,
+      "hasta": 20
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Mejor a media marea según guías locales; depende mucho de los bancos de cada temporada."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Varios picos, izquierdas y derechas; una izquierda sobre arena y roca y una derecha en el extremo oeste. Necesita mar de fondo del NW-N con algo de tamaño; mejor en otoño-invierno con viento del sur. Opción local cuando otros spots de A Mariña están demasiado grandes. Ojo con las rocas en los extremos. Suele haber gente.",
+    "confianza": "media",
+    "notasConfianza": "Playa pequeña (~0,4–0,5 km): la orientación (≈20°, NNE) sale de un polígono corto y el muestreo da un abanico de mar amplio (300–120°), puede variar ±15°. Ventana de swell y viento offshore deducidos de guías generales (swell N/NW, viento S/SW/SE), no de observación propia. Una guía (mondo.surf) sitúa el spot en coordenadas distintas (43.565,-7.226) que no coinciden con la playa en OSM; se ha usado OSM. Nivel principiante discutible por el fondo mixto. La celda del modelo de olas (MF-WAM) queda a ~15 km.",
+    "verificado": false
+  },
+  {
+    "id": "tapia",
+    "nombre": "Tapia (La Grande / Anguileiro)",
+    "localidad": "Tapia de Casariego",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5656,
+      "lon": -6.9487
+    },
+    "consulta": {
+      "lat": 43.5917,
+      "lon": -6.9583
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 165,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Las guías apuntan a marea baja y media; los bancos de arena cambian tras temporales."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa urbana con varios picos según los bancos. Funciona con mar de fondo del NW y viento del S-SE. Corrientes fuertes, sobre todo con mar grande y en bajamar. Se llena en verano y con campeonatos.",
+    "confianza": "media",
+    "notasConfianza": "La playa forma una pequeña ensenada en la desembocadura del Anguileiro y la orientación calculada fue poco coherente (302°–350°); se fijó en 345° a criterio. Preferencia de marea según una sola guía de surf. Nivel principiante dudoso por corrientes; no incluido.",
+    "verificado": false
+  },
+  {
+    "id": "otur",
+    "nombre": "Otur",
+    "localidad": "Otur, Valdés",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5533,
+      "lon": -6.5972
+    },
+    "consulta": {
+      "lat": 43.5794,
+      "lon": -6.5876
+    },
+    "orientacion": 15,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 195,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Sin dato fiable de marea; se asume media por defecto."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa abierta y bastante expuesta del occidente asturiano. Recibe bien los swells del NW-N; mejor con viento del S-SW. Bloques de roca en los extremos.",
+    "confianza": "baja",
+    "notasConfianza": "No se ha contrastado con guías: marea preferida, ventana de swell, viento offshore exacto y nivel son estimaciones. Orientación OSM entre 19° y 28°, fijada en 15° a criterio; revisar.",
+    "verificado": false
+  },
+  {
+    "id": "salinas",
+    "nombre": "Salinas",
+    "localidad": "Salinas, Castrillón",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5805,
+      "lon": -5.96
+    },
+    "consulta": {
+      "lat": 43.6066,
+      "lon": -5.9696
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 165,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona en casi todas las mareas; la calidad depende de los bancos de arena."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga y consistente (continúa en El Espartal). Picos repartidos; la zona de La Peñona/El Pez es la más conocida. Mejor con swell NW y viento S-SE. Mucha gente y escuelas.",
+    "confianza": "media",
+    "notasConfianza": "Coordenada playa en el tramo de Salinas, no en el centroide de El Espartal. Preferencia de marea 'todas' no contrastada con una fuente concreta.",
+    "verificado": false
+  },
+  {
+    "id": "xago",
+    "nombre": "Xagó",
+    "localidad": "Xagó, Gozón",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.6043,
+      "lon": -5.9194
+    },
+    "consulta": {
+      "lat": 43.6243,
+      "lon": -5.9443
+    },
+    "orientacion": 318,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 360
+    },
+    "vientoOffshore": 140,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Muy expuesta; parece funcionar a casi todas las mareas, sin dato contrastado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa muy expuesta al W-NW, de las que más tamaño recoge de la zona; con mar grande se vuelve dura. Corrientes fuertes. Mejor con viento del SE y swell pequeño-medio.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea y nivel estimados, no contrastados. El polígono OSM dio una orientación anómala (253°); se usó la línea de costa cercana (~315°).",
+    "verificado": false
+  },
+  {
+    "id": "san-lorenzo",
+    "nombre": "San Lorenzo",
+    "localidad": "Gijón / Xixón",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5419,
+      "lon": -5.6536
+    },
+    "consulta": {
+      "lat": 43.5685,
+      "lon": -5.6471
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "En pleamar el agua llega al muro y hay resaca; mejor de bajamar a media."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana en bahía que necesita swell del NW-N con algo de tamaño para entrar. Picos junto a La Escalerona y hacia el Piles. Mejor con viento S-SW. Mucha gente.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea basada en conocimiento general (pleamar contra el muro), no verificada con guía. La playa es curva; la orientación (10°) es una media.",
+    "verificado": false
+  },
+  {
+    "id": "rodiles",
+    "nombre": "Rodiles",
+    "localidad": "Villaviciosa",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.5338,
+      "lon": -5.3797
+    },
+    "consulta": {
+      "lat": 43.5604,
+      "lon": -5.3862
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 350
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "La izquierda de la ría funciona mejor en bajamar subiendo; corrientes fuertes en los cambios de marea."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "desembocadura",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "La famosa izquierda de la desembocadura de la ría de Villaviciosa (junto al muro) necesita swell NW grande y ordenado y viento S-SW; es SOLO para avanzados, con corrientes muy fuertes y mucha gente local. El resto de la playa es beach break más asequible.",
+    "confianza": "media",
+    "notasConfianza": "Coordenada playa en el centroide de la playa, no en la izquierda (que rompe en el extremo W, junto a la ría). Marea y viento según guías de surf; el nivel principiante se omite por la desembocadura.",
+    "verificado": false
+  },
+  {
+    "id": "vega",
+    "nombre": "Vega",
+    "localidad": "Vega, Ribadesella",
+    "provincia": "Asturias",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4795,
+      "lon": -5.1433
+    },
+    "consulta": {
+      "lat": 43.5064,
+      "lon": -5.1465
+    },
+    "orientacion": 355,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 20
+    },
+    "vientoOffshore": 175,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Sin preferencia clara contrastada."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga y expuesta, muy consistente. Recoge mucho swell del NW-N; mejor con viento del S. Zonas de roca y corrientes fuertes.",
+    "confianza": "baja",
+    "notasConfianza": "Fondo (mixto), preferencia de marea, ventana y nivel estimados de memoria; no contrastados con guías.",
+    "verificado": false
+  },
+  {
+    "id": "oyambre",
+    "nombre": "Oyambre",
+    "localidad": "Oyambre, Valdáliga / San Vicente de la Barquera",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3929,
+      "lon": -4.3314
+    },
+    "consulta": {
+      "lat": 43.4163,
+      "lon": -4.3128
+    },
+    "orientacion": 30,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona en casi todas las mareas según bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga en parque natural, buena para aprender con mar pequeño. Entra bien el swell NW-N. Corrientes en la zona de la ría de La Rabia (extremo E).",
+    "confianza": "media",
+    "notasConfianza": "La costa OSM da una orientación hacia el NNE (~30–40°); la fijé en 30°, pero muchas fuentes la describen como orientada al N-NW. Viento offshore (S-SW) estimado a partir de esa orientación; revisar.",
+    "verificado": false
+  },
+  {
+    "id": "comillas",
+    "nombre": "Comillas",
+    "localidad": "Comillas",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3891,
+      "lon": -4.2853
+    },
+    "consulta": {
+      "lat": 43.4145,
+      "lon": -4.2726
+    },
+    "orientacion": 20,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; bahía pequeña con bancos cambiantes."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa resguardada que necesita un swell NW-N de cierto tamaño para funcionar; con mar grande es buena alternativa a las playas expuestas. Apta para iniciación.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana de swell y viento offshore estimados, no contrastados. Orientación OSM 17°–21°.",
+    "verificado": false
+  },
+  {
+    "id": "los-locos",
+    "nombre": "Los Locos",
+    "localidad": "Suances",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4384,
+      "lon": -4.0469
+    },
+    "consulta": {
+      "lat": 43.4498,
+      "lon": -4.0806
+    },
+    "orientacion": 295,
+    "ventanaSwell": {
+      "desde": 270,
+      "hasta": 340
+    },
+    "vientoOffshore": 115,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Las guías dicen que funciona en casi todas las mareas."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Ensenada bajo acantilados orientada al WNW, muy consistente y resguardada de las nortadas de verano (NE). Mejor con viento del E-SE. Picos potentes con swell medio; mucha gente.",
+    "confianza": "media",
+    "notasConfianza": "Orientación OSM ~290° (WNW); las guías dicen W o NW. Viento offshore deducido de la orientación (E-SE). Nivel principiante omitido por falta de confirmación.",
+    "verificado": false
+  },
+  {
+    "id": "valdearenas",
+    "nombre": "Valdearenas (Liencres)",
+    "localidad": "Liencres, Piélagos",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4445,
+      "lon": -3.9721
+    },
+    "consulta": {
+      "lat": 43.4666,
+      "lon": -3.9934
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona en casi todas las mareas según bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga junto a las dunas de Liencres, muy consistente con swell NW. Mejor con viento SE. Corrientes peligrosas, especialmente cerca de la desembocadura del Pas (extremo W).",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Orientación OSM 318°–334°, fijada en 325°.",
+    "verificado": false
+  },
+  {
+    "id": "sardinero",
+    "nombre": "El Sardinero",
+    "localidad": "Santander",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.475,
+      "lon": -3.7845
+    },
+    "consulta": {
+      "lat": 43.493,
+      "lon": -3.7416
+    },
+    "orientacion": 60,
+    "ventanaSwell": {
+      "desde": 315,
+      "hasta": 20
+    },
+    "vientoOffshore": 240,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Estimado; en pleamar la playa se estrecha mucho."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana orientada al ENE, resguardada: solo funciona cuando entra un swell NW-N grande, que llega muy reducido. Mejor con viento SW-W. Buena para iniciación los días de mar grande.",
+    "confianza": "media",
+    "notasConfianza": "Ventana de swell y marea estimadas; la playa mira al ENE y depende de la refracción. El punto de consulta está a ~4 km para quedar fuera de la bahía.",
+    "verificado": false
+  },
+  {
+    "id": "somo",
+    "nombre": "Somo",
+    "localidad": "Somo, Ribamontán al Mar",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4591,
+      "lon": -3.7331
+    },
+    "consulta": {
+      "lat": 43.4812,
+      "lon": -3.7544
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona a todas las mareas según bancos."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga y muy popular, con muchas escuelas. Funciona con swell NW-N; con viento SE-S está limpia. Corriente hacia El Puntal en el extremo W.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Coordenada playa en el centroide del tramo de Somo (sigue hacia Loredo).",
+    "verificado": false
+  },
+  {
+    "id": "berria",
+    "nombre": "Berria",
+    "localidad": "Santoña",
+    "provincia": "Cantabria",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4656,
+      "lon": -3.466
+    },
+    "consulta": {
+      "lat": 43.4922,
+      "lon": -3.4595
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Sin preferencia clara contrastada."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga y abierta al N entre el Buciero y Noja, consistente con swell NW-N. Mejor con viento del S. Picos repartidos; algo más tranquila de gente que Somo.",
+    "confianza": "media",
+    "notasConfianza": "Marea y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "barinatxe",
+    "nombre": "Barinatxe (La Salvaje)",
+    "localidad": "Getxo / Sopela",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3835,
+      "lon": -3.0057
+    },
+    "consulta": {
+      "lat": 43.408,
+      "lon": -3.0214
+    },
+    "orientacion": 335,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 155,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa abierta al NW bajo acantilados, muy consistente. Mejor con viento SE. Corrientes fuertes y algunas rocas en los extremos.",
+    "confianza": "baja",
+    "notasConfianza": "Preferencia de marea, fondo y nivel no contrastados con guías; estimados de memoria.",
+    "verificado": false
+  },
+  {
+    "id": "sopela",
+    "nombre": "Sopela (Arrietara / Atxabiribil)",
+    "localidad": "Sopela",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3881,
+      "lon": -2.9965
+    },
+    "consulta": {
+      "lat": 43.4102,
+      "lon": -3.0178
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 360
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; algunos picos sobre plataformas rocosas cambian mucho con la marea."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Uno de los spots más consistentes de Bizkaia, con varios picos entre Arrietara y Atxabiribil. Recoge swell del W-NW-N; mejor con viento SE-E. Mucha gente y escuelas; rocas en algunos picos.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Fondo 'mixto' por las plataformas de roca; revisar.",
+    "verificado": false
+  },
+  {
+    "id": "menakoz",
+    "nombre": "Meñakoz",
+    "localidad": "Sopela / Barrika",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3951,
+      "lon": -2.9861
+    },
+    "consulta": {
+      "lat": 43.4142,
+      "lon": -3.0124
+    },
+    "orientacion": 315,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 350
+    },
+    "vientoOffshore": 155,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Dato no contrastado; ninguna fuente consultada da una marea clara."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Ola de olas grandes (derecha) sobre fondo de bolos y roca en una cala entre Sopela y Barrika. Solo funciona con swell grande del NW-NNW y viento SSE. SOLO PARA EXPERTOS: no es una playa de surf normal.",
+    "confianza": "baja",
+    "notasConfianza": "Preferencia de marea sin fuente fiable. Coordenada playa en la cala según OSM, no exactamente en el pico.",
+    "verificado": false
+  },
+  {
+    "id": "barrika",
+    "nombre": "Barrika",
+    "localidad": "Barrika",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4038,
+      "lon": -2.9744
+    },
+    "consulta": {
+      "lat": 43.4211,
+      "lon": -3.0029
+    },
+    "orientacion": 310,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 130,
+    "marea": {
+      "preferencia": "baja-media",
+      "nota": "Dato no contrastado; los picos sobre roca dependen mucho de la marea."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Picos sobre plataformas rocosas (flysch) frente a la playa. Funciona solo algunos días con swell NW. Rocas expuestas en bajamar: cuidado.",
+    "confianza": "baja",
+    "notasConfianza": "Muy poca información contrastada. Una guía da offshore ENE, lo que no cuadra con una costa orientada al NW; se puso SE (130°) por geometría. Marea y nivel estimados.",
+    "verificado": false
+  },
+  {
+    "id": "bakio",
+    "nombre": "Bakio",
+    "localidad": "Bakio",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.4308,
+      "lon": -2.8048
+    },
+    "consulta": {
+      "lat": 43.4569,
+      "lon": -2.8144
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 165,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Sin preferencia clara contrastada."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa abierta al N, consistente con swell NW-N. Mejor con viento S-SSE. Picos de arena con algo de roca en los extremos; ambiente surfero y bastante gente.",
+    "confianza": "media",
+    "notasConfianza": "Marea y ventana estimadas, no contrastadas.",
+    "verificado": false
+  },
+  {
+    "id": "mundaka",
+    "nombre": "Mundaka",
+    "localidad": "Mundaka",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.41,
+      "lon": -2.6965
+    },
+    "consulta": {
+      "lat": 43.4534,
+      "lon": -2.7125
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 340
+    },
+    "vientoOffshore": 190,
+    "marea": {
+      "preferencia": "baja",
+      "nota": "Funciona en bajamar y con la marea empezando a subir; en pleamar no rompe."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "desembocadura",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "La famosa izquierda larga y tubera sobre el banco de arena de la ría de Urdaibai. Necesita swell NW grande y ordenado y viento S-SW. SOLO PARA AVANZADOS: corriente fortísima, ola rápida y mucho localismo. Muy inconstante (depende del banco).",
+    "confianza": "media",
+    "notasConfianza": "Orientación (345°) es el eje de la bocana, no la de una playa. Coordenada playa aproximada junto al puerto. Punto de consulta a 5 km para quedar en mar abierto.",
+    "verificado": false
+  },
+  {
+    "id": "laga",
+    "nombre": "Laga",
+    "localidad": "Ibarrangelu",
+    "provincia": "Bizkaia",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.409,
+      "lon": -2.6568
+    },
+    "consulta": {
+      "lat": 43.4356,
+      "lon": -2.6633
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa en Urdaibai al pie del Ogoño, abierta al N. Funciona con swell NW-N y viento S. Derecha junto a las rocas del Ogoño (extremo W) en algunos días.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana de swell y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "mutriku",
+    "nombre": "Mutriku",
+    "localidad": "Mutriku",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.311,
+      "lon": -2.379
+    },
+    "consulta": {
+      "lat": 43.3376,
+      "lon": -2.3726
+    },
+    "orientacion": 10,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 350
+    },
+    "vientoOffshore": 200,
+    "marea": {
+      "preferencia": "baja",
+      "nota": "Las guías indican que funciona mejor en torno a la bajamar."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Izquierda de arrecife junto al puerto, inconstante: necesita swell NW de tamaño y viento S-SSW. SOLO PARA AVANZADOS: roca y corrientes; a veces mucha gente.",
+    "confianza": "media",
+    "notasConfianza": "Coordenada playa aproximada (zona del puerto); no se ha verificado el punto exacto del arrecife. Orientación (10°) estimada; la costa allí es irregular.",
+    "verificado": false
+  },
+  {
+    "id": "deba",
+    "nombre": "Deba (Santiago)",
+    "localidad": "Deba",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2982,
+      "lon": -2.3519
+    },
+    "consulta": {
+      "lat": 43.3252,
+      "lon": -2.3519
+    },
+    "orientacion": 0,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 180,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa abierta al N junto a la desembocadura del Deba. Funciona con swell NW-N y viento del S. Bancos de arena cambiantes junto a la ría.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "itzurun",
+    "nombre": "Itzurun",
+    "localidad": "Zumaia",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2999,
+      "lon": -2.2609
+    },
+    "consulta": {
+      "lat": 43.322,
+      "lon": -2.2822
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; con marea baja asoman las lajas de flysch."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa entre acantilados de flysch, expuesta al NW. Funciona con swell W-NW y viento SE. Rocas (lajas) en los laterales y en bajamar.",
+    "confianza": "baja",
+    "notasConfianza": "Marea, ventana, fondo y nivel estimados, no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "zarautz",
+    "nombre": "Zarautz",
+    "localidad": "Zarautz",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.289,
+      "lon": -2.168
+    },
+    "consulta": {
+      "lat": 43.3159,
+      "lon": -2.1712
+    },
+    "orientacion": 355,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 175,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Funciona a todas las mareas; mejor en general a media marea."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga muy consistente, con picos repartidos y muchas escuelas. Mejor con swell NW y viento S. El viento del NE en verano la estropea por la tarde.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "orio",
+    "nombre": "Orio (Antilla)",
+    "localidad": "Orio",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.2889,
+      "lon": -2.1279
+    },
+    "consulta": {
+      "lat": 43.3155,
+      "lon": -2.1343
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "desembocadura",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa pequeña junto a la desembocadura del Oria, protegida por el espigón. Funciona con swell NW-N y viento S. Corrientes de la ría.",
+    "confianza": "baja",
+    "notasConfianza": "Poca información contrastada: no está claro qué parte se surfea (playa o barra de la ría), ni la marea preferida, ni el nivel. Orientación por geometría del polígono (~350°).",
+    "verificado": false
+  },
+  {
+    "id": "zurriola",
+    "nombre": "Zurriola",
+    "localidad": "Donostia / San Sebastián",
+    "provincia": "Gipuzkoa",
+    "region": "cantabrico",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 43.3263,
+      "lon": -1.9754
+    },
+    "consulta": {
+      "lat": 43.3529,
+      "lon": -1.9818
+    },
+    "orientacion": 350,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 10
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimado; con pleamar y mar grande hay resaca contra el muro."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa urbana entre el Urgull y el Ulía, la más surfeada de Donostia. Funciona con swell NW-N; mejor con viento S. Muy masificada. Rocas y espigón en el extremo del Kursaal; calidad del agua peor tras lluvias.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada. Orientación OSM entre 315° y 353°; fijada en 350°.",
+    "verificado": false
+  },
+  {
+    "id": "el-portil",
+    "nombre": "El Portil / Punta Umbría",
+    "localidad": "Punta Umbría",
+    "provincia": "Huelva",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 37.2086,
+      "lon": -7.0491
+    },
+    "consulta": {
+      "lat": 37.1826,
+      "lon": -7.0578
+    },
+    "orientacion": 195,
+    "ventanaSwell": {
+      "desde": 190,
+      "hasta": 250
+    },
+    "vientoOffshore": 15,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Beach break de arena; preferencia de marea no confirmada, se asume media."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas abiertas al S-SW entre El Portil y Punta Umbría (La Bota). Necesita mar del SW; con viento del N-NE queda limpia. Zona habitual de escuelas en Huelva.",
+    "confianza": "media",
+    "notasConfianza": "Ubicación del pico aproximada (centro de la playa de El Portil). Marea preferida no contrastada.",
+    "verificado": false
+  },
+  {
+    "id": "mazagon",
+    "nombre": "Mazagón",
+    "localidad": "Moguer / Palos de la Frontera",
+    "provincia": "Huelva",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 37.1281,
+      "lon": -6.8253
+    },
+    "consulta": {
+      "lat": 37.1011,
+      "lon": -6.8253
+    },
+    "orientacion": 180,
+    "ventanaSwell": {
+      "desde": 190,
+      "hasta": 250
+    },
+    "vientoOffshore": 0,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Beach break de arena; sin dato local fiable, se asume media como en el resto de la costa onubense."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa de arena al este del espigón de Huelva; pide mar del SW. Con viento del N limpia. Ola normalmente pequeña y de poca fuerza, buena para iniciarse.",
+    "confianza": "baja",
+    "notasConfianza": "Pocas fuentes específicas sobre el surf en Mazagón. El pico exacto, la preferencia de marea y la influencia del espigón de Huelva (abrigo del W) no están verificados. Pertenencia municipal repartida entre Moguer y Palos.",
+    "verificado": false
+  },
+  {
+    "id": "matalascanas",
+    "nombre": "Matalascañas",
+    "localidad": "Almonte",
+    "provincia": "Huelva",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.9911,
+      "lon": -6.5452
+    },
+    "consulta": {
+      "lat": 36.9701,
+      "lon": -6.5665
+    },
+    "orientacion": 219,
+    "ventanaSwell": {
+      "desde": 200,
+      "hasta": 260
+    },
+    "vientoOffshore": 40,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Rompiente de arena abierta: en bajamar tiende a cerrar y en pleamar a romper en la orilla; la media suele ser lo más fiable."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga y abierta de arena; necesita mar de fondo del SW-W con algo de periodo. Funciona con vientos del N-NE; el poniente la deja revuelta. Bancos cambiantes, conviene buscar el pico.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea genérica para beach break de Huelva, no contrastada con fuentes locales. Ventana de swell deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "la-caleta",
+    "nombre": "La Caleta",
+    "localidad": "Cádiz",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.5283,
+      "lon": -6.3066
+    },
+    "consulta": {
+      "lat": 36.5283,
+      "lon": -6.3514
+    },
+    "orientacion": 270,
+    "ventanaSwell": {
+      "desde": 250,
+      "hasta": 310
+    },
+    "vientoOffshore": 90,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Fondo con mucha roca dentro de la bahía; en bajamar quedan expuestas lajas. Preferencia de marea no verificada."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Calita urbana entre los castillos de San Sebastián y Santa Catalina, muy resguardada. Solo rompe con mar de fondo grande del W-NW o en temporales; algunas fuentes la citan como opción local con poniente fuera de temporada. Rocas y embarcaciones fondeadas.",
+    "confianza": "baja",
+    "notasConfianza": "Spot dudoso: varias fuentes la describen como playa resguardada de aguas tranquilas y solo de forma anecdótica como ola. Orientación fijada a mano (apertura de la bahía al W) porque la geometría local de OSM daba 176-187° en el punto elegido. Fondo, marea, ventana y nivel son estimaciones; revisar si merece estar en la lista.",
+    "verificado": false
+  },
+  {
+    "id": "santa-maria-del-mar",
+    "nombre": "Santa María del Mar",
+    "localidad": "Cádiz",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.5202,
+      "lon": -6.287
+    },
+    "consulta": {
+      "lat": 36.5118,
+      "lon": -6.3189
+    },
+    "orientacion": 252,
+    "ventanaSwell": {
+      "desde": 230,
+      "hasta": 300
+    },
+    "vientoOffshore": 75,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Hay lajas de roca en partes de la playa que quedan expuestas en bajamar; marea media suele ser la más segura. Rango de marea grande (2-3,5 m en vivas)."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana del paseo marítimo de Cádiz, extremo norte de la playa Victoria. Suele ser pequeña y con poca fuerza, pero entra con poniente cuando otros spots no funcionan. El levante (E) es offshore.",
+    "confianza": "media",
+    "notasConfianza": "La preferencia de marea y la presencia/extensión de rocas en el pico no están contrastadas con fuentes locales detalladas.",
+    "verificado": false
+  },
+  {
+    "id": "camposoto",
+    "nombre": "Camposoto",
+    "localidad": "San Fernando",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.4112,
+      "lon": -6.2218
+    },
+    "consulta": {
+      "lat": 36.4015,
+      "lon": -6.2531
+    },
+    "orientacion": 249,
+    "ventanaSwell": {
+      "desde": 220,
+      "hasta": 290
+    },
+    "vientoOffshore": 70,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Beach break de arena; rango de marea grande. Se asume media; en bajamar puede quedar cerrona."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa virgen y larga de arena entre Cádiz y Sancti Petri; pide mar del W-SW. El levante (E-NE) es offshore; el viento manda más que el swell aquí. Corrientes cerca del caño de Sancti Petri (extremo sur).",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no contrastada con fuentes locales.",
+    "verificado": false
+  },
+  {
+    "id": "la-barrosa",
+    "nombre": "La Barrosa",
+    "localidad": "Chiclana de la Frontera",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.3432,
+      "lon": -6.1668
+    },
+    "consulta": {
+      "lat": 36.3344,
+      "lon": -6.1984
+    },
+    "orientacion": 251,
+    "ventanaSwell": {
+      "desde": 220,
+      "hasta": 290
+    },
+    "vientoOffshore": 70,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Beach break de arena con mucho rango de marea; se asume media. En pleamar puede romper solo en la orilla."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa muy larga de arena entre Sancti Petri y Torre del Puerco; necesita mar de fondo del W-SW. Con levante queda offshore. Ola en general suave, buena para iniciarse.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea y punto exacto de surf (hay varios picos a lo largo de 7 km) no contrastados.",
+    "verificado": false
+  },
+  {
+    "id": "roche",
+    "nombre": "Calas de Roche",
+    "localidad": "Conil de la Frontera",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.2983,
+      "lon": -6.1439
+    },
+    "consulta": {
+      "lat": 36.2817,
+      "lon": -6.1703
+    },
+    "orientacion": 232,
+    "ventanaSwell": {
+      "desde": 230,
+      "hasta": 290
+    },
+    "vientoOffshore": 55,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Calas con plataformas de roca. Fuentes contradictorias: una indica que en bajamar la ola es rápida y exigente y que en pleamar es más accesible; otra dice que no funciona con pleamar. Se propone media."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Sucesión de calas bajo acantilado, resguardadas del levante, que suelen ser alternativa cuando el levante sopla fuerte. Fondo de arena con lajas de roca; varios picos. Acceso por escaleras; ojo con rocas en bajamar.",
+    "confianza": "baja",
+    "notasConfianza": "Preferencia de marea contradictoria entre fuentes. Punto elegido en un mirador/acceso de las calas, no en un pico concreto. Orientación calculada sobre una costa recortada (calas), puede variar varios grados según la cala.",
+    "verificado": false
+  },
+  {
+    "id": "fuente-del-gallo",
+    "nombre": "Fuente del Gallo",
+    "localidad": "Conil de la Frontera",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.2896,
+      "lon": -6.1097
+    },
+    "consulta": {
+      "lat": 36.2708,
+      "lon": -6.1337
+    },
+    "orientacion": 226,
+    "ventanaSwell": {
+      "desde": 220,
+      "hasta": 280
+    },
+    "vientoOffshore": 50,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Cala de arena con rocas en los extremos; en bajamar aparecen lajas. Se asume media."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Cala bajo acantilado al norte de Conil, algo abrigada del levante. Funciona con mar del W-SW y viento del E. Rocas a los lados.",
+    "confianza": "baja",
+    "notasConfianza": "Pocas fuentes específicas sobre el surf en esta cala; marea, fondo y nivel estimados.",
+    "verificado": false
+  },
+  {
+    "id": "el-palmar",
+    "nombre": "El Palmar",
+    "localidad": "Vejer de la Frontera",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.2252,
+      "lon": -6.0664
+    },
+    "consulta": {
+      "lat": 36.2125,
+      "lon": -6.0959
+    },
+    "orientacion": 242,
+    "ventanaSwell": {
+      "desde": 230,
+      "hasta": 290
+    },
+    "vientoOffshore": 65,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Surf-forecast indica que funciona en todas las mareas, pero localmente se nota mucho el gran rango de marea (2-3,5 m): en pleamar suele cerrar más y en bajamar cambian los bancos. Elegir pico según marea."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "El beach break más consistente de Cádiz: 5 km de arena abierta al SW con muchos picos. Mejor con mar del W-SW y levante (E) suave, que es offshore. Muy concurrido, corrientes de retorno fuertes con mar grande.",
+    "confianza": "media",
+    "notasConfianza": "La preferencia de marea varía por pico y por estado de los bancos; 'todas' es una simplificación. Hay algunas zonas con piedra en la orilla no reflejadas en 'fondo'.",
+    "verificado": false
+  },
+  {
+    "id": "canos-de-meca",
+    "nombre": "Los Caños de Meca",
+    "localidad": "Barbate",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.1856,
+      "lon": -6.0171
+    },
+    "consulta": {
+      "lat": 36.159,
+      "lon": -6.0229
+    },
+    "orientacion": 190,
+    "ventanaSwell": {
+      "desde": 210,
+      "hasta": 270
+    },
+    "vientoOffshore": 10,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Fondos de roca/laja frente al pueblo y hacia el Faro de Trafalgar; con el gran rango de marea de Cádiz cambia mucho. Preferencia no verificada."
+    },
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Costa orientada al S entre el Cabo de Trafalgar y Barbate, abrigada del poniente. Entra con mar de fondo grande del W-SW cuando El Palmar está demasiado grande; viento del N-NE offshore. Fondo de roca, cuidado en bajamar.",
+    "confianza": "baja",
+    "notasConfianza": "No hay datos fiables sobre el pico exacto ni la marea óptima. La ola más conocida está junto al Faro de Trafalgar; el punto 'playa' está en la playa de Los Caños. Ventana y offshore deducidos de la orientación (costa al S).",
+    "verificado": false
+  },
+  {
+    "id": "bolonia",
+    "nombre": "Bolonia",
+    "localidad": "Tarifa",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.0819,
+      "lon": -5.7644
+    },
+    "consulta": {
+      "lat": 36.0619,
+      "lon": -5.7867
+    },
+    "orientacion": 222,
+    "ventanaSwell": {
+      "desde": 210,
+      "hasta": 260
+    },
+    "vientoOffshore": 40,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Beach break de arena con rocas en el extremo de El Chorrito; preferencia de marea no verificada."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Ensenada abierta al S-SW; solo funciona con mar de fondo grande del W-SW que entre en el Estrecho. Viento muy fuerte habitual (levante y poniente) que la estropea a menudo. Suele ser pequeña.",
+    "confianza": "baja",
+    "notasConfianza": "Spot poco documentado como ola; la mayoría de fuentes solo mencionan surf ocasional en El Chorrito. Ventana, marea y nivel estimados.",
+    "verificado": false
+  },
+  {
+    "id": "los-lances",
+    "nombre": "Los Lances (Tarifa)",
+    "localidad": "Tarifa",
+    "provincia": "Cádiz",
+    "region": "atlantico-sur",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.0292,
+      "lon": -5.6255
+    },
+    "consulta": {
+      "lat": 36.0134,
+      "lon": -5.6525
+    },
+    "orientacion": 234,
+    "ventanaSwell": {
+      "desde": 220,
+      "hasta": 270
+    },
+    "vientoOffshore": 55,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Beach break de arena; preferencia de marea no verificada, se asume media."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena de Tarifa (Los Lances, con Valdevaqueros al oeste); necesita mar de fondo del W-SW grande para entrar en el Estrecho. El levante (E-NE) es offshore-cruzado pero suele soplar muy fuerte. Mucho kitesurf: respetar zonas balizadas.",
+    "confianza": "media",
+    "notasConfianza": "Se ha usado un único punto (centro de Los Lances) para representar Los Lances/Valdevaqueros. Marea preferida no contrastada.",
+    "verificado": false
+  },
+  {
+    "id": "el-faro-calaburras",
+    "nombre": "El Faro (Calaburras)",
+    "localidad": "Mijas",
+    "provincia": "Málaga",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.5074,
+      "lon": -4.6383
+    },
+    "consulta": {
+      "lat": 36.485,
+      "lon": -4.6196
+    },
+    "orientacion": 146,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 170
+    },
+    "vientoOffshore": 325,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Playa de arena y roca junto al faro de Calaburras. Funciona con mar de levante (E-SE) de temporal; mejor de otoño a invierno. Rocas en la orilla y el pico.",
+    "confianza": "media",
+    "notasConfianza": "Ventana y offshore deducidos de la orientación y de la regla general de la Costa del Sol (levante + mar del SE). Nivel estimado.",
+    "verificado": false
+  },
+  {
+    "id": "la-misericordia",
+    "nombre": "La Misericordia",
+    "localidad": "Málaga",
+    "provincia": "Málaga",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.691,
+      "lon": -4.4403
+    },
+    "consulta": {
+      "lat": 36.6796,
+      "lon": -4.4098
+    },
+    "orientacion": 115,
+    "ventanaSwell": {
+      "desde": 70,
+      "hasta": 160
+    },
+    "vientoOffshore": 295,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa urbana al oeste del puerto de Málaga; entra con levante medio y mar del SE. Arena con algunas piedras/espigones. Olas variables y maniobrables.",
+    "confianza": "media",
+    "notasConfianza": "Rango exacto de la ventana de swell estimado; el puerto de Málaga puede bloquear parte del mar del E en el extremo este de la playa.",
+    "verificado": false
+  },
+  {
+    "id": "cabo-de-gata",
+    "nombre": "Cabo de Gata (San Miguel / Las Salinas)",
+    "localidad": "Almería",
+    "provincia": "Almería",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 36.7772,
+      "lon": -2.2428
+    },
+    "consulta": {
+      "lat": 36.7605,
+      "lon": -2.2694
+    },
+    "orientacion": 232,
+    "ventanaSwell": {
+      "desde": 200,
+      "hasta": 260
+    },
+    "vientoOffshore": 50,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena orientada al SW, entre Retamar y el cabo. Funciona con mar de viento de poniente (W-SW), normalmente con viento onshore o cruzado; mejor cuando el poniente amaina. Marea despreciable.",
+    "confianza": "baja",
+    "notasConfianza": "Pocas fuentes específicas: el poniente es el viento principal de surf en Almería, pero el pico exacto dentro de la playa y el nivel no están verificados. Offshore teórico (NE) casi nunca coincide con mar.",
+    "verificado": false
+  },
+  {
+    "id": "la-manga",
+    "nombre": "La Manga del Mar Menor",
+    "localidad": "San Javier",
+    "provincia": "Murcia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 37.7268,
+      "lon": -0.7385
+    },
+    "consulta": {
+      "lat": 37.7268,
+      "lon": -0.7044
+    },
+    "orientacion": 90,
+    "ventanaSwell": {
+      "desde": 40,
+      "hasta": 140
+    },
+    "vientoOffshore": 270,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas del lado Mediterráneo de La Manga; beach break expuesto e inconsistente que funciona con mar del E (levante) y viento del W. Ojo a corrientes con temporal.",
+    "confianza": "media",
+    "notasConfianza": "Punto elegido junto a Matas Gordas (San Javier), lado mediterráneo; no hay un pico de referencia concreto. La consulta a OSM falló aquí: la orientación (90°) se ha estimado con transectos de elevación (la franja va casi N-S en este tramo) y debe revisarse. Ventana deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "muchavista",
+    "nombre": "Muchavista",
+    "localidad": "El Campello",
+    "provincia": "Alicante",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 38.3914,
+      "lon": -0.4066
+    },
+    "consulta": {
+      "lat": 38.3881,
+      "lon": -0.3725
+    },
+    "orientacion": 97,
+    "ventanaSwell": {
+      "desde": 40,
+      "hasta": 140
+    },
+    "vientoOffshore": 280,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena entre San Juan y El Campello; uno de los spots principales de Alicante. Entra con mar de levante y gregal (E-NE), en otoño-invierno. Ola pequeña la mayoría de días.",
+    "confianza": "media",
+    "notasConfianza": "Punto 'playa' tomado cerca del área de autocaravanas de Muchavista (sin polígono de playa en OSM). Ventana y offshore deducidos de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "malvarrosa-patacona",
+    "nombre": "La Malvarrosa / Patacona",
+    "localidad": "València / Alboraia",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.4849,
+      "lon": -0.3235
+    },
+    "consulta": {
+      "lat": 39.4849,
+      "lon": -0.2885
+    },
+    "orientacion": 90,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 130
+    },
+    "vientoOffshore": 270,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas urbanas de Valencia al norte del puerto. Funcionan con levante y gregal (E-NE); el puerto bloquea el mar del S-SE. Bancos de arena y algunos espigones; muchas escuelas.",
+    "confianza": "media",
+    "notasConfianza": "Ventana estimada; el efecto exacto de sombra del puerto sobre el mar del SE no está cuantificado.",
+    "verificado": false
+  },
+  {
+    "id": "el-saler",
+    "nombre": "El Saler",
+    "localidad": "València",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.3828,
+      "lon": -0.3231
+    },
+    "consulta": {
+      "lat": 39.3893,
+      "lon": -0.2893
+    },
+    "orientacion": 76,
+    "ventanaSwell": {
+      "desde": 30,
+      "hasta": 130
+    },
+    "vientoOffshore": 255,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa natural de arena en la Devesa del Saler, al sur de Pinedo. Recibe mar de levante con algo más de exposición que las playas urbanas. Viento del W offshore.",
+    "confianza": "media",
+    "notasConfianza": "Pico concreto dentro de la playa no verificado (hay surf desde Pinedo hasta El Saler). Ventana deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "tavernes",
+    "nombre": "Platja de Tavernes",
+    "localidad": "Tavernes de la Valldigna",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.0932,
+      "lon": -0.217
+    },
+    "consulta": {
+      "lat": 39.102,
+      "lon": -0.1841
+    },
+    "orientacion": 71,
+    "ventanaSwell": {
+      "desde": 20,
+      "hasta": 120
+    },
+    "vientoOffshore": 250,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa abierta de arena en La Safor, de las más consistentes del litoral valenciano con mar de levante y gregal (NE-E). Viento de poniente (W) offshore.",
+    "confianza": "media",
+    "notasConfianza": "Consistencia relativa y ventana estimadas a partir de la orientación y de referencias generales; no hay ficha técnica detallada. La celda del modelo de olas (MeteoFrance) más cercana está a ~12,6 km del punto de consulta.",
+    "verificado": false
+  },
+  {
+    "id": "ahuir",
+    "nombre": "L'Ahuir",
+    "localidad": "Gandia",
+    "provincia": "Valencia",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.0301,
+      "lon": -0.1806
+    },
+    "consulta": {
+      "lat": 39.0436,
+      "lon": -0.1505
+    },
+    "orientacion": 60,
+    "ventanaSwell": {
+      "desde": 15,
+      "hasta": 110
+    },
+    "vientoOffshore": 245,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa natural al norte de la playa de Gandia, con escuelas de surf. Funciona con mar de levante/gregal (NE-E); el puerto de Gandia, al sur, abriga del mar del SE.",
+    "confianza": "media",
+    "notasConfianza": "Elegida en lugar de Oliva por estar algo mejor documentada; ambas son similares. Ventana deducida de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "gurugu",
+    "nombre": "El Gurugú",
+    "localidad": "Castelló de la Plana",
+    "provincia": "Castellón",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.9993,
+      "lon": 0.0307
+    },
+    "consulta": {
+      "lat": 39.9914,
+      "lon": 0.0643
+    },
+    "orientacion": 107,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 135
+    },
+    "vientoOffshore": 290,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa al norte del Grau de Castelló, de las favoritas de los surfistas locales; buena en invierno con gregal y levante (NE-E).",
+    "confianza": "media",
+    "notasConfianza": "Ventana y offshore deducidos de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "benicassim",
+    "nombre": "Benicàssim (Torreó / Voramar)",
+    "localidad": "Benicàssim",
+    "provincia": "Castellón",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 40.0466,
+      "lon": 0.072
+    },
+    "consulta": {
+      "lat": 40.0259,
+      "lon": 0.0946
+    },
+    "orientacion": 140,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 160
+    },
+    "vientoOffshore": 315,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas urbanas de Benicàssim; la zona del Torreó es el centro de la escena local. Funciona con levante (E) y gregal (NE); más tranquila hacia Heliópolis.",
+    "confianza": "baja",
+    "notasConfianza": "Pico exacto (Torreó vs Voramar) no verificado; el punto se ha tomado cerca de la Torre de Sant Vicent. Ventana y offshore deducidos de la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "sitges",
+    "nombre": "Sitges (Sant Sebastià / Cementiri)",
+    "localidad": "Sitges",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.2358,
+      "lon": 1.8145
+    },
+    "consulta": {
+      "lat": 41.2092,
+      "lon": 1.8207
+    },
+    "orientacion": 170,
+    "ventanaSwell": {
+      "desde": 110,
+      "hasta": 210
+    },
+    "vientoOffshore": 350,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa de arena dividida por espigones de roca, entre Sant Sebastià y el puerto de Aiguadolç; tradición longboard. Lefts y rights; la derecha del puerto de Aiguadolç es más hueca. Viento del N offshore.",
+    "confianza": "media",
+    "notasConfianza": "La dirección óptima de swell difiere entre fuentes (ESE/SE vs S/SSW); se ha puesto una ventana amplia SE-S.",
+    "verificado": false
+  },
+  {
+    "id": "castelldefels",
+    "nombre": "Castelldefels",
+    "localidad": "Castelldefels",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.2639,
+      "lon": 1.9775
+    },
+    "consulta": {
+      "lat": 41.2369,
+      "lon": 1.9775
+    },
+    "orientacion": 180,
+    "ventanaSwell": {
+      "desde": 120,
+      "hasta": 220
+    },
+    "vientoOffshore": 0,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa muy larga de arena fina orientada al S; adecuada para iniciarse. Recibe mar del SE-S y de garbí (SW). Parte de la playa es zona de kitesurf regulada.",
+    "confianza": "media",
+    "notasConfianza": "Ventana de swell estimada a partir de la orientación; preferencia entre mar del SE y del SW no contrastada.",
+    "verificado": false
+  },
+  {
+    "id": "bogatell",
+    "nombre": "Bogatell / Barceloneta",
+    "localidad": "Barcelona",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.3938,
+      "lon": 2.2072
+    },
+    "consulta": {
+      "lat": 41.3757,
+      "lon": 2.2339
+    },
+    "orientacion": 132,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 170
+    },
+    "vientoOffshore": 315,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas urbanas de Barcelona entre espigones; Bogatell suele ser algo más consistente que la Barceloneta. Mejor con mar del E-SE y viento del NW (mestral) offshore. Temporada de octubre a abril. Mucha gente y escuelas.",
+    "confianza": "alta",
+    "notasConfianza": "",
+    "verificado": false
+  },
+  {
+    "id": "montgat",
+    "nombre": "Montgat",
+    "localidad": "Montgat",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.466,
+      "lon": 2.2819
+    },
+    "consulta": {
+      "lat": 41.4437,
+      "lon": 2.302
+    },
+    "orientacion": 146,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 180
+    },
+    "vientoOffshore": 325,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playas entre espigones al norte de Badalona; picos variables, alternativa cuando el Masnou está lleno. Mar del E-SE.",
+    "confianza": "media",
+    "notasConfianza": "Muy próxima a El Masnou (comparten celda de modelo). Ventana estimada.",
+    "verificado": false
+  },
+  {
+    "id": "masnou",
+    "nombre": "El Masnou",
+    "localidad": "El Masnou",
+    "provincia": "Barcelona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.4741,
+      "lon": 2.3017
+    },
+    "consulta": {
+      "lat": 41.4487,
+      "lon": 2.314
+    },
+    "orientacion": 160,
+    "ventanaSwell": {
+      "desde": 90,
+      "hasta": 190
+    },
+    "vientoOffshore": 340,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Playa del Maresme con espigones, punto de encuentro de surfistas con experiencia en Barcelona. Entra con mar del E-SE y también algo de S. Viento del NW offshore.",
+    "confianza": "media",
+    "notasConfianza": "Ventana estimada; la contribución del mar del S no está verificada.",
+    "verificado": false
+  },
+  {
+    "id": "pals",
+    "nombre": "Platja de Pals",
+    "localidad": "Pals",
+    "provincia": "Girona",
+    "region": "mediterraneo",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 41.9929,
+      "lon": 3.2015
+    },
+    "consulta": {
+      "lat": 42.0008,
+      "lon": 3.2362
+    },
+    "orientacion": 73,
+    "ventanaSwell": {
+      "desde": 20,
+      "hasta": 120
+    },
+    "vientoOffshore": 255,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga y abierta de la Costa Brava orientada al E; recoge mar del NE-E (gregal, llevant) y mar de viento. La tramontana (N) suele ser cruzada.",
+    "confianza": "media",
+    "notasConfianza": "Alguna fuente la describe como orientada al N, lo que no cuadra con la geometría (la playa mira al E). Ventana estimada; las islas Medes y el cabo de Begur pueden dar sombra a parte del mar del N-NE.",
+    "verificado": false
+  },
+  {
+    "id": "platja-d-en-bossa",
+    "nombre": "Platja d'en Bossa",
+    "localidad": "Sant Josep de sa Talaia",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 38.8855,
+      "lon": 1.4071
+    },
+    "consulta": {
+      "lat": 38.8753,
+      "lon": 1.4393
+    },
+    "orientacion": 112,
+    "ventanaSwell": {
+      "desde": 60,
+      "hasta": 180
+    },
+    "vientoOffshore": 292,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena al S de Ibiza ciudad; solo rompe con mar del SE-S de cierto tamaño. Muy turística en verano.",
+    "confianza": "baja",
+    "notasConfianza": "No se han encontrado fuentes que la documenten como spot de surf; incluida por sugerencia del usuario y por exposición al S-SE. Revisar o sustituir (p. ej., por Punta Xarraca o Cala Martina).",
+    "verificado": false
+  },
+  {
+    "id": "cala-nova",
+    "nombre": "Cala Nova",
+    "localidad": "Santa Eulària des Riu",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.0087,
+      "lon": 1.5819
+    },
+    "consulta": {
+      "lat": 38.9973,
+      "lon": 1.6134
+    },
+    "orientacion": 115,
+    "ventanaSwell": {
+      "desde": 45,
+      "hasta": 160
+    },
+    "vientoOffshore": 295,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "El spot más conocido de Ibiza: beach break con zonas de laja/arrecife, lefts y rights. Mejor con mar del E-SE y viento del NW offshore. Inconsistente; rocas en el pico.",
+    "confianza": "media",
+    "notasConfianza": "Ventana estimada a partir de la ficha de surf-forecast (SE óptimo) y la orientación.",
+    "verificado": false
+  },
+  {
+    "id": "can-pastilla",
+    "nombre": "Can Pastilla",
+    "localidad": "Palma",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.534,
+      "lon": 2.7171
+    },
+    "consulta": {
+      "lat": 39.5095,
+      "lon": 2.7023
+    },
+    "orientacion": 205,
+    "ventanaSwell": {
+      "desde": 170,
+      "hasta": 240
+    },
+    "vientoOffshore": 25,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Zona de la bahía de Palma junto al aeropuerto; rompe con mar de fondo del S-SW. Fondo de arena con lajas de roca; urbano.",
+    "confianza": "baja",
+    "notasConfianza": "Spot poco documentado; solo se cita como comparable a Sa Ràpita. Pico exacto, fondo y ventana estimados.",
+    "verificado": false
+  },
+  {
+    "id": "sa-rapita",
+    "nombre": "Sa Ràpita",
+    "localidad": "Campos",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.3613,
+      "lon": 2.9608
+    },
+    "consulta": {
+      "lat": 39.3368,
+      "lon": 2.9461
+    },
+    "orientacion": 205,
+    "ventanaSwell": {
+      "desde": 170,
+      "hasta": 250
+    },
+    "vientoOffshore": 25,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa larga de arena y dunas en el sur de Mallorca (junto a Es Trenc). Considerada por locales de las mejores olas de la isla con mar del SW-W. Viento del NE offshore.",
+    "confianza": "media",
+    "notasConfianza": "Fondo: arena con zonas de roca no verificadas. Ventana deducida de la orientación y de referencias a vientos del W.",
+    "verificado": false
+  },
+  {
+    "id": "son-serra-de-marina",
+    "nombre": "Son Serra de Marina",
+    "localidad": "Santa Margalida",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.7323,
+      "lon": 3.2362
+    },
+    "consulta": {
+      "lat": 39.7566,
+      "lon": 3.2516
+    },
+    "orientacion": 26,
+    "ventanaSwell": {
+      "desde": 340,
+      "hasta": 70
+    },
+    "vientoOffshore": 205,
+    "marea": null,
+    "fondo": "roca",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "El spot más conocido de Mallorca, en la bahía de Alcúdia: arrecife/laja expuesta a la tramontana y el gregal (N-NE). Funciona pocas veces al año, plano en verano; con mar se llena. Hay varios picos (El Bunker, Dos Playas).",
+    "confianza": "media",
+    "notasConfianza": "Algunas guías turísticas lo describen como apto para principiantes; aquí se marca intermedio/avanzado por el fondo de roca. Ventana deducida de la orientación. La celda del modelo de olas más cercana está a ~13,6 km (en mar abierto al N, fuera de la bahía de Alcúdia): puede sobrestimar el tamaño.",
+    "verificado": false
+  },
+  {
+    "id": "cala-mesquida",
+    "nombre": "Cala Mesquida",
+    "localidad": "Capdepera",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.7448,
+      "lon": 3.4333
+    },
+    "consulta": {
+      "lat": 39.7684,
+      "lon": 3.4503
+    },
+    "orientacion": 29,
+    "ventanaSwell": {
+      "desde": 340,
+      "hasta": 70
+    },
+    "vientoOffshore": 210,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Beach break expuesto en el NE de Mallorca, de los más fiables de la isla con mar del N-NE en otoño-primavera. Corrientes fuertes con mar; plano en verano.",
+    "confianza": "media",
+    "notasConfianza": "Ventana y offshore deducidos de la orientación. La celda del modelo de olas más cercana está a ~11,9 km al N.",
+    "verificado": false
+  },
+  {
+    "id": "cala-agulla",
+    "nombre": "Cala Agulla",
+    "localidad": "Capdepera",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.7228,
+      "lon": 3.4525
+    },
+    "consulta": {
+      "lat": 39.7288,
+      "lon": 3.4867
+    },
+    "orientacion": 77,
+    "ventanaSwell": {
+      "desde": 30,
+      "hasta": 120
+    },
+    "vientoOffshore": 255,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Cala de arena junto a Cala Rajada abierta al E-NE; funciona con gregal y levante (NE-E). Alternativa a Cala Mesquida con mar más del E.",
+    "confianza": "baja",
+    "notasConfianza": "Poca documentación específica como spot de surf (se cita Cala Rajada en general). Ventana, nivel y offshore estimados. La celda del modelo de olas más cercana está a ~11,8 km al SSE (al sur del cabo de Capdepera), poco representativa del mar del NE.",
+    "verificado": false
+  },
+  {
+    "id": "son-bou",
+    "nombre": "Son Bou",
+    "localidad": "Alaior",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.9018,
+      "lon": 4.0672
+    },
+    "consulta": {
+      "lat": 39.8791,
+      "lon": 4.0481
+    },
+    "orientacion": 213,
+    "ventanaSwell": {
+      "desde": 170,
+      "hasta": 250
+    },
+    "vientoOffshore": 30,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa más larga de Menorca, abierta al S; funciona pocas veces al año con mar del S-SW y viento del NE offshore. Poca gente incluso cuando funciona.",
+    "confianza": "media",
+    "notasConfianza": "Ventana deducida de la orientación y de la ficha de surf-forecast (SSW + NE).",
+    "verificado": false
+  },
+  {
+    "id": "cala-tirant",
+    "nombre": "Cala Tirant",
+    "localidad": "Es Mercadal",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 40.045,
+      "lon": 4.1028
+    },
+    "consulta": {
+      "lat": 40.0808,
+      "lon": 4.1069
+    },
+    "orientacion": 20,
+    "ventanaSwell": {
+      "desde": 330,
+      "hasta": 50
+    },
+    "vientoOffshore": 200,
+    "marea": null,
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio"
+    ],
+    "notas": "Cala de arena en la costa norte de Menorca, cerca de Fornells; recibe la mar de tramontana (N), más regular en esta costa. Viento del S offshore, poco frecuente con mar.",
+    "confianza": "baja",
+    "notasConfianza": "Pocas fuentes la describen como spot (solo aparece en listados). Ventana, nivel y fondo estimados; orientación fijada a 20° (apertura de la bahía) porque la geometría local daba 24-50°. La celda del modelo de olas más cercana está a ~14 km al N.",
+    "verificado": false
+  },
+  {
+    "id": "punta-prima",
+    "nombre": "Punta Prima",
+    "localidad": "Sant Lluís",
+    "provincia": "Illes Balears",
+    "region": "baleares",
+    "zonaHoraria": "Europe/Madrid",
+    "playa": {
+      "lat": 39.8136,
+      "lon": 4.2806
+    },
+    "consulta": {
+      "lat": 39.7945,
+      "lon": 4.3054
+    },
+    "orientacion": 135,
+    "ventanaSwell": {
+      "desde": 80,
+      "hasta": 190
+    },
+    "vientoOffshore": 315,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa del SE de Menorca frente a la Illa de l'Aire, favorita de muchos surfistas locales. Recoge mar del SE-S y algo de E. Arena con rocas en los lados.",
+    "confianza": "baja",
+    "notasConfianza": "La Illa de l'Aire, a poco más de 1 km, puede dar sombra según la dirección; ventana y offshore estimados. Fondo mixto no verificado.",
+    "verificado": false
+  },
+  {
+    "id": "la-izquierda-las-americas",
+    "nombre": "La Izquierda (Spanish Left)",
+    "localidad": "Playa de las Américas (Arona)",
+    "provincia": "Santa Cruz de Tenerife",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.0605,
+      "lon": -16.7355
+    },
+    "consulta": {
+      "lat": 28.0535,
+      "lon": -16.765
+    },
+    "orientacion": 255,
+    "ventanaSwell": {
+      "desde": 270,
+      "hasta": 330
+    },
+    "vientoOffshore": 75,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimada; no confirmada por fuentes."
+    },
+    "fondo": "arrecife",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Izquierda sobre plataforma de lava en pleno Playa de las Américas: rápida, con take-off hueco y secciones de tubo; con más de un metro, sólo nivel alto. Recibe el mar de fondo del W-NW que rola por la costa oeste; el alisio del NE suele quedar offshore. Muy concurrida y con localismo; rocas y erizos.",
+    "confianza": "media",
+    "notasConfianza": "Posición del pico aproximada (frente al paseo de Veronicas / Las Palmeras). Preferencia de marea no confirmada. Municipio (Arona vs Adeje) a verificar.",
+    "verificado": false
+  },
+  {
+    "id": "el-socorro",
+    "nombre": "El Socorro",
+    "localidad": "Los Realejos",
+    "provincia": "Santa Cruz de Tenerife",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.3943,
+      "lon": -16.603
+    },
+    "consulta": {
+      "lat": 28.4204,
+      "lon": -16.6109
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 20
+    },
+    "vientoOffshore": 165,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa de arena negra y callaos bajo acantilado, de las más constantes del norte de Tenerife; hay escuela y se usa para competiciones. Abierta al N-NW: con mar grande rompe fuerte, hay corrientes y bandera roja frecuente.",
+    "confianza": "media",
+    "notasConfianza": "Marea preferida desconocida (marea=null). Ventana de swell y viento offshore estimados por geometría (costa ~345°). Las fuentes la describen como beach y reef break: fondo mixto.",
+    "verificado": false
+  },
+  {
+    "id": "martianez",
+    "nombre": "Playa Martiánez",
+    "localidad": "Puerto de la Cruz",
+    "provincia": "Santa Cruz de Tenerife",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.4183,
+      "lon": -16.5414
+    },
+    "consulta": {
+      "lat": 28.4452,
+      "lon": -16.5387
+    },
+    "orientacion": 5,
+    "ventanaSwell": {
+      "desde": 310,
+      "hasta": 30
+    },
+    "vientoOffshore": 185,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Según usuarios, con bajamar la escollera/arrecife exterior frena las olas."
+    },
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa semiartificial protegida por escollera junto al paseo de Puerto de la Cruz. Necesita mar de fondo grande del N-NW para entrar; entonces da olas suaves aptas para aprender. Con mar muy grande, cuidado con rocas y la escollera.",
+    "confianza": "baja",
+    "notasConfianza": "Información escasa y contradictoria: unas fuentes la presentan como spot de aprendizaje y otras dicen que sólo entra con mar muy grande. Marea, ventana de swell y nivel estimados. Celda del modelo (28.458,-16.625) a ~9 km al WNW, mismo lado (norte).",
+    "verificado": false
+  },
+  {
+    "id": "almaciga",
+    "nombre": "Almáciga",
+    "localidad": "Almáciga (Santa Cruz de Tenerife)",
+    "provincia": "Santa Cruz de Tenerife",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.5728,
+      "lon": -16.196
+    },
+    "consulta": {
+      "lat": 28.5989,
+      "lon": -16.204
+    },
+    "orientacion": 345,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa de arena negra y rocas en Anaga, abierta al N-NW, con izquierdas y derechas (La Derecha de Almáciga). Muy sensible al viento: el alisio del NE la estropea; mejor con viento del S o calma. Corrientes; Benijo, al lado, es más salvaje. Suele haber gente.",
+    "confianza": "media",
+    "notasConfianza": "Opiniones dispares sobre la calidad de la ola. Marea preferida desconocida (marea=null). Posición de la playa interpolada entre nodos OSM cercanos. Celda del modelo (28.625,-16.125) a ~9 km al NE, al norte de Punta de Anaga: más expuesta a mares del NE que el spot.",
+    "verificado": false
+  },
+  {
+    "id": "el-fronton",
+    "nombre": "El Frontón",
+    "localidad": "Caleta de Arriba (Gáldar)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.164,
+      "lon": -15.656
+    },
+    "consulta": {
+      "lat": 28.1894,
+      "lon": -15.6665
+    },
+    "orientacion": 340,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 20
+    },
+    "vientoOffshore": 170,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Una guía recomienda media a alta; con bajamar la losa es extremadamente superficial."
+    },
+    "fondo": "arrecife",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Losa (slab) muy pesada sobre lava poco profunda, con picos a izquierda y derecha; ola de referencia mundial de bodyboard, poco surfeada con tabla. Lesiones frecuentes: sólo expertos. Acceso a pie entre plataneras desde Caleta de Arriba. Temporada de octubre a marzo con mar de fondo del NW-N.",
+    "confianza": "baja",
+    "notasConfianza": "Ubicación exacta no verificada: estimada a ~600 m al W del caserío de Caleta de Arriba. Fuentes discrepan en el rango de swell (NW-N-NE vs W-NW-N) y en la constancia (fickle vs consistente). Es sobre todo un spot de bodyboard.",
+    "verificado": false
+  },
+  {
+    "id": "san-andres-arucas",
+    "nombre": "San Andrés",
+    "localidad": "San Andrés (Arucas)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.1475,
+      "lon": -15.556
+    },
+    "consulta": {
+      "lat": 28.1923,
+      "lon": -15.5604
+    },
+    "orientacion": 355,
+    "ventanaSwell": {
+      "desde": 320,
+      "hasta": 20
+    },
+    "vientoOffshore": 175,
+    "marea": null,
+    "fondo": "roca",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa de callaos y arena oscura en la costa norte, muy expuesta y con oleaje fuerte. Picos sobre fondo de piedra; con mar grande rompe con fuerza y hay corrientes. El alisio del NE entra cruzado/onshore.",
+    "confianza": "baja",
+    "notasConfianza": "Apenas hay fuentes de surf específicas: tipo de rompiente, picos exactos, marea (null) y swell óptimo son estimaciones por geometría (costa al N) y descripciones generales de la playa. Posición de la playa aproximada (al N del barrio de San Andrés). Celda del modelo (28.292,-15.542) a ~16 km al N.",
+    "verificado": false
+  },
+  {
+    "id": "la-cicer",
+    "nombre": "La Cícer (Las Canteras)",
+    "localidad": "Las Palmas de Gran Canaria",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.1325,
+      "lon": -15.442
+    },
+    "consulta": {
+      "lat": 28.1579,
+      "lon": -15.4709
+    },
+    "orientacion": 315,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 150,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Surfeable con todas las mareas según varias fuentes."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Extremo sur de Las Canteras: picos de arena constantes y amables, la zona de escuelas de la ciudad. Recibe el mar del NW-N; la barra de Las Canteras protege el centro de la playa, no La Cícer. Muy concurrida. El alisio del NE suele ir cruzado.",
+    "confianza": "alta",
+    "notasConfianza": "Datos del spot bien documentados. Nota de modelo: la celda más cercana que devuelve la API (28.292,-15.458) está a ~18 km al N, al norte de La Isleta, y está expuesta también a mares del NE de los que La Cícer está resguardada: el modelo puede sobrestimar con swell del NE. Moverse a 8 km no mejora la celda.",
+    "verificado": false
+  },
+  {
+    "id": "el-confital",
+    "nombre": "El Confital",
+    "localidad": "La Isleta (Las Palmas de Gran Canaria)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.1545,
+      "lon": -15.4345
+    },
+    "consulta": {
+      "lat": 28.1592,
+      "lon": -15.4646
+    },
+    "orientacion": 280,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 340
+    },
+    "vientoOffshore": 100,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Fuentes indican media a alta; con bajamar la plataforma queda muy expuesta."
+    },
+    "fondo": "arrecife",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Derecha potente y tubera sobre plataforma de roca volcánica en el oeste de La Isleta, de las mejores derechas de Canarias. Sólo funciona con mar de fondo grande del W-NW en invierno. Entrada y salida por el arrecife; con mar grande la corriente empuja contra las rocas. Protegida del alisio. Mucho nivel y localismo.",
+    "confianza": "media",
+    "notasConfianza": "Posición del pico aproximada; orientación estimada por geometría (~250-280°) y fuentes que dan swell óptimo W o NW. Celda del modelo (28.292,-15.458) a ~15 km al N, al norte de La Isleta: más expuesta al N-NE que el spot.",
+    "verificado": false
+  },
+  {
+    "id": "la-pared",
+    "nombre": "La Pared",
+    "localidad": "La Pared (Pájara)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.2182,
+      "lon": -14.221
+    },
+    "consulta": {
+      "lat": 28.2372,
+      "lon": -14.2673
+    },
+    "orientacion": 295,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 350
+    },
+    "vientoOffshore": 115,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Fuentes contradictorias (todas las mareas / media-alta / baja); con pleamar apenas queda playa."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Beach break de arena en la costa oeste de Jandía, muy expuesto: recoge casi todo el mar de fondo del NW-N. Orilla potente y corrientes fuertes; con mar grande, sólo expertos. Las escuelas lo usan en días pequeños. El alisio del NE suele entrar cruzado; mejor con E-SE o calma.",
+    "confianza": "media",
+    "notasConfianza": "Marea preferida: fuentes contradictorias. Los picos se mueven con los bancos (también en Playa del Viejo Rey, contigua). Consulta a 5 km porque a 3 km la API devolvía una celda sobre el istmo, ambigua entre costa este y oeste; ahora la celda (28.208,-14.292) está a ~7 km al W.",
+    "verificado": false
+  },
+  {
+    "id": "el-cotillo",
+    "nombre": "El Cotillo (Playa del Castillo)",
+    "localidad": "El Cotillo (La Oliva)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.676,
+      "lon": -14.01
+    },
+    "consulta": {
+      "lat": 28.676,
+      "lon": -14.0408
+    },
+    "orientacion": 270,
+    "ventanaSwell": {
+      "desde": 270,
+      "hasta": 340
+    },
+    "vientoOffshore": 90,
+    "marea": {
+      "preferencia": "media",
+      "nota": "Estimada; los bancos de arena cambian y la mejor marea varía según el pico."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Beach break de arena al sur del pueblo (Playa del Castillo / Piedra Playa), abierto al W. Picos potentes y orilla fuerte (shorebreak), corrientes con mar grande. El alisio del NE le queda cruzado-offshore, por eso suele estar limpio cuando el norte está roto.",
+    "confianza": "media",
+    "notasConfianza": "Preferencia de marea no confirmada por fuentes. Ventana de swell estimada (W-NW) por orientación de la costa (~270° según geometría).",
+    "verificado": false
+  },
+  {
+    "id": "majanicho",
+    "nombre": "Majanicho",
+    "localidad": "Majanicho (La Oliva)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.741,
+      "lon": -13.939
+    },
+    "consulta": {
+      "lat": 28.7679,
+      "lon": -13.9417
+    },
+    "orientacion": 355,
+    "ventanaSwell": {
+      "desde": 300,
+      "hasta": 15
+    },
+    "vientoOffshore": 180,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Varias fuentes recomiendan media a alta; con bajamar el arrecife queda muy superficial."
+    },
+    "fondo": "arrecife",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Derecha sobre arrecife volcánico en la costa norte (North Shore), frente al caserío. Funciona con mar de fondo medio del NW-N; con alisio fuerte del NE entra cruzado. Rocas y erizos (escarpines recomendables) y corrientes con mar grande.",
+    "confianza": "media",
+    "notasConfianza": "Fuentes discrepan: swell óptimo N (surf-forecast) vs NW (otras); viento offshore S vs SE-E. Hay varios picos (Majanicho y Majanicho Inside); posición del pico aproximada.",
+    "verificado": false
+  },
+  {
+    "id": "flag-beach",
+    "nombre": "Flag Beach (Corralejo)",
+    "localidad": "Corralejo (La Oliva)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.72,
+      "lon": -13.838
+    },
+    "consulta": {
+      "lat": 28.7709,
+      "lon": -13.78
+    },
+    "orientacion": 60,
+    "ventanaSwell": {
+      "desde": 0,
+      "hasta": 70
+    },
+    "vientoOffshore": 240,
+    "marea": null,
+    "fondo": "mixto",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio"
+    ],
+    "notas": "Playa de arena con lajas de roca al inicio de las Grandes Playas, abierta al E-NE. Con el alisio queda onshore (es sobre todo spot de windsurf y kite). Sólo hay olas con mar de fondo grande del N que rodea la costa o con mar de viento del E; en días pequeños la usan escuelas. Algunas fuentes indican restricciones al surf en la zona de baño balizada.",
+    "confianza": "baja",
+    "notasConfianza": "Ubicación aproximada (no hay nodo OSM de 'Flag Beach'); orientación estimada por geometría (~60°). Fuentes discrepan en el fondo (playa de arena vs arrecife con arena) y en el nivel. Marea preferida desconocida (marea=null). Consulta desplazada 8 km al NE; la celda del modelo (28.792,-13.708, en La Bocaina) queda a ~15 km, en el lado este/norte; a 3 km la API devolvía una celda 13 km al E.",
+    "verificado": false
+  },
+  {
+    "id": "isla-de-lobos",
+    "nombre": "La Derecha de Lobos",
+    "localidad": "Isla de Lobos (La Oliva)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 28.747,
+      "lon": -13.832
+    },
+    "consulta": {
+      "lat": 28.7788,
+      "lon": -13.8683
+    },
+    "orientacion": 250,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 360
+    },
+    "vientoOffshore": 70,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Estimada: el inside se vuelve muy superficial con bajamar."
+    },
+    "fondo": "arrecife",
+    "tipoRompiente": "punta",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Derecha de punta muy larga (300-500 m) sobre lava en la costa suroeste del islote, de las más largas de Europa. Sólo entra con mar de fondo grande del NW, sobre todo de octubre a marzo. Acceso en barco desde Corralejo y caminata rodeando la Montaña de la Caldera; entrada por el arrecife con escarpines. Espacio natural protegido: comprobar la autorización de acceso vigente.",
+    "confianza": "baja",
+    "notasConfianza": "Posición del pico estimada (costa SW, al pie de la Caldera) sin coordenadas de una fuente fiable. Viento offshore discutido (SE según surf-forecast, NE-E según otra guía; se puso ENE por geometría). Marea estimada. Nivel: una guía dice 'todos los niveles', la mayoría 'expertos'. La consulta NO está en la dirección de la orientación (enfrente, a ~3 km, está Fuerteventura): se colocó 5 km al NW, de donde entra el swell. Celda del modelo (28.792,-13.958) a ~13 km al WNW, al norte de Fuerteventura.",
+    "verificado": false
+  },
+  {
+    "id": "el-quemao",
+    "nombre": "La Santa - El Quemao",
+    "localidad": "La Santa (Tinajo)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 29.1095,
+      "lon": -13.6656
+    },
+    "consulta": {
+      "lat": 29.1316,
+      "lon": -13.6833
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 280,
+      "hasta": 350
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "media-alta",
+      "nota": "Las fuentes coinciden en media a pleamar; con bajamar la losa queda muy superficial."
+    },
+    "fondo": "arrecife",
+    "tipoRompiente": "arrecife",
+    "nivel": [
+      "avanzado"
+    ],
+    "notas": "Izquierda potente y tubera sobre losa volcánica poco profunda frente al pueblo de La Santa, con una derecha corta y hueca. Sólo expertos: entradas y salidas entre rocas, revolcones serios, nivel alto y localismo. Necesita mar de fondo considerable del W-NW; incluso un poco de viento onshore la estropea.",
+    "confianza": "media",
+    "notasConfianza": "Posición exacta del pico aproximada (frente a la calle El Quemao, La Santa). Fuentes discrepan en la dirección óptima del swell: WNW/W (surf-forecast, surfnerd) frente a N (otra guía). Celda del modelo a ~12 km al NNW (29.208,-13.708), mismo lado expuesto.",
+    "verificado": false
+  },
+  {
+    "id": "famara",
+    "nombre": "Famara",
+    "localidad": "Caleta de Famara (Teguise)",
+    "provincia": "Las Palmas",
+    "region": "canarias",
+    "zonaHoraria": "Atlantic/Canary",
+    "playa": {
+      "lat": 29.1195,
+      "lon": -13.548
+    },
+    "consulta": {
+      "lat": 29.1555,
+      "lon": -13.6193
+    },
+    "orientacion": 325,
+    "ventanaSwell": {
+      "desde": 290,
+      "hasta": 10
+    },
+    "vientoOffshore": 145,
+    "marea": {
+      "preferencia": "todas",
+      "nota": "Surfeable con todas las mareas; los bancos de arena cambian y cada pico tiene su momento."
+    },
+    "fondo": "arena",
+    "tipoRompiente": "playa",
+    "nivel": [
+      "principiante",
+      "intermedio",
+      "avanzado"
+    ],
+    "notas": "Playa larga de arena con muchos picos, abierta al NW-N y muy constante; base de escuelas y surf camps. Con mar de fondo grande cierra y hay corrientes fuertes. El alisio del NE entra cruzado/onshore: mejor a primera hora o con viento del S-SE. Zonas de roca hacia el pueblo (San Juan).",
+    "confianza": "alta",
+    "notasConfianza": "Datos del spot bien documentados. Nota de modelo: a 3 km la API devolvía una celda 19 km al N (junto a La Graciosa); la consulta se movió 8 km mar adentro hacia el WNW y la celda devuelta (29.208,-13.708) queda a ~18 km de la playa, en mar abierto del mismo lado (NW).",
+    "verificado": false
+  }
+]
