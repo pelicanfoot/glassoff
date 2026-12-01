@@ -18,6 +18,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Fuente } from '../core/openmeteo/modelos.ts';
 import type { Serie } from '../core/openmeteo/parse.ts';
 import type { DatosSpot } from '../core/prevision.ts';
+import type { FilaObservacion } from './boyas.ts';
 
 const ESQUEMA = `
 CREATE TABLE IF NOT EXISTS ejecuciones (
@@ -45,6 +46,18 @@ CREATE TABLE IF NOT EXISTS series (
   PRIMARY KEY (ejecucion_id, spot_id, fuente, modelo)
 );
 CREATE INDEX IF NOT EXISTS series_spot ON series (spot_id, ejecucion_id);
+CREATE TABLE IF NOT EXISTS observaciones_boya (
+  boya_id   TEXT NOT NULL,
+  tiempo    TEXT NOT NULL,
+  hs        REAL,
+  tp        REAL,
+  dir       REAL,
+  viento_v  REAL,
+  viento_d  REAL,
+  fuente    TEXT NOT NULL,
+  guardado  TEXT NOT NULL,
+  PRIMARY KEY (boya_id, tiempo)
+);
 CREATE TABLE IF NOT EXISTS incidencias (
   ejecucion_id INTEGER NOT NULL REFERENCES ejecuciones(id) ON DELETE CASCADE,
   spot_id      TEXT,
@@ -166,6 +179,49 @@ export class BaseDeDatos {
       else datos.mar = s;
     }
     return { ejecucion: e, datos };
+  }
+
+  /** Guarda (o actualiza) observaciones de boya. Devuelve cuántas filas se escribieron. */
+  guardarObservaciones(filas: FilaObservacion[], fuente: string, ahora: Date): number {
+    const st = this.db.prepare(
+      `INSERT INTO observaciones_boya (boya_id, tiempo, hs, tp, dir, viento_v, viento_d, fuente, guardado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (boya_id, tiempo) DO UPDATE SET
+         hs = excluded.hs, tp = excluded.tp, dir = excluded.dir,
+         viento_v = excluded.viento_v, viento_d = excluded.viento_d, guardado = excluded.guardado`,
+    );
+    this.db.exec('BEGIN');
+    try {
+      for (const f of filas) {
+        st.run(f.boyaId, f.tiempo, f.alturaSignificativa, f.periodoPico, f.direccionMedia, f.vientoVelocidad, f.vientoDireccion, fuente, ahora.toISOString());
+      }
+      this.db.exec('COMMIT');
+    } catch (e) {
+      this.db.exec('ROLLBACK');
+      throw e;
+    }
+    return filas.length;
+  }
+
+  /** Última observación de oleaje de una boya (opcionalmente no más antigua que `desde`). */
+  ultimaObservacion(boyaId: string, desde?: Date): (FilaObservacion & { fuente: string }) | null {
+    const f = this.db
+      .prepare(
+        `SELECT * FROM observaciones_boya WHERE boya_id = ? AND hs IS NOT NULL AND tiempo >= ?
+         ORDER BY tiempo DESC LIMIT 1`,
+      )
+      .get(boyaId, desde ? desde.toISOString().slice(0, 16) + 'Z' : '') as Record<string, string | number | null> | undefined;
+    if (!f) return null;
+    return {
+      boyaId: String(f['boya_id']),
+      tiempo: String(f['tiempo']),
+      alturaSignificativa: f['hs'] as number | null,
+      periodoPico: f['tp'] as number | null,
+      direccionMedia: f['dir'] as number | null,
+      vientoVelocidad: f['viento_v'] as number | null,
+      vientoDireccion: f['viento_d'] as number | null,
+      fuente: String(f['fuente']),
+    };
   }
 
   /** Aplica la política de retención. Devuelve cuántas ejecuciones se borraron. */

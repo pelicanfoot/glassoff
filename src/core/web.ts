@@ -1,0 +1,188 @@
+/**
+ * Formas de datos que consume la web (y que servirá la API en la fase 2).
+ * Versiones compactas de `Prevision`: solo lo que pinta la interfaz.
+ */
+import { distanciaKm, type LatLon } from './angulos.ts';
+import type { NivelConfianza } from './confianza.ts';
+import type { HoraPrevision, Prevision, ResumenDia } from './prevision.ts';
+import type { Region, Spot } from './spots.ts';
+import type { NombreFactor, TipoComponente, TipoViento } from './valoracion/valoracion.ts';
+
+export interface BoyaRef {
+  id: string;
+  nombre: string;
+  red: string;
+  portusId: number;
+  cmems: string;
+  lat: number;
+  lon: number;
+}
+
+export interface MomentoWeb {
+  tiempo: string;
+  horaLocal: number;
+  nota: number;
+  alturaRompiente: number;
+  viento: { velocidad: number; direccion: number; tipo: TipoViento } | null;
+  confianza: NivelConfianza;
+}
+
+export interface DiaWeb {
+  fecha: string;
+  mejor: MomentoWeb | null;
+  alturaMin: number | null;
+  alturaMax: number | null;
+}
+
+export interface ResumenSpotWeb {
+  id: string;
+  nombre: string;
+  localidad: string;
+  region: Region;
+  lat: number;
+  lon: number;
+  verificado: boolean;
+  confianzaSpot: Spot['confianza'];
+  ahora: MomentoWeb | null;
+  /** Mejor hora de luz en las próximas 6 h. */
+  proximas: MomentoWeb | null;
+  hoy: DiaWeb | null;
+  manana: DiaWeb | null;
+}
+
+export interface HoraWeb {
+  tiempo: string;
+  fecha: string;
+  hora: number;
+  deDia: boolean;
+  nota: number;
+  alturaRompiente: number;
+  alturaUtil: number;
+  periodo: number | null;
+  componentes: Array<{ tipo: TipoComponente; altura: number; periodo: number; direccion: number; factorDireccion: number; deTierra: boolean }>;
+  viento: { velocidad: number; direccion: number; rachas: number | null; tipo: TipoViento } | null;
+  marea: { nivel: number; relativa: number; tendencia: 'subiendo' | 'bajando' | 'estoa' } | null;
+  agua: number | null;
+  factores: Record<NombreFactor, number>;
+  limitante: NombreFactor | null;
+  motivo: string;
+  confianza: { nivel: NivelConfianza; valor: number; motivo: string };
+  modelosOleaje: Array<{ modelo: string; altura: number | null; periodo: number | null; nota: number | null; separaSwell: boolean }>;
+  modelosViento: Array<{ modelo: string; velocidad: number; direccion: number; nota: number }>;
+}
+
+export interface PrevisionSpotWeb {
+  spot: Spot;
+  emitida: string;
+  horas: HoraWeb[];
+  dias: DiaWeb[];
+  mareas: Prevision['mareas'];
+  /** Serie completa del nivel del mar (para la curva), en el eje de `horas`. */
+  avisos: string[];
+  boya: (BoyaRef & { distanciaKm: number }) | null;
+}
+
+const r1 = (x: number) => Math.round(x * 10) / 10;
+const r2 = (x: number) => Math.round(x * 100) / 100;
+
+export function momento(h: HoraPrevision | null | undefined): MomentoWeb | null {
+  if (!h) return null;
+  return {
+    tiempo: h.tiempo,
+    horaLocal: h.local.hora,
+    nota: h.valoracion.nota,
+    alturaRompiente: h.valoracion.alturaRompiente,
+    viento: h.viento && h.valoracion.viento
+      ? { velocidad: Math.round(h.viento.velocidad), direccion: Math.round(h.viento.direccion), tipo: h.valoracion.viento.tipo }
+      : null,
+    confianza: h.confianza.nivel,
+  };
+}
+
+function dia(d: ResumenDia | undefined): DiaWeb | null {
+  if (!d) return null;
+  return { fecha: d.fecha, mejor: momento(d.mejor), alturaMin: d.alturaMin, alturaMax: d.alturaMax };
+}
+
+/** Hora en curso: la última cuyo inicio ya ha pasado. */
+function horaActual(p: Prevision, ahora: Date): HoraPrevision | null {
+  let actual: HoraPrevision | null = null;
+  for (const h of p.horas) if (Date.parse(h.tiempo) <= ahora.getTime()) actual = h;
+  return actual;
+}
+
+export function resumenSpot(spot: Spot, p: Prevision, ahora: Date): ResumenSpotWeb {
+  const fin6 = ahora.getTime() + 6 * 3600_000;
+  const proximas = p.horas
+    .filter((h) => h.esDeDia && Date.parse(h.tiempo) >= ahora.getTime() - 3600_000 && Date.parse(h.tiempo) <= fin6)
+    .reduce<HoraPrevision | null>((m, h) => (!m || h.valoracion.nota > m.valoracion.nota ? h : m), null);
+  const hoyFecha = horaActual(p, ahora)?.local.fecha ?? p.dias[0]?.fecha;
+  const i = p.dias.findIndex((d) => d.fecha === hoyFecha);
+  return {
+    id: spot.id,
+    nombre: spot.nombre,
+    localidad: spot.localidad,
+    region: spot.region,
+    lat: spot.playa.lat,
+    lon: spot.playa.lon,
+    verificado: spot.verificado,
+    confianzaSpot: spot.confianza,
+    ahora: momento(horaActual(p, ahora)),
+    proximas: momento(proximas),
+    hoy: i >= 0 ? dia(p.dias[i]) : null,
+    manana: i >= 0 ? dia(p.dias[i + 1]) : null,
+  };
+}
+
+export function boyaMasCercana(p: LatLon, boyas: BoyaRef[]): (BoyaRef & { distanciaKm: number }) | null {
+  let mejor: (BoyaRef & { distanciaKm: number }) | null = null;
+  for (const b of boyas) {
+    const d = distanciaKm(p, b);
+    if (!mejor || d < mejor.distanciaKm) mejor = { ...b, distanciaKm: Math.round(d) };
+  }
+  return mejor;
+}
+
+export function previsionWeb(spot: Spot, p: Prevision, emitida: string, ahora: Date, boyas: BoyaRef[]): PrevisionSpotWeb {
+  const desde = ahora.getTime() - 3 * 3600_000;
+  return {
+    spot,
+    emitida,
+    horas: p.horas
+      .filter((h) => Date.parse(h.tiempo) >= desde)
+      .map((h) => ({
+        tiempo: h.tiempo,
+        fecha: h.local.fecha,
+        hora: h.local.hora,
+        deDia: h.esDeDia,
+        nota: h.valoracion.nota,
+        alturaRompiente: h.valoracion.alturaRompiente,
+        alturaUtil: h.valoracion.alturaUtil,
+        periodo: h.valoracion.periodoDominante,
+        componentes: h.valoracion.componentes
+          .filter((c) => c.altura >= 0.1)
+          .map((c) => ({ tipo: c.tipo, altura: r2(c.altura), periodo: r1(c.periodo), direccion: Math.round(c.direccion), factorDireccion: r2(c.factorDireccion), deTierra: c.deTierra })),
+        viento: h.viento && h.valoracion.viento
+          ? { velocidad: r1(h.viento.velocidad), direccion: Math.round(h.viento.direccion), rachas: h.viento.rachas === null ? null : Math.round(h.viento.rachas), tipo: h.valoracion.viento.tipo }
+          : null,
+        marea: h.marea ? { nivel: r2(h.marea.nivel), relativa: r2(h.marea.relativa), tendencia: h.marea.tendencia } : null,
+        agua: h.temperaturaAgua === null ? null : r1(h.temperaturaAgua),
+        factores: Object.fromEntries(Object.entries(h.valoracion.factores).map(([k, v]) => [k, r2(v)])) as Record<NombreFactor, number>,
+        limitante: h.valoracion.limitante,
+        motivo: h.valoracion.motivo,
+        confianza: { nivel: h.confianza.nivel, valor: h.confianza.valor, motivo: h.confianza.motivo },
+        modelosOleaje: h.porModeloOleaje.map((m) => ({
+          modelo: m.modelo,
+          altura: m.oleajeTotal ? r2(m.oleajeTotal.altura) : null,
+          periodo: m.oleajeTotal?.periodo != null ? r1(m.oleajeTotal.periodo) : null,
+          nota: m.nota,
+          separaSwell: m.separaSwell,
+        })),
+        modelosViento: h.porModeloViento.map((m) => ({ modelo: m.modelo, velocidad: r1(m.viento.velocidad), direccion: Math.round(m.viento.direccion), nota: m.nota })),
+      })),
+    dias: p.dias.filter((d) => Date.parse(`${d.fecha}T23:59:59Z`) >= ahora.getTime() - 24 * 3600_000).map((d) => dia(d)!),
+    mareas: p.mareas.filter((m) => Date.parse(m.tiempo) >= desde),
+    avisos: p.avisos,
+    boya: boyaMasCercana(spot.playa, boyas),
+  };
+}

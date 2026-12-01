@@ -19,7 +19,8 @@ import { aLocal, etiquetaDia, horaMinuto } from '../core/tiempo.ts';
 import { actualizar } from '../server/actualizar.ts';
 import { BaseDeDatos } from '../server/db.ts';
 import { ClienteOpenMeteo } from '../server/openmeteo-cliente.ts';
-import { RUTA_DB, RUTA_SALIDA, cargarPerfil, cargarSpots } from '../server/rutas.ts';
+import { actualizarBoyas } from '../server/boyas.ts';
+import { RUTA_DB, RUTA_SALIDA, cargarBoyas, cargarPerfil, cargarSpots } from '../server/rutas.ts';
 import {
   amarillo, direccion, leyenda, negrita, notaColor, num, nudos, pad, rojo, tabla, tenue, verde,
 } from './formato.ts';
@@ -32,7 +33,8 @@ const CADUCIDAD_HORAS = 3;
 const AYUDA = `Glassoff — previsión de surf personal
 
 Uso:
-  glassoff actualizar [--region R] [--forzar]   Descarga la previsión (si los datos tienen menos de ${CADUCIDAD_HORAS} h, no hace nada salvo --forzar)
+  glassoff actualizar [--region R] [--forzar] [--sin-boyas]
+                                                Descarga la previsión y las boyas (si los datos tienen menos de ${CADUCIDAD_HORAS} h, no hace nada salvo --forzar)
   glassoff prevision <spot> [opciones]          Previsión y nota de un spot
       --dias N         días de detalle horario (por defecto 2; el resumen siempre es de 7)
       --cada H         mostrar una hora de cada H (por defecto 1)
@@ -85,7 +87,7 @@ function edadHoras(iso: string | null): number {
 }
 
 async function cmdActualizar(args: string[]): Promise<number> {
-  const { values } = parseArgs({ args, options: { region: { type: 'string' }, forzar: { type: 'boolean' } } });
+  const { values } = parseArgs({ args, options: { region: { type: 'string' }, forzar: { type: 'boolean' }, 'sin-boyas': { type: 'boolean' } } });
   const spots = filtrarRegion(cargarSpots(), values.region);
   const db = new BaseDeDatos(RUTA_DB);
   try {
@@ -94,15 +96,20 @@ async function cmdActualizar(args: string[]): Promise<number> {
       console.log(`Datos de hace ${num(edadHoras(ultima.fin))} h: no hace falta actualizar (usa --forzar).`);
       return 0;
     }
-    return await ejecutarActualizacion(db, spots);
+    return await ejecutarActualizacion(db, spots, !values['sin-boyas'] && !values.region);
   } finally {
     db.cerrar();
   }
 }
 
-async function ejecutarActualizacion(db: BaseDeDatos, spots: Spot[]): Promise<number> {
+async function ejecutarActualizacion(db: BaseDeDatos, spots: Spot[], conBoyas = true): Promise<number> {
   const cliente = new ClienteOpenMeteo({ registro: (m) => console.log(tenue(m)) });
   const r = await actualizar({ spots, db, cliente, registro: (m) => console.log(m) });
+  if (conBoyas) {
+    const b = await actualizarBoyas(db, cargarBoyas(), { registro: (m) => console.log(tenue(m)) });
+    console.log(`Boyas: ${b.guardadas} observaciones guardadas${b.sinDatos.length ? ` · sin datos: ${b.sinDatos.join(', ')}` : ''}`);
+    for (const e of b.errores) console.log(amarillo(`  ⚠ ${e}`));
+  }
   const estado = r.estado === 'ok' ? verde('ok') : r.estado === 'parcial' ? amarillo('parcial') : rojo('error');
   console.log(
     `\nEjecución #${r.ejecucionId}: ${estado} · ${r.spots} spots · ${r.peticiones} peticiones · ` +

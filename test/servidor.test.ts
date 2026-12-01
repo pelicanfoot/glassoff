@@ -4,41 +4,9 @@ import { MODELOS_OLEAJE } from '../src/core/openmeteo/modelos.ts';
 import { actualizar } from '../src/server/actualizar.ts';
 import { BaseDeDatos } from '../src/server/db.ts';
 import { ClienteOpenMeteo, construirUrl, estimarLlamadas } from '../src/server/openmeteo-cliente.ts';
-import { SPOT_PRUEBA, horasApi } from './ayudas.ts';
+import { SPOT_PRUEBA, apiFalsa } from './ayudas.ts';
 
 const sinEspera = async () => {};
-
-/** Simula Open-Meteo: devuelve datos para todos los puntos y variables pedidos. */
-function apiFalsa(opts: { nulosSiLatMenorQue?: Record<string, number>; fallos?: number } = {}) {
-  let fallos = opts.fallos ?? 0;
-  const urls: string[] = [];
-  const impl = (async (entrada: string | URL | Request) => {
-    const url = new URL(String(entrada));
-    urls.push(url.toString());
-    if (fallos > 0) {
-      fallos--;
-      return new Response('Too many requests', { status: 429 });
-    }
-    const lats = url.searchParams.get('latitude')!.split(',').map(Number);
-    const lons = url.searchParams.get('longitude')!.split(',').map(Number);
-    const vars = url.searchParams.get('hourly')!.split(',');
-    const modelos = url.searchParams.get('models')!.split(',');
-    const time = horasApi(24);
-    const ubic = lats.map((lat, i) => {
-      const hourly: Record<string, unknown> = { time };
-      for (const m of modelos) {
-        const nulo = opts.nulosSiLatMenorQue?.[m] !== undefined && lat < opts.nulosSiLatMenorQue[m]!;
-        for (const v of vars) {
-          const k = modelos.length === 1 ? v : `${v}_${m}`;
-          hourly[k] = time.map(() => (nulo ? null : v.includes('direction') ? 320 : v.includes('period') ? 11 : 1));
-        }
-      }
-      return { latitude: lat, longitude: lons[i], utc_offset_seconds: 0, hourly };
-    });
-    return new Response(JSON.stringify(ubic.length === 1 ? ubic[0] : ubic), { status: 200 });
-  }) as typeof fetch;
-  return { impl, urls };
-}
 
 describe('cliente Open-Meteo', () => {
   it('construye la URL con UTC, celdas de mar y km/h', () => {

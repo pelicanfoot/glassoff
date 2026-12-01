@@ -4,3 +4,4 @@ data/*.sqlite-*
 data/cache/
 salida/
 .DS_Store
+dist/

@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PERFIL_POR_DEFECTO, validarPerfil, type Perfil } from '../core/perfil.ts';
 import { parsearSpots, type Spot } from '../core/spots.ts';
+import type { BoyaRef } from '../core/web.ts';
 
 /** Raíz del proyecto (dos niveles por encima de src/server). */
 export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -19,4 +20,10 @@ export function cargarSpots(ruta = RUTA_SPOTS): Spot[] {
 export function cargarPerfil(ruta = RUTA_PERFIL): Perfil {
   if (!existsSync(ruta)) return PERFIL_POR_DEFECTO;
   return validarPerfil({ ...PERFIL_POR_DEFECTO, ...JSON.parse(readFileSync(ruta, 'utf8')) });
+}
+
+export const RUTA_BOYAS = join(RAIZ, 'data', 'boyas.json');
+
+export function cargarBoyas(ruta = RUTA_BOYAS): BoyaRef[] {
+  return (JSON.parse(readFileSync(ruta, 'utf8')) as { boyas: BoyaRef[] }).boyas;
 }

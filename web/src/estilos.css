@@ -1,0 +1,277 @@
+@import 'tailwindcss';
+
+/* Modo oscuro controlado por atributo (el usuario elige claro, oscuro o automático). */
+@custom-variant dark (&:where([data-tema='oscuro'], [data-tema='oscuro'] *));
+
+/*
+ * Tokens de Glassoff.
+ * Escala de notas: rampa de un solo tono (azul mar), validada para orden, separación
+ * entre pasos y contraste en cada modo. En oscuro la rampa se invierte: la nota alta
+ * es la más luminosa, para que siempre destaque sobre el fondo.
+ */
+:root {
+  --c-fondo: #f3f6f8;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #f8fafb;
+  --c-tinta: #0e1b24;
+  --c-tinta-2: #3d4f5c;
+  --c-tenue: #667885;
+  --c-borde: #dce3e8;
+  --c-marca: #00688f;
+  --c-noche: rgb(14 27 36 / 0.05);
+
+  --n0: #95aeb6;
+  --n1: #539ab2;
+  --n2: #1a81a1;
+  --n3: #00688f;
+  --n4: #004e7b;
+  --n5: #003568;
+  --n0-t: #0e1b24;
+  --n1-t: #0e1b24;
+  --n2-t: #ffffff;
+  --n3-t: #ffffff;
+  --n4-t: #ffffff;
+  --n5-t: #ffffff;
+
+  /* Estados del viento (reservados; siempre con texto). */
+  --v-bien: #1d7f48;
+  --v-medio: #a86b0d;
+  --v-mal: #bf3b1d;
+}
+
+[data-tema='oscuro'] {
+  --c-fondo: #0b1218;
+  --c-superficie: #121c25;
+  --c-superficie-2: #0f1720;
+  --c-tinta: #e6eef2;
+  --c-tinta-2: #b5c3cc;
+  --c-tenue: #8597a3;
+  --c-borde: #23313c;
+  --c-marca: #43b1db;
+  --c-noche: rgb(0 0 0 / 0.25);
+
+  --n0: #40575e;
+  --n1: #2e768d;
+  --n2: #3494b4;
+  --n3: #43b1db;
+  --n4: #57cfff;
+  --n5: #6feeff;
+  --n0-t: #ffffff;
+  --n1-t: #ffffff;
+  --n2-t: #0b1218;
+  --n3-t: #0b1218;
+  --n4-t: #0b1218;
+  --n5-t: #0b1218;
+
+  --v-bien: #4cc38a;
+  --v-medio: #e3b341;
+  --v-mal: #f0745a;
+}
+
+@theme inline {
+  --color-fondo: var(--c-fondo);
+  --color-superficie: var(--c-superficie);
+  --color-superficie-2: var(--c-superficie-2);
+  --color-tinta: var(--c-tinta);
+  --color-tinta-2: var(--c-tinta-2);
+  --color-tenue: var(--c-tenue);
+  --color-borde: var(--c-borde);
+  --color-marca: var(--c-marca);
+  --color-bien: var(--v-bien);
+  --color-medio: var(--v-medio);
+  --color-mal: var(--v-mal);
+  /* Fuente del sistema: SF Pro en iPhone/Mac, Roboto en Android, Segoe en Windows. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--c-fondo);
+  color: var(--c-tinta);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+/* Barra de desplazamiento horizontal discreta en las tiras. */
+.desliza {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-borde) transparent;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+[data-tema='oscuro'] .maplibregl-ctrl-attrib,
+[data-tema='oscuro'] .maplibregl-ctrl-group {
+  background: rgb(18 28 37 / 0.85);
+  color: var(--c-tenue);
+}
+[data-tema='oscuro'] .maplibregl-ctrl-attrib a {
+  color: var(--c-tinta-2);
+}
+[data-tema='oscuro'] .maplibregl-ctrl-group button span {
+  filter: invert(1);
+}
+
+/*
+ * Paletas (se eligen en Ajustes → Colores). Cada paleta define todos sus valores
+ * en claro y oscuro, así las muestras de Ajustes se ven bien aunque haya otra activa.
+ * Todas las escalas son de un solo tono y están validadas (orden, separación entre pasos
+ * y contraste) en claro y en oscuro. Se descartan las cálidas (naranja, coral): chocan con
+ * los colores reservados del viento (ámbar = cruzado, rojo = de mar).
+ */
+[data-paleta='mar'] {
+  --c-fondo: #f3f6f8;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #f8fafb;
+  --c-tinta: #0e1b24;
+  --c-tinta-2: #3d4f5c;
+  --c-tenue: #667885;
+  --c-borde: #dce3e8;
+  --c-noche: rgb(14 27 36 / 0.05);
+  --c-marca: #00688f;
+  --n0: #95aeb6; --n1: #539ab2; --n2: #1a81a1; --n3: #00688f; --n4: #004e7b; --n5: #003568;
+  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+}
+[data-tema='oscuro'][data-paleta='mar'],
+[data-tema='oscuro'] [data-paleta='mar'] {
+  --c-fondo: #0b1218;
+  --c-superficie: #121c25;
+  --c-superficie-2: #0f1720;
+  --c-tinta: #e6eef2;
+  --c-tinta-2: #b5c3cc;
+  --c-tenue: #8597a3;
+  --c-borde: #23313c;
+  --c-noche: rgb(0 0 0 / 0.25);
+  --c-marca: #43b1db;
+  --n0: #40575e; --n1: #2e768d; --n2: #3494b4; --n3: #43b1db; --n4: #57cfff; --n5: #6feeff;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0b1218; --n3-t: #0b1218; --n4-t: #0b1218; --n5-t: #0b1218;
+}
+[data-paleta='turquesa'] {
+  --c-fondo: #f3f6f8;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #f8fafb;
+  --c-tinta: #0e1b24;
+  --c-tinta-2: #3d4f5c;
+  --c-tenue: #667885;
+  --c-borde: #dce3e8;
+  --c-noche: rgb(14 27 36 / 0.05);
+  --c-marca: #006e6a;
+  --n0: #95b0ac; --n1: #599d96; --n2: #258680; --n3: #006e6a; --n4: #005655; --n5: #003f42;
+  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+}
+[data-tema='oscuro'][data-paleta='turquesa'],
+[data-tema='oscuro'] [data-paleta='turquesa'] {
+  --c-fondo: #0b1218;
+  --c-superficie: #121c25;
+  --c-superficie-2: #0f1720;
+  --c-tinta: #e6eef2;
+  --c-tinta-2: #b5c3cc;
+  --c-tenue: #8597a3;
+  --c-borde: #23313c;
+  --c-noche: rgb(0 0 0 / 0.25);
+  --c-marca: #49b7b2;
+  --n0: #405855; --n1: #357a73; --n2: #3c9892; --n3: #49b7b2; --n4: #59d7d4; --n5: #6cf7f7;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0b1218; --n3-t: #0b1218; --n4-t: #0b1218; --n5-t: #0b1218;
+}
+[data-paleta='indigo'] {
+  --c-fondo: #f4f4f8;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #f8f8fb;
+  --c-tinta: #0e1b24;
+  --c-tinta-2: #3d4f5c;
+  --c-tenue: #667885;
+  --c-borde: #dfdfea;
+  --c-noche: rgb(14 27 36 / 0.05);
+  --c-marca: #54519f;
+  --n0: #a4a8bd; --n1: #8489c1; --n2: #6b6db2; --n3: #54519f; --n4: #40348a; --n5: #2f1475;
+  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+}
+[data-tema='oscuro'][data-paleta='indigo'],
+[data-tema='oscuro'] [data-paleta='indigo'] {
+  --c-fondo: #0e0f17;
+  --c-superficie: #161826;
+  --c-superficie-2: #12131e;
+  --c-tinta: #e6eef2;
+  --c-tinta-2: #b5c3cc;
+  --c-tenue: #8597a3;
+  --c-borde: #282a3d;
+  --c-noche: rgb(0 0 0 / 0.25);
+  --c-marca: #9999ee;
+  --n0: #4e5163; --n1: #62679c; --n2: #7c7fc6; --n3: #9999ee; --n4: #b6b3ff; --n5: #d6ceff;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0e0f17; --n3-t: #0e0f17; --n4-t: #0e0f17; --n5-t: #0e0f17;
+}
+[data-paleta='arena'] {
+  --c-marca: #00688f;
+  --c-fondo: #f5efe4;
+  --c-superficie: #fffcf6;
+  --c-superficie-2: #faf5ec;
+  --c-tinta: #22190f;
+  --c-tinta-2: #4f4336;
+  --c-tenue: #7a6c5c;
+  --c-borde: #e6dac7;
+  --c-noche: rgb(34 25 15 / 0.05);
+  --n0: #95aeb6; --n1: #539ab2; --n2: #1a81a1; --n3: #00688f; --n4: #004e7b; --n5: #003568;
+  --n0-t: #0e1b24; --n1-t: #0e1b24; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+}
+[data-tema='oscuro'][data-paleta='arena'],
+[data-tema='oscuro'] [data-paleta='arena'] {
+  --c-marca: #43b1db;
+  --c-fondo: #14100c;
+  --c-superficie: #1e1812;
+  --c-superficie-2: #19140f;
+  --c-tinta: #f2eadf;
+  --c-tinta-2: #cdbfae;
+  --c-tenue: #9b8c7a;
+  --c-borde: #352b20;
+  --c-noche: rgb(0 0 0 / 0.25);
+  --n0: #40575e; --n1: #2e768d; --n2: #3494b4; --n3: #43b1db; --n4: #57cfff; --n5: #6feeff;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #14100c; --n3-t: #14100c; --n4-t: #14100c; --n5-t: #14100c;
+}
+
+/* Clásica: tinta y papel con un azul marino sobrio. Dirección "premium y atemporal". */
+[data-paleta='clasica'] {
+  --c-marca: #1f3a5f;
+  --c-fondo: #f6f4ef; --c-superficie: #fffefb; --c-superficie-2: #f1eee7;
+  --c-tinta: #141414; --c-tinta-2: #4a4843; --c-tenue: #827e77; --c-borde: #e3dfd6;
+  --c-noche: rgb(20 20 20 / 0.04);
+  --v-bien: #3d7448; --v-medio: #8a6214; --v-mal: #a2412b;
+  --n0: #a3abb8; --n1: #7a8faf; --n2: #5b739a; --n3: #3e5783; --n4: #233d6c; --n5: #0a2354;
+  --n0-t: #141414; --n1-t: #141414; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+}
+[data-tema='oscuro'][data-paleta='clasica'],
+[data-tema='oscuro'] [data-paleta='clasica'] {
+  --c-marca: #a9bfdc;
+  --c-fondo: #0e0e0d; --c-superficie: #171716; --c-superficie-2: #131312;
+  --c-tinta: #eeeae2; --c-tinta-2: #c4bfb5; --c-tenue: #8d887f; --c-borde: #2a2926;
+  --c-noche: rgb(0 0 0 / 0.3);
+  --v-bien: #86c094; --v-medio: #d9b46c; --v-mal: #e48d76;
+  --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0e0e0d; --n3-t: #0e0e0d; --n4-t: #0e0e0d; --n5-t: #0e0e0d;
+}
+
+/* Blanco y negro: interfaz en blanco/negro puro; el único color es el de la nota. */
+[data-paleta='bn'] {
+  --c-marca: #000000;
+  --c-fondo: #ffffff; --c-superficie: #ffffff; --c-superficie-2: #f5f5f5;
+  --c-tinta: #000000; --c-tinta-2: #3a3a3a; --c-tenue: #737373; --c-borde: #e6e6e6;
+  --c-noche: rgb(0 0 0 / 0.045);
+  --v-bien: #2f7a43; --v-medio: #8a6214; --v-mal: #b23b22;
+  --n0: #a3abb8; --n1: #7a8faf; --n2: #5b739a; --n3: #3e5783; --n4: #233d6c; --n5: #0a2354;
+  --n0-t: #000000; --n1-t: #000000; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+}
+[data-tema='oscuro'][data-paleta='bn'],
+[data-tema='oscuro'] [data-paleta='bn'] {
+  --c-marca: #ffffff;
+  --c-fondo: #000000; --c-superficie: #0d0d0d; --c-superficie-2: #161616;
+  --c-tinta: #ffffff; --c-tinta-2: #cfcfcf; --c-tenue: #8c8c8c; --c-borde: #262626;
+  --c-noche: rgb(255 255 255 / 0.05);
+  --v-bien: #7fc48f; --v-medio: #dcb56a; --v-mal: #ec8d75;
+  --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #000000; --n3-t: #000000; --n4-t: #000000; --n5-t: #000000;
+}

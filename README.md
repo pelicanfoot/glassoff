@@ -4,7 +4,7 @@ Previsión de surf **personal** (no comercial) para la costa española: Galicia,
 
 La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y (fase 3) medir cuánto acierta contra boyas y sesiones reales.
 
-> Estado: **fase 1** (datos y lógica). Por ahora hay CLI; la web llega en la fase 2.
+> Estado: **fase 2** (interfaz web). La fase 1 (datos, lógica y CLI) está terminada.
 
 ## Requisitos
 
@@ -16,10 +16,46 @@ La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valor
 npm install
 ```
 
-## Uso
+## Web (fase 2)
 
 ```bash
-# Descarga la previsión de todos los spots (no hace nada si los datos tienen < 3 h; --forzar para obligar)
+npm run dev        # API (puerto 8787) + web con recarga en caliente → http://127.0.0.1:5173
+```
+
+```bash
+npm run build      # compila la web en dist/web
+npm run servidor   # API + web compilada en http://127.0.0.1:8787
+```
+
+- El servidor descarga la previsión sola si los datos tienen más de 3 h, y las boyas cada hora. Con `GLASSOFF_SIN_ACTUALIZAR=1` no descarga nada.
+- La web está pensada para el móvil:
+  - **Spots**: lista por región, favoritos y "lo mejor ahora".
+  - **Mapa**: a pantalla completa, con ficha al tocar un spot.
+  - **Favoritos**.
+  - **Ajustes**: tu rango de olas, tema claro u oscuro, colores.
+- Página de spot: el "ahora", pestañas de 7 días, gráfico del día, marea, modelos, boya más cercana y ficha.
+- El perfil y los favoritos se guardan en el navegador. El perfil viaja en cada petición y el servidor recalcula las notas con la misma lógica de `src/core`.
+
+### API
+
+| Ruta | Qué devuelve |
+|---|---|
+| `GET /api/estado` | última descarga y créditos |
+| `GET /api/spots` | lista de spots |
+| `GET /api/resumen?min=0.5&max=1.3` | nota de cada spot (ahora / hoy / mañana) con ese perfil |
+| `GET /api/spots/:id/prevision?min&max` | previsión completa de un spot |
+| `GET /api/boyas/:id` | último dato medido por una boya |
+
+### Boyas
+
+- Las 15 boyas de aguas profundas de Puertos del Estado se leen de **Copernicus Marine In Situ**: ficheros NetCDF-4 públicos, sin cuenta, con ~2 h de retraso, leídos con `h5wasm`.
+- Se guardan en SQLite (`observaciones_boya`). Servirán para medir el acierto en la fase 3.
+- Solo se aceptan datos con control de calidad bueno.
+
+## Uso de la CLI
+
+```bash
+# Descarga la previsión y las boyas (no hace nada si los datos tienen < 3 h; --forzar para obligar)
 npm run glassoff -- actualizar
 
 # Previsión de un spot (por id o parte del nombre). Si no hay datos recientes, los descarga.
@@ -125,8 +161,9 @@ npm run check      # tipos + tests
 
 ```
 src/core/     lógica pura y portable (valoración, consenso, confianza, marea, parseo, spots); servirá también para la web
-src/server/   Node: cliente HTTP, SQLite, job de actualización
+src/server/   Node: API (Hono), cliente HTTP, SQLite, job de actualización, boyas
 src/cli/      línea de comandos y mapa de revisión
+web/          interfaz (Vite + React + Tailwind + MapLibre)
 data/         spots.json, boyas.json, perfil
 test/         tests y respuestas reales de la API como fixtures
 ```
