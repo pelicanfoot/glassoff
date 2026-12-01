@@ -62,9 +62,9 @@ export function App() {
   const barra = useIndicador<HTMLElement>(pestana);
 
   return (
-    <div className="min-h-dvh overflow-x-clip pb-[calc(84px+env(safe-area-inset-bottom))] lg:pb-0">
-      <header className="sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between px-4">
+    <div className="min-h-dvh overflow-x-clip pb-[calc(84px+env(safe-area-inset-bottom))] pt-[var(--alto-cabecera)] lg:pb-0">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] pt-[env(safe-area-inset-top)] backdrop-blur-2xl backdrop-saturate-150">
+        <div className="mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
           <a href="#/" aria-label="Glassoff, inicio">
             <Logo />
           </a>
@@ -86,7 +86,7 @@ export function App() {
           <a
             href="#/ajustes"
             aria-label="Ajustes"
-            className={`vidrio pulsable grid h-10 w-10 place-items-center rounded-full lg:hidden ${activa === 'ajustes' ? 'vidrio-lente' : ''}`}
+            className={`vidrio pulsable grid h-9 w-9 place-items-center rounded-full lg:hidden ${activa === 'ajustes' ? 'vidrio-lente' : ''}`}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               {/* Rueda dentada clásica (Ajustes): contorno fino con 8 dientes y eje. */}

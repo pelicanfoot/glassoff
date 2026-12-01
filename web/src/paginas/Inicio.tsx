@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { REGIONES, type Region } from '@core/spots.ts';
 import { etiquetaNota } from '@core/valoracion/escala.ts';
 import type { MomentoWeb, ResumenSpotWeb } from '@core/web.ts';
 import { resumenTexto } from '@core/resumen-texto.ts';
 import { Confianza, Estrella, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
 import { TarjetaGrande } from '../componentes/TarjetaGrande.tsx';
+import { useSesion } from '../estado.ts';
 import { NOMBRE_REGION, hh, num, referenciaCorporal, textoRango } from '../formato.ts';
 
 export type Momento = 'proximas' | 'hoy' | 'manana';
@@ -127,8 +127,9 @@ function Parte({ spots, ambito, emitida }: { spots: ResumenSpotWeb[]; ambito: st
 }
 
 export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: ResumenSpotWeb[]; favoritos: Favs; ahora: number; emitida: string }) {
-  const [region, setRegion] = useState<Region | 'todas'>('todas');
-  const [verTodos, setVerTodos] = useState(false);
+  // Se conservan al ir a un spot y volver (la lista queda como la dejaste).
+  const [region, setRegion] = useSesion<Region | 'todas'>('region', 'todas');
+  const [verTodos, setVerTodos] = useSesion('verTodos', false);
   const enRegion = region === 'todas' ? resumen : resumen.filter((s) => s.region === region);
   const favs = enRegion.filter((s) => favoritos.esFavorito(s.id));
   const porNota = [...enRegion].sort((a, b) => (b.proximas?.nota ?? -1) - (a.proximas?.nota ?? -1));
@@ -142,7 +143,7 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
 
       <Parte spots={enRegion} ambito={region === 'todas' ? 'en la costa española' : AMBITO[region]} emitida={emitida} />
 
-      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Marca la estrella para fijar tus spots'}>
+      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Fija los tuyos con la estrella'}>
         <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {destacados.map((s) => (
             <div key={s.id} className="w-[91%] max-w-[420px] shrink-0 snap-center lg:w-auto lg:max-w-none">
@@ -191,9 +192,9 @@ export function Favoritos({ resumen, favoritos, ahora }: { resumen: ResumenSpotW
 function Seccion({ titulo, extra, children }: { titulo: string; extra?: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2.5 flex items-baseline justify-between">
-        <span className="text-[22px] font-bold tracking-[-0.03em]">{titulo}</span>
-        {extra && <span className="text-[12.5px] text-tenue">{extra}</span>}
+      <h2 className="mb-2.5 flex items-baseline justify-between gap-3">
+        <span className="whitespace-nowrap text-[22px] font-bold tracking-[-0.03em]">{titulo}</span>
+        {extra && <span className="truncate text-right text-[12.5px] text-tenue">{extra}</span>}
       </h2>
       {children}
     </section>

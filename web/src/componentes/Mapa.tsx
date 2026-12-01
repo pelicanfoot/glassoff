@@ -14,6 +14,8 @@ export interface PuntoMapa {
   lat: number;
   lon: number;
   nota: number | null;
+  /** Texto de la etiqueta del spot elegido (p. ej. "1,2–1,6 m"). */
+  etiqueta: string | null;
 }
 
 /** Encuadres: península + Baleares, y Canarias aparte (como en los mapas del tiempo). */
@@ -21,6 +23,18 @@ const VISTAS = {
   peninsula: [[-9.6, 35.9], [4.5, 44.0]] as [[number, number], [number, number]],
   canarias: [[-18.3, 27.5], [-13.2, 29.5]] as [[number, number], [number, number]],
 };
+
+/** Margen para encuadrar: arriba, los controles; abajo, el carrusel de tarjetas. */
+const MARGEN = { top: 100, bottom: 150, left: 24, right: 24 };
+
+const ESTILO = {
+  claro: 'https://tiles.openfreemap.org/styles/positron',
+  oscuro: 'https://tiles.openfreemap.org/styles/dark',
+};
+
+/** Ortofotos PNOA del IGN (CC BY 4.0): España a máxima resolución; alrededores, a escala baja. */
+const TESELAS_PNOA =
+  'https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}';
 
 /** Rótulos del mapa base en español cuando existan (name:es), si no el nombre local. */
 function rotularEnEspanol(m: maplibregl.Map) {
@@ -33,19 +47,37 @@ function rotularEnEspanol(m: maplibregl.Map) {
   }
 }
 
-const ESTILO = {
-  claro: 'https://tiles.openfreemap.org/styles/positron',
-  oscuro: 'https://tiles.openfreemap.org/styles/dark',
-};
+/** Mapa base más limpio: las carreteras solo aparecen al acercarse (de lejos son ruido). */
+function calmarMapaBase(m: maplibregl.Map) {
+  for (const capa of m.getStyle().layers ?? []) {
+    const fuente = (capa as { 'source-layer'?: string })['source-layer'];
+    if (fuente === 'transportation' || fuente === 'transportation_name') {
+      m.setLayerZoomRange(capa.id, Math.max(capa.minzoom ?? 0, 7.5), capa.maxzoom ?? 24);
+    }
+  }
+}
 
-function coloresEscala(): string[] {
-  const cs = getComputedStyle(document.documentElement);
-  return [0, 1, 2, 3, 4, 5].map((i) => cs.getPropertyValue(`--n${i}`).trim());
+/** Capa satélite (oculta o visible) por debajo de los rótulos del mapa base. */
+function ponerSatelite(m: maplibregl.Map, visible: boolean) {
+  if (!m.getSource('pnoa')) {
+    m.addSource('pnoa', {
+      type: 'raster',
+      tiles: [TESELAS_PNOA],
+      tileSize: 256,
+      maxzoom: 19,
+      bounds: [-20, 26, 6, 45.5],
+      attribution: 'Ortofotos <a href="https://pnoa.ign.es" target="_blank" rel="noopener">PNOA © IGN</a>',
+    });
+  }
+  if (!m.getLayer('pnoa')) {
+    const primerRotulo = m.getStyle().layers?.find((c) => c.type === 'symbol')?.id;
+    m.addLayer({ id: 'pnoa', type: 'raster', source: 'pnoa', paint: { 'raster-fade-duration': 250 } }, primerRotulo);
+  }
+  m.setLayoutProperty('pnoa', 'visibility', visible ? 'visible' : 'none');
 }
-function coloresTexto(): string[] {
-  const cs = getComputedStyle(document.documentElement);
-  return [0, 1, 2, 3, 4, 5].map((i) => cs.getPropertyValue(`--n${i}-t`).trim());
-}
+
+const variable = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const coloresEscala = () => [0, 1, 2, 3, 4, 5].map((i) => variable(`--n${i}`));
 
 function geojson(puntos: PuntoMapa[]) {
   return {
@@ -56,7 +88,6 @@ function geojson(puntos: PuntoMapa[]) {
         id: p.id,
         nombre: p.nombre,
         paso: p.nota === null ? -1 : nivelDeNota(p.nota).valor,
-        texto: p.nota === null ? '' : num(p.nota),
         orden: p.nota ?? -1,
       },
       geometry: { type: 'Point' as const, coordinates: [p.lon, p.lat] },
@@ -64,16 +95,32 @@ function geojson(puntos: PuntoMapa[]) {
   };
 }
 
+type Coordenadas = [number, number];
+const coordenadas = (f: { geometry: unknown }) => (f.geometry as { coordinates: Coordenadas }).coordinates;
+
+/**
+ * Mapa de spots: un punto fino por spot, del color de su nota (los mejores, encima). El spot
+ * elegido se destaca y lleva una etiqueta con su altura.
+ */
 export function Mapa({
   puntos,
   tema,
+  satelite = false,
+  seleccion,
   onElegir,
+  onVisibles,
   className = '',
+  children,
 }: {
   puntos: PuntoMapa[];
   tema: 'claro' | 'oscuro';
+  satelite?: boolean;
+  seleccion: string | null;
   onElegir: (id: string) => void;
+  /** Spots dentro del encuadre, al cargar y tras cada movimiento del usuario. */
+  onVisibles: (ids: string[]) => void;
   className?: string;
+  children?: React.ReactNode;
 }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<maplibregl.Map | null>(null);
@@ -81,60 +128,93 @@ export function Mapa({
   puntosRef.current = puntos;
   const elegirRef = useRef(onElegir);
   elegirRef.current = onElegir;
+  const visiblesRef = useRef(onVisibles);
+  visiblesRef.current = onVisibles;
+  const sateliteRef = useRef(satelite);
+  sateliteRef.current = satelite;
+  const seleccionRef = useRef(seleccion);
+  seleccionRef.current = seleccion;
+  /** Movimientos que hace la app (seguir al carrusel): no recalculan la lista de tarjetas. */
+  const movimientoPropio = useRef(false);
+  const marcador = useRef<maplibregl.Marker | null>(null);
 
-  // Capas de spots: se (re)crean tras cada carga de estilo.
+  const avisarVisibles = (m: maplibregl.Map) => {
+    const b = m.getBounds();
+    visiblesRef.current(puntosRef.current.filter((p) => b.contains([p.lon, p.lat])).map((p) => p.id));
+  };
+
+  /** Etiqueta (marcador HTML con la altura) y punto destacado del spot elegido. */
+  const marcarElegido = (m: maplibregl.Map) => {
+    const p = puntosRef.current.find((x) => x.id === seleccionRef.current);
+    (m.getSource('elegido') as maplibregl.GeoJSONSource | undefined)?.setData(geojson(p ? [p] : []));
+    marcador.current?.remove();
+    marcador.current = null;
+    if (!p) return;
+    // MapLibre coloca el marcador con transform: la animación va en la pastilla interior.
+    const el = document.createElement('div');
+    const pastilla = document.createElement('span');
+    pastilla.className = 'etiqueta-mapa';
+    const paso = p.nota === null ? null : nivelDeNota(p.nota).valor;
+    pastilla.style.background = paso === null ? 'var(--c-superficie)' : `var(--n${paso})`;
+    pastilla.style.color = paso === null ? 'var(--c-tinta)' : `var(--n${paso}-t)`;
+    pastilla.textContent = p.etiqueta ?? (p.nota === null ? 'Sin dato' : num(p.nota));
+    el.appendChild(pastilla);
+    el.style.pointerEvents = 'none';
+    marcador.current = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -13] }).setLngLat([p.lon, p.lat]).addTo(m);
+  };
+
+  // Capas de spots: se (re)crean tras cada carga de estilo (cambio de tema).
   const pintarCapas = (m: maplibregl.Map) => {
-    const fondo = coloresEscala();
-    const texto = coloresTexto();
-    const porPaso = (cs: string[], sinDato: string) =>
-      ['match', ['get', 'paso'], 0, cs[0]!, 1, cs[1]!, 2, cs[2]!, 3, cs[3]!, 4, cs[4]!, 5, cs[5]!, sinDato] as maplibregl.ExpressionSpecification;
-    const superficie = getComputedStyle(document.documentElement).getPropertyValue('--c-superficie').trim();
+    const c = coloresEscala();
+    const sinDato = variable('--c-tenue');
+    const superficie = variable('--c-superficie');
+    const tinta = variable('--c-tinta');
+    const porPaso = ['match', ['get', 'paso'], 0, c[0]!, 1, c[1]!, 2, c[2]!, 3, c[3]!, 4, c[4]!, 5, c[5]!, sinDato] as maplibregl.ExpressionSpecification;
     m.addSource('spots', { type: 'geojson', data: geojson(puntosRef.current) });
+    m.addSource('elegido', { type: 'geojson', data: geojson([]) });
+
     m.addLayer({
-      id: 'spots-circulo',
+      id: 'spots-punto',
       type: 'circle',
       source: 'spots',
+      // Los mejores, encima.
       layout: { 'circle-sort-key': ['get', 'orden'] },
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 5, 7, 11, 10, 14],
-        'circle-color': porPaso(fondo, '#888'),
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 4.5, 7, 6.5, 10, 8.5],
+        'circle-color': porPaso,
         'circle-stroke-color': superficie,
         'circle-stroke-width': 1.5,
       },
     });
     m.addLayer({
-      id: 'spots-nota',
-      type: 'symbol',
-      source: 'spots',
-      minzoom: 6.3,
-      layout: {
-        'text-field': ['get', 'texto'],
-        'text-size': 11,
-        'text-font': ['Noto Sans Bold'],
-        'text-allow-overlap': true,
-        'symbol-sort-key': ['get', 'orden'],
-      },
-      paint: { 'text-color': porPaso(texto, '#fff') },
-    });
-    m.addLayer({
       id: 'spots-nombre',
       type: 'symbol',
       source: 'spots',
-      minzoom: 8.5,
+      minzoom: 9,
       layout: {
         'text-field': ['get', 'nombre'],
         'text-size': 12,
         'text-font': ['Noto Sans Regular'],
-        'text-offset': [0, 1.5],
+        'text-offset': [0, 1.2],
         'text-anchor': 'top',
         'text-optional': true,
+        'symbol-sort-key': ['-', 0, ['get', 'orden']],
       },
+      paint: { 'text-color': tinta, 'text-halo-color': superficie, 'text-halo-width': 1.5 },
+    });
+    // Spot elegido: más grande y con aro, encima de todo.
+    m.addLayer({
+      id: 'spots-elegido',
+      type: 'circle',
+      source: 'elegido',
       paint: {
-        'text-color': getComputedStyle(document.documentElement).getPropertyValue('--c-tinta').trim(),
-        'text-halo-color': superficie,
-        'text-halo-width': 1.5,
+        'circle-radius': 9.5,
+        'circle-color': porPaso,
+        'circle-stroke-color': superficie,
+        'circle-stroke-width': 3,
       },
     });
+    marcarElegido(m);
   };
 
   useEffect(() => {
@@ -143,40 +223,74 @@ export function Mapa({
       container: contenedor.current,
       style: ESTILO[tema],
       bounds: VISTAS.peninsula,
-      fitBoundsOptions: { padding: 16 },
+      fitBoundsOptions: { padding: MARGEN },
       attributionControl: { compact: true },
       dragRotate: false,
       pitchWithRotate: false,
     });
     m.touchZoomRotate.disableRotation();
-    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    // En el móvil se hace zoom con los dedos (como en Mapas); los botones, solo con ratón.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    }
     m.on('style.load', () => {
       rotularEnEspanol(m);
+      calmarMapaBase(m);
+      ponerSatelite(m, sateliteRef.current);
       pintarCapas(m);
     });
+    // Créditos plegados (solo la "i"; se despliegan al tocarla). MapLibre los abre al cargar.
+    const plegarCreditos = () => m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    m.once('load', () => {
+      plegarCreditos();
+      avisarVisibles(m);
+    });
+    m.on('resize', plegarCreditos);
+    m.on('moveend', () => {
+      if (movimientoPropio.current) {
+        movimientoPropio.current = false;
+        return;
+      }
+      avisarVisibles(m);
+    });
+
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
-    m.on('mouseenter', 'spots-circulo', (e) => {
+    m.on('mouseenter', 'spots-punto', (e) => {
       m.getCanvas().style.cursor = 'pointer';
       const f = e.features?.[0];
-      if (!f) return;
-      const p = f.properties as { nombre: string; texto: string };
-      popup
-        .setLngLat((f.geometry as { coordinates: [number, number] }).coordinates)
-        .setHTML(`<strong>${p.nombre.replace(/</g, '&lt;')}</strong>${p.texto ? ` · ${p.texto}` : ''}`)
-        .addTo(m);
+      if (f) popup.setLngLat(coordenadas(f)).setText((f.properties as { nombre: string }).nombre).addTo(m);
     });
-    m.on('mouseleave', 'spots-circulo', () => {
+    m.on('mouseleave', 'spots-punto', () => {
       m.getCanvas().style.cursor = '';
       popup.remove();
     });
-    m.on('click', 'spots-circulo', (e) => {
-      const id = e.features?.[0]?.properties?.id as string | undefined;
+
+    // Toque generoso: el spot más cercano en un radio de 24 px.
+    m.on('click', (e) => {
+      const r = 24;
+      const { x, y } = e.point;
+      const cerca = m.queryRenderedFeatures(
+        [
+          [x - r, y - r],
+          [x + r, y + r],
+        ],
+        { layers: ['spots-elegido', 'spots-punto'] },
+      );
+      let mejor: { f: maplibregl.MapGeoJSONFeature; d: number } | null = null;
+      for (const f of cerca) {
+        const p = m.project(coordenadas(f));
+        const d = Math.hypot(p.x - x, p.y - y);
+        if (!mejor || d < mejor.d) mejor = { f, d };
+      }
+      const id = (mejor?.f.properties as { id?: string } | undefined)?.id;
       if (id) elegirRef.current(id);
     });
+
     mapa.current = m;
     if (import.meta.env.DEV) (window as unknown as { __mapa: maplibregl.Map }).__mapa = m;
     m.on('error', (e) => console.warn('[mapa]', e.error?.message ?? e));
     return () => {
+      marcador.current?.remove();
       m.remove();
       mapa.current = null;
     };
@@ -193,22 +307,51 @@ export function Mapa({
     m.setStyle(ESTILO[tema]);
   }, [tema]);
 
-  // Cambio de datos (ahora / próximas / mañana).
+  // Vista satélite encendida o apagada.
   useEffect(() => {
-    const s = mapa.current?.getSource('spots') as maplibregl.GeoJSONSource | undefined;
-    s?.setData(geojson(puntos));
+    const m = mapa.current;
+    if (m?.getLayer('pnoa')) m.setLayoutProperty('pnoa', 'visibility', satelite ? 'visible' : 'none');
+  }, [satelite]);
+
+  // Cambio de datos (ahora / hoy / mañana).
+  useEffect(() => {
+    const m = mapa.current;
+    (m?.getSource('spots') as maplibregl.GeoJSONSource | undefined)?.setData(geojson(puntos));
+    if (m?.getSource('elegido')) marcarElegido(m);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puntos]);
 
-  const ir = (v: keyof typeof VISTAS) => mapa.current?.fitBounds(VISTAS[v], { padding: 16, duration: 700 });
+  // Spot elegido: se marca y, si queda fuera de la zona útil (tapado por el carrusel o fuera de
+  // la pantalla), el mapa lo trae suavemente.
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !m.getSource('elegido')) return;
+    marcarElegido(m);
+    const p = puntosRef.current.find((x) => x.id === seleccion);
+    if (!p) return;
+    const q = m.project([p.lon, p.lat]);
+    const { clientWidth: w, clientHeight: h } = m.getContainer();
+    // Holgura lateral para que la etiqueta (centrada sobre el punto) no quede cortada.
+    const lado = 64;
+    const dentro = q.x > lado && q.x < w - lado && q.y > MARGEN.top && q.y < h - MARGEN.bottom;
+    if (!dentro) {
+      movimientoPropio.current = true;
+      m.easeTo({ center: [p.lon, p.lat], padding: MARGEN, duration: 650 });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seleccion]);
+
+  const ir = (v: keyof typeof VISTAS) => mapa.current?.fitBounds(VISTAS[v], { padding: MARGEN, duration: 800 });
   return (
-    <div className={`relative ${className}`}>
+    <div className={`mapa-carrusel relative ${className}`}>
       <div ref={contenedor} className="h-full w-full" role="region" aria-label="Mapa de spots coloreados por nota" />
-      <div className="absolute bottom-8 left-2 z-10 flex gap-1">
+      {children}
+      <div className="absolute left-3 top-[60px] z-10 flex gap-1.5">
         {(['peninsula', 'canarias'] as const).map((v) => (
           <button
             key={v}
             onClick={() => ir(v)}
-            className="vidrio pulsable rounded-full px-3 py-1.5 text-[12px] font-semibold text-tinta"
+            className="vidrio vidrio-fuerte pulsable h-8 rounded-full px-3 text-[12px] font-semibold text-tinta-2"
           >
             {v === 'peninsula' ? 'Península y Baleares' : 'Canarias'}
           </button>

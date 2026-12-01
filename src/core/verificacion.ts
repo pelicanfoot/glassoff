@@ -224,7 +224,7 @@ export function conclusiones(ms: Metrica[], nombre: (modelo: string) => string):
       if (m.sesgoRelativo !== null && Math.abs(m.sesgoRelativo) >= 0.1) {
         out.push({
           region,
-          texto: `${inicio(m.modelo)} ${m.sesgoRelativo > 0 ? 'sobrestima' : 'subestima'} la altura un ${Math.round(Math.abs(m.sesgoRelativo) * 100)} %.`,
+          texto: `${inicio(m.modelo)} ${m.sesgoRelativo > 0 ? 'sobrestima' : 'subestima'} la altura un ${Math.round(Math.abs(m.sesgoRelativo) * 100)}\u00a0%.`, // espacio fijo: «11 %» no se parte
         });
       }
     }

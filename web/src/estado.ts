@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom';
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { NIVEL_POR_DEFECTO, nivelMasCercano, type IdNivel } from '@core/niveles.ts';
 
 /** Estado persistente en localStorage (favoritos, perfil, tema). */
@@ -72,18 +72,56 @@ function leerRuta(): Ruta {
   return { pagina: 'spots' };
 }
 
+/** Clave de una pantalla (cada spot es una pantalla distinta). */
+export const claveRuta = (r: Ruta) => (r.pagina === 'spot' ? `spot:${r.id}` : r.pagina);
+
+/** Dónde se quedó cada pantalla al salir de ella (solo durante la sesión). */
+const posiciones = new Map<string, number>();
+
+/**
+ * Ruta actual. Al cambiar de pantalla, cada sección vuelve a donde la dejaste (al volver de un
+ * spot a la lista, o al cambiar de pestaña); una pantalla que no habías visitado empieza arriba.
+ */
 export function useRuta(): Ruta {
   const [ruta, setRuta] = useState(leerRuta);
+  const actual = useRef(ruta);
   useEffect(() => {
     const f = () => {
-      // Se pinta la pantalla nueva y después se sube arriba: sin ver la anterior saltar al inicio.
-      flushSync(() => setRuta(leerRuta()));
-      window.scrollTo(0, 0);
+      posiciones.set(claveRuta(actual.current), window.scrollY);
+      const nueva = leerRuta();
+      actual.current = nueva;
+      // Se pinta la pantalla nueva y después se coloca: sin ver la anterior dar un salto.
+      flushSync(() => setRuta(nueva));
+      window.scrollTo(0, posiciones.get(claveRuta(nueva)) ?? 0);
     };
     window.addEventListener('hashchange', f);
     return () => window.removeEventListener('hashchange', f);
   }, []);
   return ruta;
+}
+
+/** Estado que dura lo que la sesión (p. ej. la región elegida en la lista al volver de un spot). */
+export function useSesion<T>(clave: string, inicial: T): [T, (v: T) => void] {
+  const [valor, setValor] = useState<T>(() => {
+    try {
+      const v = sessionStorage.getItem(`glassoff:${clave}`);
+      return v === null ? inicial : (JSON.parse(v) as T);
+    } catch {
+      return inicial;
+    }
+  });
+  const guardar = useCallback(
+    (v: T) => {
+      setValor(v);
+      try {
+        sessionStorage.setItem(`glassoff:${clave}`, JSON.stringify(v));
+      } catch {
+        /* sin almacenamiento: solo en memoria */
+      }
+    },
+    [clave],
+  );
+  return [valor, guardar];
 }
 
 

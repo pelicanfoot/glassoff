@@ -58,7 +58,16 @@
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
+:root {
+  /* Cabecera fija: barra de 48 px más la zona de la barra de estado (iPhone a pantalla completa). */
+  --alto-barra: 48px;
+  --alto-cabecera: calc(var(--alto-barra) + env(safe-area-inset-top));
+}
+
 html {
+  /* Sin rebote al tirar más allá del principio o del final: la cabecera y el fondo no se
+     despegan (en iOS el rebote dejaba ver una franja sobre la cabecera). */
+  overscroll-behavior-y: none;
   font-family: var(--font-sans);
   color: var(--c-tinta);
   -webkit-font-smoothing: antialiased;
@@ -68,6 +77,29 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+/* Tiras deslizables sin barra visible (carrusel del mapa). */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
+
+/* Etiqueta del spot elegido en el mapa: pastilla con la altura, del color de la nota. */
+.etiqueta-mapa {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font: 700 13px/1 var(--font-sans);
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  animation: subir 380ms var(--muelle) backwards;
+  pointer-events: none;
 }
 
 /* Barra de desplazamiento horizontal discreta en las tiras. */
@@ -76,20 +108,45 @@ body {
   scrollbar-color: var(--c-borde) transparent;
 }
 
-.maplibregl-ctrl-attrib {
-  font-size: 10px;
-}
-html[data-tema='oscuro'] .maplibregl-ctrl.maplibregl-ctrl-attrib,
-html[data-tema='oscuro'] .maplibregl-ctrl-group {
-  background: rgb(28 29 33 / 0.85);
+/* Controles de MapLibre con el mismo cristal que el resto de la app (claro y oscuro). */
+html .maplibregl-ctrl.maplibregl-ctrl-attrib,
+html .maplibregl-ctrl.maplibregl-ctrl-group {
+  background: var(--vidrio-fondo-fuerte);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
   color: var(--c-tenue);
+  font-size: 10px;
+  box-shadow: inset 0 0 0 1px var(--vidrio-borde), 0 4px 14px -6px rgb(0 0 0 / 0.35);
 }
-[data-tema='oscuro'] .maplibregl-ctrl-attrib a {
+/* Esquinas inferiores de los mapas: por encima del carrusel (mapa de spots) o de la barra de
+   inicio del iPhone (mapa satélite a pantalla completa). */
+.mapa-carrusel .maplibregl-ctrl-bottom-right,
+.mapa-carrusel .maplibregl-ctrl-bottom-left {
+  bottom: 108px;
+}
+.mapa-completo .maplibregl-ctrl-bottom-right {
+  bottom: env(safe-area-inset-bottom);
+}
+html .maplibregl-ctrl.maplibregl-ctrl-group {
+  border-radius: 14px;
+  overflow: hidden;
+}
+html .maplibregl-ctrl-group button + button {
+  border-top-color: var(--vidrio-borde);
+}
+html .maplibregl-ctrl-attrib a {
   color: var(--c-tinta-2);
 }
 [data-tema='oscuro'] .maplibregl-ctrl-group button span,
 [data-tema='oscuro'] .maplibregl-ctrl-attrib-button {
   filter: invert(1);
+}
+.maplibregl-popup-content {
+  border-radius: 12px;
+  font: 500 12.5px/1.3 var(--font-sans);
+  color: var(--c-tinta);
+  background: var(--c-superficie);
+  box-shadow: var(--vidrio-sombra);
 }
 
 /* Series categóricas para gráficos de comparación de modelos (paleta validada: CVD y contraste;
@@ -254,6 +311,9 @@ label,
 @keyframes subir {
   from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.96); }
 }
+@keyframes abrir-mapa {
+  from { opacity: 0; transform: scale(0.97); }
+}
 @keyframes latido {
   45% { transform: scale(1.3); }
 }
@@ -266,6 +326,7 @@ label,
 .bajar { animation: bajar 420ms var(--suave) backwards; }
 .subir { animation: subir 460ms var(--muelle) backwards; }
 .latido { animation: latido 420ms var(--muelle); }
+.abrir-mapa { animation: abrir-mapa 360ms var(--suave) backwards; }
 
 /* Quien pide menos movimiento en el sistema, lo tiene: sin desplazamientos ni rebotes. */
 @media (prefers-reduced-motion: reduce) {

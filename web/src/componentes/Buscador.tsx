@@ -19,33 +19,40 @@ export function Buscador({ spots, onCerrar }: { spots: ResumenSpotWeb[]; onCerra
   return (
     <div className="aparecer fixed inset-0 z-50 flex flex-col bg-[color:var(--vidrio-fondo-fuerte)] backdrop-blur-3xl backdrop-saturate-150" role="dialog" aria-modal="true" aria-label="Buscar spot">
       <div className="bajar flex items-center gap-2 px-3 pb-2 pt-[calc(10px+env(safe-area-inset-top))]">
-        <div className="vidrio flex h-12 flex-1 items-center gap-2 rounded-full px-4">
+        <form
+          role="search"
+          action="#"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (res[0]) ir(res[0].id);
+          }}
+          className="vidrio flex h-12 flex-1 items-center gap-2 rounded-full px-4"
+        >
           <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-tenue" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" />
             <path d="m20 20-4.2-4.2" />
           </svg>
-          {/* Sin foco automático (el teclado sale al tocar). type="search", autocomplete="off" y un
-              texto sin palabras como "región" o "pueblo" evitan que iOS ofrezca autorrellenar
-              contactos o direcciones. */}
+          {/* El teclado sale al abrir (autoFocus, dentro del toque en la lupa). Para que iOS no
+              ofrezca autorrellenar contactos: campo de búsqueda (type, role, name e id "search") y
+              ningún texto que suene a formulario de dirección ("localidad", "región"…). */}
           <input
+            id="search"
+            name="search"
             type="search"
-            name="buscar-spot"
+            autoFocus
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="none"
             spellCheck={false}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') onCerrar();
-              if (e.key === 'Enter' && res[0]) ir(res[0].id);
-            }}
+            onKeyDown={(e) => e.key === 'Escape' && onCerrar()}
             placeholder="Busca un spot o una playa"
-            aria-label="Buscar spot, localidad o zona"
+            aria-label="Buscar"
             className="h-full min-w-0 flex-1 appearance-none bg-transparent text-[16px] outline-none [&::-webkit-search-cancel-button]:appearance-none"
             enterKeyHint="search"
           />
-        </div>
+        </form>
         <button onClick={onCerrar} className="h-12 px-2 text-[15px] font-medium text-tinta-2">Cancelar</button>
       </div>
       <ul className="flex-1 overflow-y-auto px-3 pb-6">

@@ -87,7 +87,7 @@ const PUNTOS_CONFIANZA: Record<NivelConfianza, number> = { alta: 3, media: 2, ba
 export function Confianza({ nivel, motivo, conTexto = true }: { nivel: NivelConfianza; motivo?: string; conTexto?: boolean }) {
   const n = PUNTOS_CONFIANZA[nivel];
   return (
-    <span className="inline-flex items-center gap-1.5" title={motivo}>
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap" title={motivo}>
       <span className="inline-flex gap-0.5" aria-hidden="true">
         {[1, 2, 3].map((i) => (
           <span key={i} className={`h-1.5 w-3 rounded-full ${i <= n ? (nivel === 'baja' ? 'bg-medio' : 'bg-tinta-2') : 'bg-borde'}`} />

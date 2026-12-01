@@ -77,3 +77,15 @@ export function textoRango(min: number, max: number): string {
   const [, b] = rangoAltura(max);
   return a === b ? num(a) : `${num(a)}–${num(b)}`;
 }
+
+/**
+ * Enlace "Cómo llegar": Apple Maps en iPhone, iPad y Mac (abre la app con la ruta en coche);
+ * Google Maps en el resto.
+ */
+export function urlComoLlegar(lat: number, lon: number, nombre: string): string {
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  const destino = `${lat.toFixed(5)},${lon.toFixed(5)}`;
+  return apple
+    ? `https://maps.apple.com/?daddr=${destino}&dirflg=d&q=${encodeURIComponent(nombre)}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${destino}&travelmode=driving`;
+}

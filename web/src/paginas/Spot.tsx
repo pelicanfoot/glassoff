@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import type { DiaWeb, HoraWeb, PrevisionSpotWeb } from '@core/web.ts';
 import type { NombreFactor } from '@core/valoracion/valoracion.ts';
 import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
@@ -6,11 +6,14 @@ import { BandaModelos } from '../componentes/BandaModelos.tsx';
 import { Brujula } from '../componentes/Brujula.tsx';
 import { ChipNota, Confianza, Estrella, Flecha, Lente, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
 import { useIndicador, vibrar } from '../movimiento.ts';
+
+// Mapa satélite a pantalla completa: MapLibre se descarga solo al abrirlo.
+const MapaSpot = lazy(() => import('../componentes/MapaSpot.tsx'));
 import { GraficoDia } from '../componentes/GraficoDia.tsx';
 import { useBoya } from '../api.ts';
 import { CurvaMarea } from '../componentes/Marea.tsx';
 import { FotoAerea } from '../componentes/FotoAerea.tsx';
-import { NOMBRE_REGION, cardinal, diaCorto, diaLargo, hh, horaLocal, nombreModelo, num, referenciaCorporal, textoRango } from '../formato.ts';
+import { NOMBRE_REGION, cardinal, diaCorto, diaLargo, hh, horaLocal, nombreModelo, num, referenciaCorporal, textoRango, urlComoLlegar } from '../formato.ts';
 
 const NOMBRE_FACTOR: Record<NombreFactor, string> = {
   direccion: 'Dirección del swell',
@@ -38,6 +41,8 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
   const dia = dias.find((d) => d.fecha === fecha);
   const pestanas = useIndicador<HTMLDivElement>(dias.findIndex((d) => d.fecha === fecha));
   const [sel, setSel] = useState<string | null>(null);
+  const [mapaAbierto, setMapaAbierto] = useState(false);
+  const cerrarMapa = useCallback(() => setMapaAbierto(false), []);
   const hSel = horasDia.find((h) => h.tiempo === sel) ?? horasDia.find((h) => h.tiempo === dia?.mejor?.tiempo) ?? horasDia[0];
   const escalaMax = Math.max(1.5, Math.ceil(Math.max(...horas.map((h) => h.alturaRompiente)) * 2) / 2);
   const inicioDia = Date.parse(`${fecha}T00:00:00Z`) - 2 * 3600_000;
@@ -46,8 +51,24 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
     <div className="mx-auto max-w-3xl pb-6">
       {/* Cabecera del spot: foto aérea */}
       <div className="px-4 pt-3">
-        <div className="overflow-hidden rounded-3xl ring-1 ring-borde">
+        <div className="pulsable overflow-hidden rounded-3xl ring-1 ring-borde [--pulsar:0.985]">
           <FotoAerea lat={spot.playa.lat} lon={spot.playa.lon} alto={210}>
+            {/* Toda la foto abre el mapa satélite (los botones de encima tienen prioridad). */}
+            <button
+              type="button"
+              onClick={() => {
+                vibrar();
+                setMapaAbierto(true);
+              }}
+              aria-label="Abrir el mapa satélite del spot"
+              className="absolute inset-0 cursor-zoom-in"
+            />
+            <span className="vidrio-foto pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-semibold">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+              </svg>
+              Mapa
+            </span>
             <a href="#/" className="vidrio-foto pulsable absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full" aria-label="Volver">
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </a>
@@ -56,8 +77,23 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
             </span>
           </FotoAerea>
         </div>
-        <h1 className="mt-3 truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
-        <p className="truncate text-[13.5px] text-tenue">{spot.localidad} · {NOMBRE_REGION[spot.region]}</p>
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
+            <p className="truncate text-[13.5px] text-tenue">{spot.localidad} · {NOMBRE_REGION[spot.region]}</p>
+          </div>
+          <a
+            href={urlComoLlegar(spot.playa.lat, spot.playa.lon, spot.nombre)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="vidrio vidrio-fuerte pulsable inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full pl-3 pr-3.5 text-[13.5px] font-semibold"
+          >
+            <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden="true">
+              <path d="M20.2 3.8a.9.9 0 0 0-1-.2L3.9 10.3a.9.9 0 0 0 .1 1.7l6.3 1.7 1.7 6.3a.9.9 0 0 0 1.7.1l6.7-15.3a.9.9 0 0 0-.2-1z" />
+            </svg>
+            Cómo llegar
+          </a>
+        </div>
       </div>
 
       {/* Ahora */}
@@ -70,14 +106,12 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
             </span>
           </div>
           <div className="px-4 pb-4 pt-3">
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <div className="whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.04em] tabular-nums">
-                  {textoRango(actual.alturaRompiente, actual.alturaRompiente)}
-                  <span className="ml-1 text-[24px] font-semibold">m</span>
-                </div>
-                <div className="mt-1 text-[15px] font-medium text-tinta-2">{referenciaCorporal(actual.alturaRompiente)}</div>
-              </div>
+            <div className="whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.04em] tabular-nums">
+              {textoRango(actual.alturaRompiente, actual.alturaRompiente)}
+              <span className="ml-1 text-[24px] font-semibold">m</span>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between gap-3">
+              <span className="truncate text-[15px] font-medium text-tinta-2">{referenciaCorporal(actual.alturaRompiente)}</span>
               <Confianza nivel={actual.confianza.nivel} />
             </div>
             <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3">
@@ -114,7 +148,7 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
       </section>
 
       {/* Pestañas de días */}
-      <nav className="sticky top-[calc(52px+env(safe-area-inset-top))] z-20 mt-5 border-y border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150" aria-label="Días">
+      <nav className="sticky top-[var(--alto-cabecera)] z-20 mt-5 border-y border-[color:var(--vidrio-borde)] bg-[color:var(--vidrio-fondo)] backdrop-blur-2xl backdrop-saturate-150" aria-label="Días">
         <div ref={pestanas.caja} className="desliza relative flex gap-1 overflow-x-auto overscroll-x-contain px-3 py-2">
           <Lente estilo={pestanas.estilo} animar={pestanas.animar} className="rounded-2xl" />
           {dias.map((d) => (
@@ -212,13 +246,18 @@ export function Spot({ prev, ahora, favorito, onFavorito }: { prev: PrevisionSpo
           </Tarjeta>
         </div>
 
-        <div className="space-y-1 text-[12px] text-tenue">
-          {prev.avisos.map((a) => (
-            <p key={a}>⚠ {a}</p>
-          ))}
-          <p>Previsión emitida el {diaLargo(prev.emitida.slice(0, 10))} a las {horaLocal(prev.emitida, spot.zonaHoraria)}.</p>
-        </div>
+        {/* Los avisos técnicos (p. ej. distancia a la celda del modelo) son diagnóstico: se ven
+            en la CLI (glassoff prevision), no en la app. */}
+        <p className="pt-1 text-center text-[12px] text-tenue">
+          Previsión emitida el {diaLargo(prev.emitida.slice(0, 10))} a las {horaLocal(prev.emitida, spot.zonaHoraria)}
+        </p>
       </section>
+
+      {mapaAbierto && (
+        <Suspense fallback={<div className="fixed inset-0 z-[60] bg-[#14181b]" />}>
+          <MapaSpot nombre={spot.nombre} lat={spot.playa.lat} lon={spot.playa.lon} onCerrar={cerrarMapa} />
+        </Suspense>
+      )}
     </div>
   );
 }

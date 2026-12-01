@@ -85,6 +85,6 @@ describe('métricas', () => {
     const c = conclusiones(ms, (id) => ({ meteofrance_wave: 'MFWAM', ncep_gfswave016: 'GFS-Wave', consenso: 'Consenso' })[id] ?? id);
     const textos = c.filter((x) => x.region === 'galicia').map((x) => x.texto);
     expect(textos.some((t) => t.startsWith('MFWAM es el que mejor') || t.startsWith('Consenso es el que mejor'))).toBe(true);
-    expect(textos).toContain('MFWAM sobrestima la altura un 14 %.');
+    expect(textos).toContain('MFWAM sobrestima la altura un 14\u00a0%.');
   });
 });
