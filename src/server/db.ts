@@ -1,6 +1,6 @@
 /**
  * Persistencia en SQLite (módulo integrado `node:sqlite`, sin dependencias nativas).
- * SQL sencillo y portable para migrar a Cloudflare D1 en la fase 4.
+ * SQL sencillo y portable.
  *
  * Modelo de datos
  * · ejecuciones — cada descarga (job de actualización).
@@ -8,8 +8,8 @@
  *                 Guarda la fecha de emisión (la de la ejecución): imprescindible para verificar en la fase 3.
  * · incidencias — puntos sin datos, desplazamientos del punto de consulta, valores descartados...
  *
- * Política de retención (podar): se guardan todas las ejecuciones de las últimas 48 h y,
- * de las anteriores, la primera ejecución correcta de cada día UTC (para la verificación).
+ * Política de retención (podar): ejecuciones de las últimas 48 h (y siempre la última correcta)
+ * y verificación de los últimos 90 días. La verificación usa sus propias tablas, no las series.
  */
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -18,7 +18,6 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Fuente } from '../core/openmeteo/modelos.ts';
 import type { Serie } from '../core/openmeteo/parse.ts';
 import type { DatosSpot } from '../core/prevision.ts';
-import type { NuevaSesion, Sesion } from '../core/sesiones.ts';
 import type { ParVerificacion } from '../core/verificacion.ts';
 import type { FilaObservacion } from './boyas.ts';
 import type { FilaPrevisionBoya } from './verificacion.ts';
@@ -75,17 +74,6 @@ CREATE TABLE IF NOT EXISTS prevision_boya (
   PRIMARY KEY (boya_id, modelo, dia_previo, valido)
 );
 CREATE INDEX IF NOT EXISTS prevision_boya_valido ON prevision_boya (valido);
-CREATE TABLE IF NOT EXISTS sesiones (
-  id           INTEGER PRIMARY KEY AUTOINCREMENT,
-  spot_id      TEXT NOT NULL,
-  inicio       TEXT NOT NULL,
-  duracion_min INTEGER NOT NULL,
-  nota_real    REAL NOT NULL,
-  tamano       TEXT NOT NULL,
-  viento       TEXT,
-  comentario   TEXT NOT NULL DEFAULT '',
-  creada       TEXT NOT NULL
-);
 CREATE TABLE IF NOT EXISTS meta (
   clave TEXT PRIMARY KEY,
   valor TEXT NOT NULL
@@ -311,47 +299,6 @@ export class BaseDeDatos {
     return f;
   }
 
-  crearSesion(n: NuevaSesion, ahora: Date): Sesion {
-    const creada = ahora.toISOString();
-    const inicio = new Date(n.inicio).toISOString();
-    const r = this.db
-      .prepare(`INSERT INTO sesiones (spot_id, inicio, duracion_min, nota_real, tamano, viento, comentario, creada) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(n.spotId, inicio, n.duracionMin, n.notaReal, n.tamano, n.viento, n.comentario, creada);
-    return { ...n, inicio, id: Number(r.lastInsertRowid), creada };
-  }
-
-  sesiones(): Sesion[] {
-    const filas = this.db.prepare('SELECT * FROM sesiones ORDER BY inicio DESC').all() as Array<Record<string, string | number | null>>;
-    return filas.map((f) => ({
-      id: Number(f['id']),
-      spotId: String(f['spot_id']),
-      inicio: String(f['inicio']),
-      duracionMin: Number(f['duracion_min']),
-      notaReal: Number(f['nota_real']),
-      tamano: String(f['tamano']),
-      viento: (f['viento'] as Sesion['viento']) ?? null,
-      comentario: String(f['comentario'] ?? ''),
-      creada: String(f['creada']),
-    }));
-  }
-
-  borrarSesion(id: number): boolean {
-    return Number(this.db.prepare('DELETE FROM sesiones WHERE id = ?').run(id).changes) > 0;
-  }
-
-  /** Datos del spot en la última ejecución terminada ANTES de `antesDe` (para comparar sesiones). */
-  datosSpotAntesDe(spotId: string, antesDe: string): { ejecucion: Ejecucion; datos: DatosSpot } | null {
-    const e = this.db
-      .prepare(
-        `SELECT e.* FROM ejecuciones e
-         WHERE e.estado IN ('ok','parcial') AND e.fin IS NOT NULL AND e.fin <= ?
-           AND EXISTS (SELECT 1 FROM series s WHERE s.ejecucion_id = e.id AND s.spot_id = ?)
-         ORDER BY e.fin DESC LIMIT 1`,
-      )
-      .get(antesDe, spotId) as unknown as Ejecucion | undefined;
-    return e ? { ejecucion: e, datos: this.datosDeEjecucion(e.id, spotId) } : null;
-  }
-
   meta(clave: string): string | null {
     const f = this.db.prepare('SELECT valor FROM meta WHERE clave = ?').get(clave) as { valor: string } | undefined;
     return f?.valor ?? null;
@@ -368,15 +315,23 @@ export class BaseDeDatos {
   /** Aplica la política de retención. Devuelve cuántas ejecuciones se borraron. */
   podar(ahora: Date): number {
     const limite = new Date(ahora.getTime() - 48 * 3600_000).toISOString();
+    // Nunca se borra la última descarga correcta, aunque sea antigua (p. ej. si el job estuvo parado).
     const r = this.db
       .prepare(
         `DELETE FROM ejecuciones
          WHERE inicio < ?
-           AND id NOT IN (
-             SELECT MIN(id) FROM ejecuciones WHERE estado IN ('ok','parcial') GROUP BY substr(inicio, 1, 10)
-           )`,
+           AND id NOT IN (SELECT MAX(id) FROM ejecuciones WHERE estado IN ('ok','parcial'))`,
       )
       .run(limite);
+    // Verificación: basta con los últimos 90 días (los informes usan 60).
+    const limiteVerif = new Date(ahora.getTime() - 90 * 86400_000).toISOString().slice(0, 16) + 'Z';
+    this.db.prepare('DELETE FROM prevision_boya WHERE valido < ?').run(limiteVerif);
+    this.db.prepare('DELETE FROM observaciones_boya WHERE tiempo < ?').run(limiteVerif);
     return Number(r.changes);
+  }
+
+  /** Recupera el espacio de lo borrado (el fichero no encoge solo). */
+  compactar(): void {
+    this.db.exec('VACUUM');
   }
 }

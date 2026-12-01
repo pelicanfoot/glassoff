@@ -1,5 +1,5 @@
 /**
- * Propuestas de calibración a partir de la verificación y de tus sesiones.
+ * Propuestas de calibración a partir de la verificación frente a boyas.
  *
  * NUNCA se aplican solas: se calculan, se muestran con su "antes y después" y decides tú.
  *
@@ -15,7 +15,6 @@
  *                   para corregir la escala de la altura (cambio de diseño: requiere tu OK)
  */
 import { MODELOS_OLEAJE } from './openmeteo/modelos.ts';
-import type { ResumenSesiones } from './sesiones.ts';
 import type { Region } from './spots.ts';
 import type { ParVerificacion } from './verificacion.ts';
 
@@ -23,7 +22,6 @@ const PARTICIONADOS = MODELOS_OLEAJE.filter((m) => m.separaSwell).map((m) => m.i
 const TODOS = MODELOS_OLEAJE.map((m) => m.id);
 const HORIZONTES = new Set([1, 2, 3]);
 const MIN_INSTANTES = 50;
-const MIN_SESIONES = 10;
 
 export interface VarianteConsenso {
   pesos: Record<string, number>;
@@ -116,24 +114,4 @@ export function proponerPesos(pares: ParVerificacion[], regionDe: (id: string) =
     });
   }
   return out;
-}
-
-export interface PropuestaSesiones {
-  /** Factor propuesto para la altura en rompiente (1 = sin cambio), o null si faltan sesiones. */
-  factorRompiente: number | null;
-  faltan: number;
-  texto: string;
-}
-
-export function proponerPorSesiones(r: ResumenSesiones): PropuestaSesiones {
-  if (r.comparables < MIN_SESIONES || r.ratioAltura === null) {
-    const faltan = MIN_SESIONES - r.comparables;
-    return { factorRompiente: null, faltan, texto: `Registra ${faltan} ${faltan === 1 ? 'sesión más' : 'sesiones más'} para proponer ajustes con tus datos.` };
-  }
-  const f = r.ratioAltura;
-  const texto =
-    Math.abs(f - 1) < 0.1
-      ? 'La altura en rompiente prevista coincide con lo que ves: no hace falta tocarla.'
-      : `Multiplicar la altura en rompiente por ${f.toFixed(2).replace('.', ',')} (ves olas un ${Math.round(Math.abs(f - 1) * 100)} % ${f > 1 ? 'más grandes' : 'más pequeñas'} de lo previsto).`;
-  return { factorRompiente: Math.abs(f - 1) < 0.1 ? null : f, faltan: 0, texto };
 }

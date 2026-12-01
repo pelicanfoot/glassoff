@@ -2,7 +2,7 @@
 
 Previsión de surf **personal** (no comercial) para la costa española: Galicia, Cantábrico, Atlántico sur, Mediterráneo, Baleares y Canarias.
 
-La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y (fase 3) medir cuánto acierta contra boyas y sesiones reales.
+La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y medir cuánto acierta contra boyas reales.
 
 > Estado: **fase 4** (publicación). Glassoff se publica como web estática en GitHub Pages y se actualiza sola cada 3 h con GitHub Actions: no hace falta tener el Mac encendido.
 
@@ -71,49 +71,25 @@ npm run dev        # genera datos/ desde la base de datos local (descarga si tie
 npm run build && npx tsx scripts/publicar.ts --salida dist/web/datos && npx vite preview   # igual que en producción
 ```
 
-El servidor con API (`npm run servidor`) sigue disponible para uso local, pero la web ya no lo necesita.
+## Web
 
-## Web (fase 2)
-
-
-```bash
-npm run build      # compila la web en dist/web
-npm run servidor   # API + web compilada en http://127.0.0.1:8787
-```
-
-- El servidor descarga la previsión sola si los datos tienen más de 3 h, y las boyas cada hora. Con `GLASSOFF_SIN_ACTUALIZAR=1` no descarga nada.
-- La web está pensada para el móvil:
-  - **Spots**: lista por región, favoritos y "lo mejor ahora".
+- Pensada para el móvil, en blanco y negro con un toque de cristal (*liquid glass*); la apariencia clara u oscura sigue al sistema.
+  - **Spots**: lista por región, "lo mejor ahora" y parte escrito del día.
   - **Mapa**: a pantalla completa, con ficha al tocar un spot.
   - **Favoritos**.
-  - **Ajustes**: tu rango de olas, tema claro u oscuro, colores.
+  - **Ajustes** (rueda arriba a la derecha): "Tus olas", Fiabilidad y Fuentes de datos.
 - Página de spot: el "ahora", pestañas de 7 días, gráfico del día, marea, modelos, boya más cercana y ficha.
-- El perfil y los favoritos se guardan en el navegador. El perfil viaja en cada petición y el servidor recalcula las notas con la misma lógica de `src/core`.
-
-### API
-
-| Ruta | Qué devuelve |
-|---|---|
-| `GET /api/estado` | última descarga y créditos |
-| `GET /api/spots` | lista de spots |
-| `GET /api/resumen?min=0.5&max=1.3` | nota de cada spot (ahora / hoy / mañana) con ese perfil |
-| `GET /api/spots/:id/prevision?min&max` | previsión completa de un spot |
-| `GET /api/boyas/:id` | último dato medido por una boya |
-| `GET /api/fiabilidad` | métricas de acierto por modelo, región y horizonte, con conclusiones |
-| `GET/POST /api/sesiones`, `DELETE /api/sesiones/:id` | tus sesiones, comparadas con la previsión publicada antes |
-| `GET /api/calibracion` | propuestas de ajuste (no se aplican) |
+- El nivel y los favoritos se guardan en el navegador.
 
 ### Boyas
 
 - Las 15 boyas de aguas profundas de Puertos del Estado se leen de **Copernicus Marine In Situ**: ficheros NetCDF-4 públicos, sin cuenta, con ~2 h de retraso, leídos con `h5wasm`.
-- Se guardan en SQLite (`observaciones_boya`). Servirán para medir el acierto en la fase 3.
+- Se guardan en SQLite (`observaciones_boya`) y sirven para medir el acierto (Fiabilidad).
 - Solo se aceptan datos con control de calidad bueno.
 
 ## Fiabilidad (fase 3)
 
-La página **Fiabilidad** mide cuánto acierta Glassoff de dos formas.
-
-### 1. Modelos frente a boyas
+La página **Fiabilidad** (en Ajustes) mide cuánto acierta Glassoff comparando los modelos con las boyas.
 
 - Se compara cada modelo en la **posición exacta de las 15 boyas** de Puertos del Estado, en mar abierto. Es lo mismo frente a lo mismo, no un spot frente a una boya a 60 km.
 - Variables comparadas:
@@ -129,18 +105,7 @@ La página **Fiabilidad** mide cuánto acierta Glassoff de dos formas.
 npm run glassoff -- verificacion            # 60 días (~3 min por el límite por minuto de Open-Meteo)
 ```
 
-El servidor lo mantiene al día solo: los últimos 3 días, cada 6 h.
-
-### 2. Tus sesiones (oculto en la interfaz)
-
-> De momento la web no muestra el registro de sesiones. La API (`/api/sesiones`) y su lógica siguen disponibles por si se recupera; el formulario está en el historial de git (commit de la fase 3).
-
-- Registro de "cómo estuvo de verdad": nota 0–5, tamaño con referencia corporal, viento y comentario.
-- Cada sesión se compara con **la previsión publicada antes** de que empezara.
-- Resumen:
-  - si Glassoff es optimista o pesimista;
-  - si las olas fueron más grandes o más pequeñas de lo previsto;
-  - el acierto del tipo de viento.
+La publicación la mantiene al día sola: los últimos 3 días, una vez al día (60 días la primera vez).
 
 ### Calibración: propuestas, nunca automática
 
@@ -150,7 +115,7 @@ npm run glassoff -- calibracion
 
 - Propone pesos de los modelos de oleaje por región, que dan más peso a los que más aciertan.
 - Los pesos se ajustan con los 40 primeros días y se **evalúan con los 20 últimos**, que el ajuste no ha visto.
-- Con 10 o más sesiones, propone también corregir la altura en rompiente.
+- Compara también una variante que añade ECMWF WAM a la altura.
 - **Nada se aplica solo.** También se ve en la página Fiabilidad.
 
 ## Uso de la CLI
@@ -162,8 +127,8 @@ npm run glassoff -- actualizar
 # Previsión de un spot (por id o parte del nombre). Si no hay datos recientes, los descarga.
 npm run glassoff -- prevision zurriola
 npm run glassoff -- prevision famara --dias 3 --cada 2 --modelos
-npm run glassoff -- prevision somo --altura-min 1 --altura-max 2   # otro perfil, solo esta vez
-npm run glassoff -- prevision somo --json                          # todo el detalle en JSON
+npm run glassoff -- prevision somo --nivel intermedio   # otro nivel de "Tus olas" (por defecto principiante)
+npm run glassoff -- prevision somo --json               # todo el detalle en JSON
 
 # Lista de spots y revisión
 npm run glassoff -- spots --region galicia
@@ -174,9 +139,17 @@ npm run glassoff -- estado                 # últimas descargas
 
 Con `npm link` puedes usar directamente `glassoff prevision zurriola`.
 
-### Perfil
+### Niveles ("Tus olas")
 
-Copia `data/perfil.ejemplo.json` a `data/perfil.json` y ajusta tu rango de altura en rompiente (m). Por defecto es 0,5–1,3 m (principiante-intermedio).
+| Nivel | Altura en rompiente |
+|---|---|
+| Iniciación | 0,3–0,9 m |
+| Principiante (por defecto) | 0,5–1,3 m |
+| Intermedio | 0,8–1,8 m |
+| Avanzado | 1,2–2,5 m |
+| Experto | 1,8–4 m |
+
+Definidos en [`src/core/niveles.ts`](src/core/niveles.ts).
 
 ## Cómo se calcula la nota (0–5)
 
@@ -227,7 +200,7 @@ Se usa `sea_level_height_msl` de Météo-France SMOC (~8 km), que incluye marea 
 - Si un modelo no tiene datos en el punto de consulta (celda costera), el job reintenta desplazándolo +3 km y luego +6 km mar adentro, y lo registra como incidencia.
 - SQLite en `data/glassoff.sqlite`:
   - cada serie se guarda con su fecha de emisión, que hace falta para la verificación de la fase 3;
-  - se conservan las ejecuciones de las últimas 48 h y una por día de antes.
+  - se conservan las ejecuciones de las últimas 48 h (y siempre la última buena); la verificación y las boyas, 90 días.
 - Las horas se guardan en UTC y se muestran en hora local: Europe/Madrid, o Atlantic/Canary en Canarias.
 
 ## Añadir o corregir spots
@@ -249,8 +222,6 @@ npm run glassoff -- validar-spots --red
 
 Abre `salida/revision-spots.html` para revisarlos en el mapa: ventana de swell, orientación, viento offshore y punto de consulta.
 
-Los borradores originales por región están en `data/spots-borrador/`. `npm run spots:unir` regenera `spots.json` a partir de ellos (**sobrescribe** las correcciones hechas a mano).
-
 ## Tests
 
 ```bash
@@ -261,12 +232,13 @@ npm run check      # tipos + tests
 ## Estructura
 
 ```
-src/core/     lógica pura y portable (valoración, consenso, confianza, marea, parseo, spots); servirá también para la web
-src/server/   Node: API (Hono), cliente HTTP, SQLite, job de actualización, boyas
+src/core/     lógica pura y portable (valoración, consenso, confianza, marea, niveles…); la usan la CLI y la web
+src/server/   Node: cliente de Open-Meteo, SQLite, descarga, boyas, verificación y datos estáticos
 src/cli/      línea de comandos y mapa de revisión
-web/          interfaz (Vite + React + Tailwind + MapLibre)
-data/         spots.json, boyas.json, perfil
-test/         tests y respuestas reales de la API como fixtures
+scripts/      publicar.ts (lo que ejecuta GitHub Actions) y dev.ts
+web/          interfaz (Vite + React + Tailwind + MapLibre), PWA
+data/         spots.json y boyas.json
+test/         tests y respuestas reales de Open-Meteo como fixtures
 ```
 
 ## Fuentes y atribución

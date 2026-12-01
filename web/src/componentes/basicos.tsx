@@ -8,11 +8,11 @@ export const paso = (nota: number) => nivelDeNota(nota).valor;
 export const fondoNota = (nota: number) => `var(--n${paso(nota)})`;
 export const textoNota = (nota: number) => `var(--n${paso(nota)}-t)`;
 
-/** Marca: solo el nombre. "off" en el color de marca. */
+/** Marca: solo el nombre, en la tinta del tema. */
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`text-[22px] font-bold leading-none tracking-[-0.045em] text-tinta ${className}`}>
-      glass<span className="text-marca">off</span>
+      glassoff
     </span>
   );
 }

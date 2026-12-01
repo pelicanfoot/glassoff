@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { crearApi } from '../src/server/api.ts';
+import { informeFiabilidad } from '../src/server/informes.ts';
 import { BaseDeDatos } from '../src/server/db.ts';
 import { ClienteOpenMeteo } from '../src/server/openmeteo-cliente.ts';
 import { actualizarVerificacion, descargarPrevisionesBoyas } from '../src/server/verificacion.ts';
-import { SPOT_PRUEBA } from './ayudas.ts';
 
 const BOYAS = [
   { id: 'norte', nombre: 'Norte', region: 'galicia' as const, red: 'REDEXT', portusId: 1, cmems: '1', lat: 43.5, lon: -9.2 },
@@ -60,7 +59,7 @@ describe('previsiones en puntos de boya', () => {
     expect(r.filas.some((f) => f.modelo === 'icon_eu' && f.boyaId === 'canaria')).toBe(true);
   });
 
-  it('se guarda sin duplicar y /api/fiabilidad devuelve métricas y conclusiones', async () => {
+  it('se guarda sin duplicar y el informe de fiabilidad da métricas', async () => {
     const db = new BaseDeDatos(':memory:');
     const cliente = () => new ClienteOpenMeteo({ fetchImpl: apiFalsa().impl, esperar: async () => {}, pausaMs: 0 });
     const a = await actualizarVerificacion(db, cliente(), BOYAS, { diasPasados: 2, ahora: AHORA });
@@ -74,10 +73,7 @@ describe('previsiones en puntos de boya', () => {
       alturaSignificativa: 1, periodoPico: 10, periodoMedio: 1, direccionMedia: 300, vientoVelocidad: 10, vientoDireccion: 300,
     }));
     db.guardarObservaciones(obs, 'prueba', AHORA);
-    const app = crearApi({ db, spots: [SPOT_PRUEBA], boyas: BOYAS, ahora: () => AHORA });
-    const j = (await (await app.request('/api/fiabilidad?dias=5')).json()) as {
-      boyas: number; metricas: Array<{ variable: string; modelo: string; diaPrevio: number; region: string; sesgo: number; n: number }>;
-    };
+    const j = informeFiabilidad(db, BOYAS, AHORA, 5);
     expect(j.boyas).toBe(1);
     const m = (dia: number) => j.metricas.find((x) => x.variable === 'altura' && x.modelo === 'meteofrance_wave' && x.diaPrevio === dia && x.region === 'galicia')!;
     expect(m(0).sesgo).toBeCloseTo(0);

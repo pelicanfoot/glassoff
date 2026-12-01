@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { proponerPesos, proponerPorSesiones } from '../src/core/calibracion.ts';
+import { proponerPesos } from '../src/core/calibracion.ts';
 import type { ParVerificacion } from '../src/core/verificacion.ts';
-import type { ResumenSesiones } from '../src/core/sesiones.ts';
 
 /** 60 días cada 3 h en una boya: MFWAM casi perfecto, GFS-Wave −30 %, GWAM +40 %, ECMWF exacto. */
 function pares(): ParVerificacion[] {
@@ -34,18 +33,5 @@ describe('calibración de pesos', () => {
   it('incluye el total "todas" y no propone nada sin datos', () => {
     expect(props.some((p) => p.region === 'todas')).toBe(true);
     expect(proponerPesos([], () => 'galicia')).toEqual([]);
-  });
-});
-
-describe('calibración por sesiones', () => {
-  const r = (comparables: number, ratioAltura: number | null): ResumenSesiones => ({
-    n: comparables, comparables, sesgoNota: 0, maeNota: 0, ratioAltura, aciertoViento: null, porSpot: [],
-  });
-  it('pide más sesiones si hay pocas', () => {
-    expect(proponerPorSesiones(r(3, 1.3))).toMatchObject({ factorRompiente: null, faltan: 7 });
-  });
-  it('propone un factor solo si la diferencia es apreciable', () => {
-    expect(proponerPorSesiones(r(12, 1.3)).factorRompiente).toBe(1.3);
-    expect(proponerPorSesiones(r(12, 1.05)).factorRompiente).toBeNull();
   });
 });

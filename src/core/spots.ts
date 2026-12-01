@@ -14,7 +14,6 @@ export const NOMBRE_REGION: Record<Region, string> = {
 };
 
 export const PREFERENCIAS_MAREA = ['baja', 'baja-media', 'media', 'media-alta', 'alta', 'todas'] as const;
-export type PreferenciaMarea = (typeof PREFERENCIAS_MAREA)[number];
 
 const grados = z.number().min(0).max(360);
 const punto = z.object({

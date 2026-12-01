@@ -117,7 +117,7 @@ function Parte({ spots, ambito, emitida }: { spots: ResumenSpotWeb[]; ambito: st
   return (
     <section className="vidrio rounded-[28px] px-4 py-4" aria-label="Resumen">
       <p className="flex items-center gap-2 text-[13px] text-tenue">
-        <span className="font-bold tracking-[-0.04em] text-tinta">glass<span className="text-marca">off</span></span>
+        <span className="font-bold tracking-[-0.04em] text-tinta">glassoff</span>
         · actualizado hace {hace === 0 ? 'menos de 1 h' : `${hace} h`}
       </p>
       <p className="mt-1.5 text-[19px] font-bold leading-snug tracking-[-0.02em]">{t.titular}</p>

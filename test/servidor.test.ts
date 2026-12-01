@@ -49,15 +49,28 @@ describe('base de datos', () => {
     expect(db.datosSpot('otro')).toBeNull();
   });
 
-  it('poda: guarda las últimas 48 h y una ejecución por día antes', () => {
+  it('poda: guarda las últimas 48 h y nunca borra la última descarga correcta', () => {
     const db = new BaseDeDatos(':memory:');
-    const crear = (iso: string) => {
+    const crear = (iso: string, estado: 'ok' | 'error' = 'ok') => {
       const id = db.crearEjecucion(new Date(iso));
-      db.cerrarEjecucion(id, { fin: new Date(iso), estado: 'ok', spots: 0, peticiones: 0, llamadasEstimadas: 0, resumen: '' });
+      db.cerrarEjecucion(id, { fin: new Date(iso), estado, spots: 0, peticiones: 0, llamadasEstimadas: 0, resumen: '' });
     };
-    ['2026-11-25T00:00Z', '2026-11-25T06:00Z', '2026-11-25T12:00Z', '2026-11-30T00:00Z', '2026-11-30T06:00Z'].forEach(crear);
+    ['2026-11-25T00:00Z', '2026-11-25T06:00Z', '2026-11-30T00:00Z', '2026-11-30T06:00Z'].forEach((t) => crear(t));
     expect(db.podar(new Date('2026-12-01T12:00Z'))).toBe(2);
-    expect(db.ejecuciones().map((e) => e.inicio.slice(0, 13))).toEqual(['2026-11-30T06', '2026-11-30T00', '2026-11-25T00']);
+    expect(db.ejecuciones().map((e) => e.inicio.slice(0, 13))).toEqual(['2026-11-30T06', '2026-11-30T00']);
+    // Job parado una semana: se conserva la última correcta aunque tenga más de 48 h.
+    expect(db.podar(new Date('2026-12-09T12:00Z'))).toBe(1);
+    expect(db.ejecuciones().map((e) => e.inicio.slice(0, 13))).toEqual(['2026-11-30T06']);
+  });
+
+  it('poda la verificación de más de 90 días', () => {
+    const db = new BaseDeDatos(':memory:');
+    const fila = (valido: string) => ({ boyaId: 'b', modelo: 'm', diaPrevio: 1, valido, hs: 1, tm: null, dir: null, vientoV: null, vientoD: null });
+    db.guardarPrevisionesBoya([fila('2026-08-01T00:00Z'), fila('2026-11-30T00:00Z')]);
+    db.podar(new Date('2026-12-01T12:00Z'));
+    db.compactar();
+    const n = (db.db.prepare('SELECT COUNT(*) AS n FROM prevision_boya').get() as { n: number }).n;
+    expect(n).toBe(1);
   });
 });
 

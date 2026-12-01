@@ -1,6 +1,6 @@
 /**
  * Publicación estática (fase 4): genera los ficheros JSON que lee la web, para servirla
- * desde un alojamiento estático (Cloudflare Pages) sin servidor propio.
+ * desde un alojamiento estático (GitHub Pages) sin servidor propio.
  *
  *   datos/estado.json                 cuándo se generó y con qué descarga
  *   datos/resumen/<nivel>.json        resumen de los 100 spots para cada nivel de "Tus olas"

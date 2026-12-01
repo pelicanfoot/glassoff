@@ -84,17 +84,6 @@ export function useRuta(): Ruta {
   return ruta;
 }
 
-/** ¿Se cumple la media query? (p. ej. escritorio) */
-export function useMedia(consulta: string): boolean {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia(consulta);
-      m.addEventListener('change', cb);
-      return () => m.removeEventListener('change', cb);
-    },
-    () => window.matchMedia(consulta).matches,
-  );
-}
 
 
 /** Nivel de "Tus olas" (rango fijo de altura). Migra el rango libre guardado por versiones anteriores. */

@@ -1,6 +1,6 @@
 /**
  * Escala propia de Glassoff (0–5). Nombres y colores originales.
- * Los colores son provisionales; la paleta definitiva se cierra en la fase 2.
+ * Estos colores solo los usa la consola (CLI); la web usa la escala de web/src/estilos.css.
  */
 export interface Nivel {
   valor: 0 | 1 | 2 | 3 | 4 | 5;

@@ -3,7 +3,9 @@
  * CLI de Glassoff.
  *
  *   glassoff actualizar [--region R] [--forzar]
- *   glassoff prevision <spot> [--dias N] [--cada H] [--noche] [--modelos] [--altura-min X --altura-max Y] [--json]
+ *   glassoff prevision <spot> [--dias N] [--cada H] [--noche] [--modelos] [--nivel N] [--json]
+ *   glassoff verificacion [--dias N]
+ *   glassoff calibracion
  *   glassoff spots [--region R]
  *   glassoff validar-spots [--red]
  *   glassoff estado
@@ -12,7 +14,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { MODELOS_OLEAJE, MODELOS_VIENTO, creditos } from '../core/openmeteo/modelos.ts';
-import { validarPerfil, type Perfil } from '../core/perfil.ts';
+import { NIVELES, NIVEL_POR_DEFECTO, nivel } from '../core/niveles.ts';
+import type { Perfil } from '../core/perfil.ts';
 import { construirPrevision, type HoraPrevision, type Prevision } from '../core/prevision.ts';
 import { NOMBRE_REGION, REGIONES, revisarCoherencia, type Region, type Spot } from '../core/spots.ts';
 import { aLocal, etiquetaDia, horaMinuto } from '../core/tiempo.ts';
@@ -22,7 +25,7 @@ import { ClienteOpenMeteo } from '../server/openmeteo-cliente.ts';
 import { actualizarBoyas } from '../server/boyas.ts';
 import { actualizarVerificacion } from '../server/verificacion.ts';
 import { proponerPesos } from '../core/calibracion.ts';
-import { RUTA_DB, RUTA_SALIDA, cargarBoyas, cargarPerfil, cargarSpots } from '../server/rutas.ts';
+import { RUTA_DB, RUTA_SALIDA, cargarBoyas, cargarSpots } from '../server/rutas.ts';
 import {
   amarillo, direccion, leyenda, negrita, notaColor, num, nudos, pad, rojo, tabla, tenue, verde,
 } from './formato.ts';
@@ -42,7 +45,7 @@ Uso:
       --cada H         mostrar una hora de cada H (por defecto 1)
       --noche          incluir horas sin luz
       --modelos        comparar modelos hora a hora
-      --altura-min X --altura-max Y   perfil de altura (m) solo para esta consulta
+      --nivel N        nivel de "Tus olas": iniciacion, principiante (por defecto), intermedio, avanzado, experto
       --json           salida en JSON
   glassoff spots [--region R]                   Lista de spots
   glassoff validar-spots [--red]                Revisa coherencia de spots.json y genera el mapa de revisión
@@ -152,20 +155,14 @@ async function cmdPrevision(args: string[]): Promise<number> {
       noche: { type: 'boolean' },
       modelos: { type: 'boolean' },
       json: { type: 'boolean' },
-      'altura-min': { type: 'string' },
-      'altura-max': { type: 'string' },
+      nivel: { type: 'string', default: NIVEL_POR_DEFECTO },
     },
   });
   if (!positionals[0]) throw new Error('Indica un spot, por ejemplo: glassoff prevision zurriola');
   const spots = cargarSpots();
   const spot = buscarSpot(spots, positionals[0]);
-  let perfil: Perfil = cargarPerfil();
-  if (values['altura-min'] || values['altura-max']) {
-    perfil = validarPerfil({
-      alturaMin: values['altura-min'] ? Number(values['altura-min'].replace(',', '.')) : perfil.alturaMin,
-      alturaMax: values['altura-max'] ? Number(values['altura-max'].replace(',', '.')) : perfil.alturaMax,
-    });
-  }
+  if (!NIVELES.some((n) => n.id === values.nivel)) throw new Error(`Nivel desconocido "${values.nivel}". Opciones: ${NIVELES.map((n) => n.id).join(', ')}`);
+  const perfil: Perfil = nivel(values.nivel!).perfil;
 
   const db = new BaseDeDatos(RUTA_DB);
   try {

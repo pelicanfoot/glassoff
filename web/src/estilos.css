@@ -1,71 +1,45 @@
 @import 'tailwindcss';
 
-/* Modo oscuro controlado por atributo (el usuario elige claro, oscuro o automático). */
+/* Modo oscuro: sigue al sistema; la app pone data-tema en <html>. */
 @custom-variant dark (&:where([data-tema='oscuro'], [data-tema='oscuro'] *));
 
 /*
- * Tokens de Glassoff.
- * Escala de notas: rampa de un solo tono (azul mar), validada para orden, separación
- * entre pasos y contraste en cada modo. En oscuro la rampa se invierte: la nota alta
- * es la más luminosa, para que siempre destaque sobre el fondo.
+ * Tokens de Glassoff: interfaz en blanco y negro; el único color es el de la nota.
+ * Escala de notas: rampa de un solo tono azul, validada para orden, separación entre pasos,
+ * contraste y daltonismo en cada modo. En oscuro se invierte: la nota alta es la más luminosa.
+ * Viento: verde/ámbar/rojo apagados, siempre acompañados de texto.
  */
 :root {
-  --c-fondo: #f3f6f8;
+  --c-marca: #000000;
+  --c-fondo: #ffffff;
   --c-superficie: #ffffff;
-  --c-superficie-2: #f8fafb;
-  --c-tinta: #0e1b24;
-  --c-tinta-2: #3d4f5c;
-  --c-tenue: #667885;
-  --c-borde: #dce3e8;
-  --c-marca: #00688f;
-  --c-noche: rgb(14 27 36 / 0.05);
-
-  --n0: #95aeb6;
-  --n1: #539ab2;
-  --n2: #1a81a1;
-  --n3: #00688f;
-  --n4: #004e7b;
-  --n5: #003568;
-  --n0-t: #0e1b24;
-  --n1-t: #0e1b24;
-  --n2-t: #ffffff;
-  --n3-t: #ffffff;
-  --n4-t: #ffffff;
-  --n5-t: #ffffff;
-
-  /* Estados del viento (reservados; siempre con texto). */
-  --v-bien: #1d7f48;
-  --v-medio: #a86b0d;
-  --v-mal: #bf3b1d;
+  --c-superficie-2: #f5f5f5;
+  --c-tinta: #000000;
+  --c-tinta-2: #3a3a3a;
+  --c-tenue: #737373;
+  --c-borde: #e6e6e6;
+  --c-noche: rgb(0 0 0 / 0.045);
+  --v-bien: #2f7a43;
+  --v-medio: #8a6214;
+  --v-mal: #b23b22;
+  --n0: #a3abb8; --n1: #7a8faf; --n2: #5b739a; --n3: #3e5783; --n4: #233d6c; --n5: #0a2354;
+  --n0-t: #000000; --n1-t: #000000; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
 }
-
 [data-tema='oscuro'] {
-  --c-fondo: #0b1218;
-  --c-superficie: #121c25;
-  --c-superficie-2: #0f1720;
-  --c-tinta: #e6eef2;
-  --c-tinta-2: #b5c3cc;
-  --c-tenue: #8597a3;
-  --c-borde: #23313c;
-  --c-marca: #43b1db;
-  --c-noche: rgb(0 0 0 / 0.25);
-
-  --n0: #40575e;
-  --n1: #2e768d;
-  --n2: #3494b4;
-  --n3: #43b1db;
-  --n4: #57cfff;
-  --n5: #6feeff;
-  --n0-t: #ffffff;
-  --n1-t: #ffffff;
-  --n2-t: #0b1218;
-  --n3-t: #0b1218;
-  --n4-t: #0b1218;
-  --n5-t: #0b1218;
-
-  --v-bien: #4cc38a;
-  --v-medio: #e3b341;
-  --v-mal: #f0745a;
+  --c-marca: #ffffff;
+  --c-fondo: #101113;
+  --c-superficie: #1c1d21;
+  --c-superficie-2: #27292e;
+  --c-tinta: #ffffff;
+  --c-tinta-2: #d0d1d4;
+  --c-tenue: #8e9096;
+  --c-borde: #2d2f34;
+  --c-noche: rgb(255 255 255 / 0.05);
+  --v-bien: #7fc48f;
+  --v-medio: #dcb56a;
+  --v-mal: #ec8d75;
+  --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #000000; --n3-t: #000000; --n4-t: #000000; --n5-t: #000000;
 }
 
 @theme inline {
@@ -86,7 +60,6 @@
 
 html {
   font-family: var(--font-sans);
-  background: var(--c-fondo);
   color: var(--c-tinta);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'tnum' 1;
@@ -108,7 +81,7 @@ body {
 }
 [data-tema='oscuro'] .maplibregl-ctrl-attrib,
 [data-tema='oscuro'] .maplibregl-ctrl-group {
-  background: rgb(18 28 37 / 0.85);
+  background: rgb(28 29 33 / 0.85);
   color: var(--c-tenue);
 }
 [data-tema='oscuro'] .maplibregl-ctrl-attrib a {
@@ -116,30 +89,6 @@ body {
 }
 [data-tema='oscuro'] .maplibregl-ctrl-group button span {
   filter: invert(1);
-}
-
-/*
- * Blanco y negro (la paleta de Glassoff): interfaz en blanco y negro; el único color es el de
- * la nota (escala de un solo tono azul, validada para orden, contraste y daltonismo en claro y
- * oscuro). El viento usa verde/ámbar/rojo apagados, siempre acompañados de texto.
- */
-[data-paleta='bn'] {
-  --c-marca: #000000;
-  --c-fondo: #ffffff; --c-superficie: #ffffff; --c-superficie-2: #f5f5f5;
-  --c-tinta: #000000; --c-tinta-2: #3a3a3a; --c-tenue: #737373; --c-borde: #e6e6e6;
-  --c-noche: rgb(0 0 0 / 0.045);
-  --v-bien: #2f7a43; --v-medio: #8a6214; --v-mal: #b23b22;
-  --n0: #a3abb8; --n1: #7a8faf; --n2: #5b739a; --n3: #3e5783; --n4: #233d6c; --n5: #0a2354;
-  --n0-t: #000000; --n1-t: #000000; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
-}
-[data-tema='oscuro'][data-paleta='bn'],
-[data-tema='oscuro'] [data-paleta='bn'] {
-  --c-marca: #ffffff;
-  --c-fondo: #101113; --c-superficie: #1c1d21; --c-superficie-2: #27292e; --c-tinta: #ffffff; --c-tinta-2: #d0d1d4; --c-tenue: #8e9096; --c-borde: #2d2f34;
-  --c-noche: rgb(255 255 255 / 0.05);
-  --v-bien: #7fc48f; --v-medio: #dcb56a; --v-mal: #ec8d75;
-  --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #000000; --n3-t: #000000; --n4-t: #000000; --n5-t: #000000;
 }
 
 /* Series categóricas para gráficos de comparación de modelos (paleta validada: CVD y contraste;
@@ -194,13 +143,10 @@ body::before {
   pointer-events: none;
 }
 html {
-  background: #0b0c0f;
-}
-html:not([data-tema='oscuro']) {
   background: #eef1f4;
 }
-body {
-  background: transparent;
+html[data-tema='oscuro'] {
+  background: #0b0c0f;
 }
 
 @utility vidrio {

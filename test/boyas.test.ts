@@ -1,9 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { actualizarBoyas, descargarBoyas, parsearNetcdfBoya, urlFicheroBoya } from '../src/server/boyas.ts';
-import { crearApi } from '../src/server/api.ts';
 import { BaseDeDatos } from '../src/server/db.ts';
-import { SPOT_PRUEBA } from './ayudas.ts';
 
 /** Fichero real de Copernicus (boya Villano-Sisargas, 1 dic 2026). */
 const NC = new Uint8Array(readFileSync(new URL('./fixtures/boya-villano-6200083.nc', import.meta.url)));
@@ -39,7 +37,7 @@ describe('NetCDF de boyas (Copernicus In Situ)', () => {
     expect(r.filas.length).toBeGreaterThan(10);
   });
 
-  it('guarda en SQLite sin duplicar y la API devuelve la última observación', async () => {
+  it('guarda en SQLite sin duplicar y devuelve la última observación', async () => {
     const db = new BaseDeDatos(':memory:');
     const fetchFalso = (async () => new Response(NC, { status: 200 })) as typeof fetch;
     const ahora = new Date('2026-12-01T15:00Z');
@@ -50,14 +48,8 @@ describe('NetCDF de boyas (Copernicus In Situ)', () => {
     expect(db.ultimaObservacion('villano-sisargas')!.tiempo).toBe('2026-12-01T13:00Z');
     expect(db.ultimaObservacion('villano-sisargas', new Date('2026-12-02T00:00Z'))).toBeNull();
 
-    const api = crearApi({
-      db,
-      spots: [SPOT_PRUEBA],
-      boyas: [VILLANO],
-      ultimaObservacion: async (b) => db.ultimaObservacion(b.id),
-    });
-    const j = (await (await api.request('/api/boyas/villano-sisargas')).json()) as { observacion: { alturaSignificativa: number; fuente: string } };
-    expect(j.observacion.alturaSignificativa).toBe(3.28);
-    expect(j.observacion.fuente).toMatch(/Puertos del Estado/);
+    const o = db.ultimaObservacion('villano-sisargas')!;
+    expect(o.alturaSignificativa).toBe(3.28);
+    expect(o.fuente).toMatch(/Puertos del Estado/);
   });
 });

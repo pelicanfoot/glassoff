@@ -4,7 +4,7 @@
  *   npx tsx scripts/publicar.ts [--salida dist/web/datos] [--sin-descarga]
  *
  * · Previsión: siempre (salvo --sin-descarga).
- * · Boyas: los 2 últimos días.
+ * · Boyas: los 2 últimos días (60 si aún no hay histórico de verificación).
  * · Verificación: si no hay datos, rellena 60 días; si los hay, refresca los 3 últimos días
  *   como mucho una vez cada 20 h (es lo más costoso en llamadas a Open-Meteo).
  */
@@ -30,16 +30,20 @@ try {
     log(`Previsión: ejecución #${r.ejecucionId} ${r.estado} · ${r.peticiones} peticiones · ~${r.llamadasEstimadas} llamadas`);
     if (r.estado === 'error') fallo = true;
 
-    const b = await actualizarBoyas(db, boyas, { dias: 2 });
+    // Sin histórico de verificación (primera publicación o caché perdida): hacen falta 60 días
+    // de previsiones Y de observaciones de boya; si no, Fiabilidad saldría casi vacía.
+    const vacia = !db.hayPrevisionesBoya();
+    const b = await actualizarBoyas(db, boyas, { dias: vacia ? 60 : 2 });
     log(`Boyas: ${b.guardadas} observaciones${b.sinDatos.length ? ` · sin datos: ${b.sinDatos.join(', ')}` : ''}`);
 
     const ultima = db.meta('verificacion');
-    const vacia = !db.hayPrevisionesBoya();
     if (vacia || !ultima || Date.now() - Date.parse(ultima) > 20 * 3600_000) {
       const dias = vacia ? 60 : 3;
       const v = await actualizarVerificacion(db, new ClienteOpenMeteo({ registro: log }), boyas, { diasPasados: dias });
       log(`Verificación (${dias} días): ${v.guardadas} filas${v.errores.length ? ` · ${v.errores.length} errores` : ''}`);
       if (v.guardadas > 0) db.ponerMeta('verificacion', new Date().toISOString());
+      // Una vez al día: recuperar el espacio de lo podado (la base de datos viaja en la caché de GitHub).
+      db.compactar();
     }
   }
   const e = generarEstatico({ db, spots, boyas, salida: values.salida! });

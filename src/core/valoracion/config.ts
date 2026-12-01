@@ -1,8 +1,8 @@
 /**
  * Constantes del algoritmo de valoración.
  *
- * TODAS son ajustables y están pensadas para calibrarse en la fase 3
- * comparando con boyas y con tu registro de sesiones. Cada una indica
+ * TODAS son ajustables y están pensadas para calibrarse comparando con las
+ * boyas (ver Fiabilidad y calibración). Cada una indica
  * qué controla y por qué tiene ese valor inicial.
  */
 export const CONFIG_VALORACION = {
@@ -22,7 +22,7 @@ export const CONFIG_VALORACION = {
      * Con periodo largo el asomeramiento hace que la ola rompa más grande.
      * factor = limitar(base + pendiente·(T − tRef), min, max)
      *   T=6 s → 0,70 · T=10 s → 0,90 · T=14 s → 1,10 · T≥18 s → 1,30
-     * Es una aproximación gruesa: se calibrará con boyas y sesiones.
+     * Es una aproximación gruesa: se calibrará con las boyas.
      */
     base: 0.7,
     pendiente: 0.05,

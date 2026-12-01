@@ -7,7 +7,6 @@
  * (fraccional). No está documentado cómo cuentan varias coordenadas; por prudencia
  * estimamos el peor caso: una llamada por coordenada.
  */
-import { gzipSync } from 'node:zlib';
 import type { LatLon } from '../core/angulos.ts';
 import { DIAS_PREVISION } from '../core/openmeteo/modelos.ts';
 import { parsearRespuesta, type ResultadoParseo } from '../core/openmeteo/parse.ts';
@@ -20,12 +19,6 @@ export interface PeticionOpenMeteo {
   dias?: number;
   /** Días pasados a incluir (verificación). */
   diasPasados?: number;
-}
-
-export interface RespuestaCruda {
-  url: string;
-  cuerpoGzip: Buffer;
-  estado: number;
 }
 
 export interface OpcionesCliente {
@@ -76,7 +69,6 @@ export class ClienteOpenMeteo {
   private ultima = 0;
   llamadasEstimadas = 0;
   peticiones = 0;
-  readonly crudas: RespuestaCruda[] = [];
   private readonly o: Required<Omit<OpcionesCliente, 'registro'>> & Pick<OpcionesCliente, 'registro'>;
 
   constructor(opciones: OpcionesCliente = {}) {
@@ -131,7 +123,6 @@ export class ClienteOpenMeteo {
           headers: { 'user-agent': 'glassoff/0.1 (uso personal)' },
         });
         const texto = await res.text();
-        this.crudas.push({ url, estado: res.status, cuerpoGzip: gzipSync(texto) });
         if (res.status === 429 || res.status >= 500) {
           ultimoError = new Error(`HTTP ${res.status}`);
           this.o.registro?.(`  ⚠ HTTP ${res.status}, reintento ${intento + 1}/${this.o.reintentos}`);

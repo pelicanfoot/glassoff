@@ -12,5 +12,6 @@ export default defineConfig({
     alias: { '@core': fileURLToPath(new URL('./src/core', import.meta.url)) },
   },
   server: { port: 5173, host: '127.0.0.1' },
-  build: { outDir: '../dist/web', emptyOutDir: true },
+  // MapLibre ocupa ~1 MB y solo se carga al abrir el Mapa (import dinámico).
+  build: { outDir: '../dist/web', emptyOutDir: true, chunkSizeWarningLimit: 1200 },
 });
