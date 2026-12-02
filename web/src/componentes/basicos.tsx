@@ -27,6 +27,27 @@ export function Logo({ className = 'h-5' }: { className?: string }) {
 }
 
 /** Nota con su color y etiqueta accesible. La etiqueta textual se muestra aparte cuando cabe. */
+/**
+ * Cómo leer los colores: la escala completa en una tira (0 = plato … 5 = de recuerdo), siempre
+ * calculada para tu nivel de "Tus olas".
+ */
+export function EscalaNotas({ className = '' }: { className?: string }) {
+  return (
+    <div className={className} aria-label="Escala de notas de 0 a 5">
+      <div className="grid grid-cols-6 gap-1">
+        {[0, 1, 2, 3, 4, 5].map((p) => (
+          <div key={p} className="min-w-0 text-center">
+            <div className="flex h-6 items-center justify-center rounded-lg text-[12px] font-bold tabular-nums" style={{ background: `var(--n${p})`, color: `var(--n${p}-t)` }}>
+              {p}
+            </div>
+            <div className="mt-1 text-[10.5px] font-medium leading-tight text-tinta-2">{nivelDeNota(p).etiqueta}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ChipNota({ nota, tam = 'md' }: { nota: number; tam?: 'sm' | 'md' | 'lg' | 'xl' }) {
   const n = nivelDeNota(nota);
   const clases = {
@@ -142,7 +163,7 @@ export function Estrella({ activa, onClick, nombre, clara = false }: { activa: b
 
 export function Tarjeta({ titulo, extra, children, className = '' }: { titulo?: string; extra?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`vidrio min-w-0 rounded-[28px] p-4 ${className}`}>
+    <section className={`vidrio-plano min-w-0 rounded-[28px] p-4 ${className}`}>
       {(titulo || extra) && (
         <header className="mb-3 flex items-baseline justify-between gap-3">
           {titulo && <h2 className="text-[13px] font-semibold uppercase tracking-wide text-tenue">{titulo}</h2>}

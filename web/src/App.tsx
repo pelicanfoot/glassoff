@@ -107,9 +107,9 @@ export function App() {
 
   return (
     <div className={`min-h-dvh overflow-x-clip pt-[var(--alto-cabecera)] lg:pb-0 ${ruta.pagina === 'mapa' ? '' : 'pb-[calc(84px+env(safe-area-inset-bottom))]'}`}>
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--c-borde-cabecera)] bg-[color:var(--c-cabecera)] pt-[env(safe-area-inset-top)]">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--c-borde-cabecera)] bg-[color:var(--c-cabecera)] pt-[calc(env(safe-area-inset-top)+var(--hueco-estado))]">
         <div className="relative mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
-          <a href={enlace('spots')} onClick={() => tocar('spots')} aria-label="Glassoff, inicio" className="[transform:translateZ(0)]">
+          <a href={enlace('spots')} onClick={() => tocar('spots')} aria-label="Glassoff, inicio">
             <Logo />
           </a>
           {/* Título de la pantalla en pequeño cuando el grande sale por arriba (como en iOS). */}
@@ -276,7 +276,7 @@ function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarN
 
       <section>
         <h2 className={titulo}>Tus olas</h2>
-        <div className="vidrio rounded-3xl p-2">
+        <div className="vidrio-plano rounded-3xl p-2">
           <p className="px-2 pb-2 pt-1 text-[13.5px] text-tinta-2">
             El tamaño de ola con el que disfrutas, medido en la orilla. Las notas se calculan para tu nivel.
           </p>
@@ -312,7 +312,7 @@ function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarN
 
       <section>
         <h2 className={titulo}>Fiabilidad</h2>
-        <a href="#/fiabilidad" className="vidrio pulsable flex items-center gap-3 rounded-3xl p-4">
+        <a href="#/fiabilidad" className="vidrio-plano pulsable flex items-center gap-3 rounded-3xl p-4">
           <span className="vidrio-lente grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>
           </span>
@@ -326,7 +326,7 @@ function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarN
 
       <section>
         <h2 className={titulo}>Fuentes de datos</h2>
-        <div className="vidrio space-y-2 rounded-3xl p-4 text-[12.5px] leading-relaxed text-tinta-2">
+        <div className="vidrio-plano space-y-2 rounded-3xl p-4 text-[12.5px] leading-relaxed text-tinta-2">
           <p className="font-semibold text-tinta">Glassoff · uso personal, no comercial</p>
           <ul className="space-y-1">
             {creditos().map((c) => (

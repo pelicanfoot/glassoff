@@ -2,7 +2,7 @@ import { REGIONES, type Region } from '@core/spots.ts';
 import { etiquetaNota } from '@core/valoracion/escala.ts';
 import type { MomentoWeb, ResumenSpotWeb } from '@core/web.ts';
 import { resumenTexto } from '@core/resumen-texto.ts';
-import { Confianza, Estrella, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
+import { Confianza, EscalaNotas, Estrella, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
 import { TarjetaGrande } from '../componentes/TarjetaGrande.tsx';
 import { useSesion } from '../estado.ts';
 import { NOMBRE_REGION, hh, num, referenciaCorporal, textoRango } from '../formato.ts';
@@ -42,10 +42,10 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
   return (
     <a
       href={`#/spot/${f.spot.id}`}
-      className="vidrio pulsable flex min-h-[88px] overflow-hidden rounded-[22px] [--pulsar:0.98]"
+      className="vidrio-plano pulsable flex min-h-[88px] overflow-hidden rounded-[22px] [--pulsar:0.98] [--retardo-pulsar:120ms]"
     >
       <span className="w-1.5 shrink-0" style={{ background: f.m ? fondoNota(f.m.nota) : 'var(--c-borde)' }} aria-hidden="true" />
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-2.5 pl-3 pr-1">
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-3 pl-3.5 pr-1">
         <div className="flex items-baseline gap-2">
           <span className="truncate text-[16px] font-semibold leading-tight">{f.spot.nombre}</span>
           {!compacta && <span className="shrink-0 text-[12px] text-tenue">{NOMBRE_CORTO[f.spot.region]}</span>}
@@ -71,7 +71,7 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
           <span className="text-[13px] text-tenue">Sin horas de luz en este periodo</span>
         )}
       </div>
-      <div className="flex flex-col items-center justify-between py-1.5 pr-1">
+      <div className="flex flex-col items-end justify-between py-2.5 pr-3.5">
         <Estrella activa={favoritos.esFavorito(f.spot.id)} onClick={() => favoritos.alternar(f.spot.id)} nombre={f.spot.nombre} />
         {f.m && <Confianza nivel={f.m.confianza} conTexto={false} />}
       </div>
@@ -115,7 +115,7 @@ function Parte({ spots, ambito, emitida }: { spots: ResumenSpotWeb[]; ambito: st
   if (!t) return null;
   const hace = Math.max(0, Math.round((Date.now() - Date.parse(emitida)) / 3600_000));
   return (
-    <section className="vidrio rounded-[28px] px-4 py-4" aria-label="Resumen">
+    <section className="vidrio-plano rounded-[28px] px-4 py-4" aria-label="Resumen">
       <p className="flex items-center gap-2 text-[13px] text-tenue">
         <span className="font-bold tracking-[-0.04em] text-tinta">glassoff</span>
         · actualizado hace {hace === 0 ? 'menos de 1 h' : `${hace} h`}
@@ -142,6 +142,8 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
       <SelectorRegion valor={region} cambiar={(r) => { setRegion(r); setVerTodos(false); }} />
 
       <Parte spots={enRegion} ambito={region === 'todas' ? 'en la costa española' : AMBITO[region]} emitida={emitida} />
+
+      <EscalaNotas />
 
       <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Fija los tuyos con la estrella'}>
         <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
@@ -175,7 +177,7 @@ export function Favoritos({ resumen, favoritos, ahora }: { resumen: ResumenSpotW
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-4">
       <h1 className="text-[30px] font-bold tracking-[-0.03em]">Favoritos</h1>
       {favs.length === 0 ? (
-        <p className="vidrio rounded-3xl p-5 text-[14px] text-tinta-2">
+        <p className="vidrio-plano rounded-3xl p-5 text-[14px] text-tinta-2">
           Aún no tienes favoritos. Marca la estrella de un spot para verlo aquí.
         </p>
       ) : (

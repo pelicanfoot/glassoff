@@ -50,17 +50,35 @@ export function PaginaMapa({
   }, [reproduciendo, oleaje]);
   const [ubicacion, setUbicacion] = useState<{ lon: number; lat: number } | null>(null);
   const [buscandoYo, setBuscandoYo] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
+  useEffect(() => {
+    if (!aviso) return;
+    const t = setTimeout(() => setAviso(null), 6000);
+    return () => clearTimeout(t);
+  }, [aviso]);
   const irAMiUbicacion = () => {
-    if (!('geolocation' in navigator)) return;
     vibrar();
+    if (!('geolocation' in navigator)) {
+      setAviso('Este navegador no permite conocer tu ubicación.');
+      return;
+    }
     setBuscandoYo(true);
+    setAviso('Buscando tu ubicación…');
     navigator.geolocation.getCurrentPosition(
       (p) => {
         setBuscandoYo(false);
+        setAviso(null);
         setUbicacion({ lon: p.coords.longitude, lat: p.coords.latitude });
       },
-      () => setBuscandoYo(false),
-      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
+      (e) => {
+        setBuscandoYo(false);
+        setAviso(
+          e.code === e.PERMISSION_DENIED
+            ? 'Sin permiso de ubicación. En el iPhone: Ajustes → Privacidad y seguridad → Localización → activa «Sitios web de Safari» (o la app glassoff) y vuelve a tocar el botón.'
+            : 'No se pudo obtener tu ubicación ahora mismo. Inténtalo de nuevo.',
+        );
+      },
+      { enableHighAccuracy: false, timeout: 12_000, maximumAge: 300_000 },
     );
   };
   const [visibles, setVisibles] = useState<string[] | null>(null);
@@ -243,6 +261,13 @@ export function PaginaMapa({
             </button>
           </div>
         </div>
+
+        {/* Aviso (ubicación) */}
+        {aviso && (
+          <p role="status" className="vidrio vidrio-fuerte bajar absolute left-3 right-16 top-[104px] z-30 rounded-2xl px-3.5 py-2.5 text-[13px] leading-snug">
+            {aviso}
+          </p>
+        )}
 
         {/* Menú de capas */}
         {menuCapas && (

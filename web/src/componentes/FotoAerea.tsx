@@ -64,10 +64,12 @@ export function FotoAerea({
           key={`${t.x}-${t.y}`}
           src={URL_PNOA(z, t.x, t.y)}
           alt=""
-          loading="lazy"
+          // En carruseles se cargan ya (no al llegar la tarjeta) y aparecen con un fundido suave.
+          loading="eager"
           decoding="async"
+          onLoad={(e) => e.currentTarget.classList.add('cargada')}
           draggable={false}
-          className="absolute max-w-none select-none"
+          className="tesela absolute max-w-none select-none"
           style={{ left: t.left, top: t.top, width: T + 1, height: T + 1 }}
         />
       ))}

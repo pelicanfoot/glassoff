@@ -134,7 +134,7 @@ export function Spot({
 
       {/* Ahora */}
       <section className="mt-3 px-4" aria-labelledby="ahora">
-        <div className="vidrio overflow-hidden rounded-[28px]">
+        <div className="vidrio-plano overflow-hidden rounded-[28px]">
           <div className="flex items-center justify-between px-4 py-2.5" style={{ background: fondoNota(actual.nota), color: textoNota(actual.nota) }}>
             <span id="ahora" className="text-[13px] font-semibold uppercase tracking-wide opacity-90">Ahora · {hh(actual.hora)}</span>
             <span className="text-[15px] font-bold">
