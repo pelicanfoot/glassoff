@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Icono } from '../componentes/Iconos.tsx';
 import { REGIONES } from '@core/spots.ts';
+import { FECHA_CALIBRACION } from '@core/calibracion-aplicada.ts';
 import { useCalibracion, useFiabilidad, type MetricaWeb, type RespuestaCalibracion, type RespuestaFiabilidad } from '../api.ts';
 import { Tarjeta } from '../componentes/basicos.tsx';
 import { useAncho } from '../componentes/GraficoDia.tsx';
@@ -239,15 +240,22 @@ function TablaModelos({ metricas, unidad, dec }: { metricas: MetricaWeb[]; unida
   );
 }
 
+function fechaLarga(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 const CORTO: Record<string, string> = { meteofrance_wave: 'MFWAM', ncep_gfswave016: 'GFS-Wave', dwd_gwam: 'GWAM', ecmwf_wam: 'ECMWF' };
 
-/** Propuestas de ajuste: se muestran con su antes y después; no se aplican solas. */
+/**
+ * Calibración: la aplicada es una foto fija (calibracion-aplicada.ts); estas cifras se recalculan en
+ * cada publicación para ver si conviene actualizarla. Los pesos nuevos nunca se aplican solos.
+ */
 function Calibracion({ datos }: { datos: RespuestaCalibracion }) {
   const filas = datos.pesos;
   return (
-    <Tarjeta titulo="Propuestas de calibración">
+    <Tarjeta titulo="Calibración">
       <p className="text-[13.5px] text-tinta-2">
-        Ningún ajuste se aplica automáticamente. Estas son las mejoras posibles, evaluadas con los últimos 20 días, que el ajuste no ha utilizado.
+        Aplicada el {fechaLarga(FECHA_CALIBRACION)} con la variante "+ ECMWF". Las cifras se recalculan con cada publicación y se evalúan con los últimos 20 días, que el ajuste no ha utilizado; los pesos solo cambian si se vuelven a aprobar.
       </p>
       {filas.length > 0 ? (
         // En el móvil no cabe una tabla de 4 columnas: cada región es un bloque con sus 3 cifras.
@@ -260,7 +268,7 @@ function Calibracion({ datos }: { datos: RespuestaCalibracion }) {
               </div>
               <div className="mt-2 grid grid-cols-3 gap-2 text-[13px] tabular-nums">
                 {[
-                  { t: 'Hoy', mae: f.actual.mae, mejora: null },
+                  { t: 'Sin ajuste', mae: f.actual.mae, mejora: null },
                   { t: 'Reponderando', mae: f.ponderado.mae, mejora: f.mejora },
                   { t: '+ ECMWF', mae: f.conEcmwf.mae, mejora: f.mejoraConEcmwf },
                 ].map((c) => (
@@ -278,7 +286,7 @@ function Calibracion({ datos }: { datos: RespuestaCalibracion }) {
         <p className="mt-2 text-[13px] text-tenue">Aún no hay datos de verificación suficientes.</p>
       )}
       <p className="mt-3 text-[12px] text-tenue">
-        Error de la altura del consenso a 1–3 días frente a las boyas. "Reponderando" da más peso a los modelos que más aciertan en cada región. "+ ECMWF" añade ECMWF WAM, que no separa el swell: sería un cambio de diseño (corregir la escala de la altura), solo con tu OK.
+        Error de la altura del consenso a 1–3 días frente a las boyas. "Reponderando" da más peso a los modelos que más aciertan en cada región. "+ ECMWF" añade ECMWF WAM, que no separa el swell, para corregir la escala de la altura.
       </p>
     </Tarjeta>
   );

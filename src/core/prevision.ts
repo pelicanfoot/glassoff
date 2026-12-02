@@ -13,6 +13,7 @@
  * · Además se calcula la nota con cada modelo por separado para la comparación y la confianza.
  */
 import { distanciaKm, mediaDirecciones } from './angulos.ts';
+import { CALIBRACION, ESCALA_ALTURA_MAX, ESCALA_ALTURA_MIN } from './calibracion-aplicada.ts';
 import { calcularConfianza, type Confianza } from './confianza.ts';
 import { mediaPonderada, redondear } from './matematicas.ts';
 import { estadoMarea, extremosMarea, type EstadoMarea, type ExtremoMarea } from './marea.ts';
@@ -188,10 +189,23 @@ export function construirPrevision(spot: Spot, datos: DatosSpot, perfil: Perfil,
       };
     });
     const conSwell = porModelo.filter((p) => p.modelo.separaSwell && p.componentes.length > 0);
-    let componentes = consensoComponentes(conSwell.map((p) => ({ peso: p.modelo.peso, componentes: p.componentes })));
+    // Calibración aplicada (ver calibracion-aplicada.ts): pesos por región para los modelos con swell.
+    const cal = CALIBRACION[spot.region];
+    let componentes = consensoComponentes(conSwell.map((p) => ({ peso: cal?.pesosSwell[p.modelo.id] ?? p.modelo.peso, componentes: p.componentes })));
     if (componentes.length === 0) {
       // Respaldo: oleaje total de cualquier modelo (peor calidad, se refleja en la confianza).
       componentes = consensoComponentes(porModelo.filter((p) => p.componentes.length).map((p) => ({ peso: 1, componentes: p.componentes })));
+    } else if (cal) {
+      // Escala de la altura: la altura total de los componentes pasa a ser la media ponderada de la
+      // altura total de los cuatro modelos (incluido ECMWF WAM), que es la que mejor acierta.
+      const conTotal = porModelo.filter((p) => p.total && cal.pesosAltura[p.modelo.id] !== undefined);
+      const w = conTotal.reduce((s, p) => s + cal.pesosAltura[p.modelo.id]!, 0);
+      const hComp = Math.sqrt(componentes.reduce((s, c) => s + c.altura ** 2, 0));
+      if (conTotal.length >= 2 && w > 0 && hComp > 0.05) {
+        const hCal = conTotal.reduce((s, p) => s + cal.pesosAltura[p.modelo.id]! * p.total!.altura, 0) / w;
+        const f = Math.min(ESCALA_ALTURA_MAX, Math.max(ESCALA_ALTURA_MIN, hCal / hComp));
+        componentes = componentes.map((c) => ({ ...c, altura: c.altura * f }));
+      }
     }
 
     const vientos = modelosViento.flatMap((m) => {

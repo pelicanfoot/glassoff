@@ -138,7 +138,11 @@
     "notas": "Playa bastante expuesta y constante, con izquierdas y derechas. Funciona con mar del NW y viento del S; la mejor época es el otoño. Rara vez hay mucha gente, pero las corrientes de retorno pueden ser peligrosas.",
     "confianza": "media",
     "notasConfianza": "Orientación calculada con la línea de costa de OpenStreetMap; ventana estimada a partir del sector de mar abierto. Características de la ola según una sola guía (surf-forecast).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.hispacams.com/webcams/playa-de-la-marosa/",
+      "fuente": "Hispacams (con el Concello de Burela)"
+    }
   },
   {
     "id": "baleo",
@@ -247,7 +251,11 @@
     "notas": "Uno de los spots más consistentes de Galicia (sede del Pantín Classic). Varios picos de izquierda y derecha; las izquierdas del lado derecho de la playa suelen ser las mejores. Coge casi cualquier mar del W al N incluso con poco tamaño. Terral de S-SE-SW. Mucha gente en los picos principales los días buenos; corrientes con coeficientes de marea altos.",
     "confianza": "alta",
     "notasConfianza": "",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.camaramar.com/webcam/areal-do-rodo-pantin",
+      "fuente": "Camaramar"
+    }
   },
   {
     "id": "machacona",
@@ -319,7 +327,11 @@
     "notas": "Arenal de unos 3 km con muchos picos de calidad variable, desde olas suaves para aprender hasta tubos con mar del NW. El pico más conocido es la derecha de la Percebelleira, junto a la roca del extremo derecho. Terral de S-SE-SW. Comunidad local fuerte en ese pico; el resto de la playa se reparte bien. Punto de playa en el centro del arenal (la Percebelleira está en un extremo).",
     "confianza": "alta",
     "notasConfianza": "",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.camaramar.com/webcam/galicia_a-coruna_valdovino-ii",
+      "fuente": "Camaramar"
+    }
   },
   {
     "id": "peizas",
@@ -427,7 +439,11 @@
     "notas": "Playa urbana de Foz, junto a la desembocadura de la ría y protegida por el dique del puerto. Izquierdas y derechas con mar del N-NW; mejor con viento del SW, y con viento del S pueden formarse picos en A en el centro de la bahía. Concurrida en verano, con olas a menudo blandas; corrientes cerca de la ría.",
     "confianza": "media",
     "notasConfianza": "Orientación estimada a mano (la costa de OSM junto a la ría da valores dispersos); la ventana N-NW sale de las guías, no de la geometría.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.hispacams.com/webcams/playa-de-la-rapadoira/",
+      "fuente": "Hispacams"
+    }
   },
   {
     "id": "san-cosme",
@@ -787,7 +803,11 @@
     "notas": "Playa urbana muy expuesta con varios picos. El Bajo del Matadero (lado derecho) da la mejor derecha, larga y con días de tubo. El pico central suele cerrar; el Camallón da una derecha fácil, más en primavera-verano. Mar del NW-N (también W). Terral de S-SE. Corrientes fuertes en invierno y mucha gente de todos los niveles.",
     "confianza": "media",
     "notasConfianza": "Orientación: el polígono da ≈305° y el abanico de mar abierto ≈345°; se ha puesto 315° (NW). Las guías dan como viento bueno S y SW (no SE), probablemente por el abrigo de la ciudad; se ha puesto 150° como compromiso. Marea \"nota\" sobre el muro es de memoria, no verificada.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.g24.gal/-/a-coru%C3%B1a-fixa-",
+      "fuente": "G24 (CRTVG)"
+    }
   },
   {
     "id": "bastiagueiro",
@@ -1609,7 +1629,11 @@
     "notas": "Playa al pie de la gran duna del Parque Natural de Corrubedo, al resguardo del cabo. Es una opción para días de mar muy grande y viento del N, cuando las playas vecinas no se pueden surfear: el NW-W llega suavizado tras rodear la península. Terral del N (NNE). Olas más suaves y maniobrables, muy usada por escuelas. Parque natural: respetar pasarelas y normas.",
     "confianza": "media",
     "notasConfianza": "La playa mira al SSW (≈205°); el mejor mar según la guía es W-NW grande que rodea el cabo, por lo que la ventana óptima (220–300°) es estimada; el SW entra directo pero no consta como óptimo. Hay dos polígonos OSM \"Praia da Ladeira\"; se ha usado el mayor (~1,3 km). El nombre del spot en guías es \"Corrubedo - A Ladeira\".",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.camaramar.com/webcam/galicia_a-coruna_ladeira",
+      "fuente": "Camaramar"
+    }
   },
   {
     "id": "a-lanzada",
@@ -1718,7 +1742,11 @@
     "notas": "Playa entre Prado y el Pico de Patos, en la boca sur de la ría de Vigo. Olas cortas que cierran con frecuencia; picos de derecha e izquierda poco consistentes sobre arena y roca con bancos cambiantes. Necesita mar del W-NW con algo de tamaño porque las Cíes la tapan. Terral de S-SE (también E). Muy masificada todo el año (escuelas, cerca de Vigo).",
     "confianza": "media",
     "notasConfianza": "Orientación ≈320° calculada; el abanico de mar abierto está muy condicionado por las Cíes y Monteferro. El punto de consulta queda dentro de la boca de la ría de Vigo (no en mar abierto); el modelo usa una celda a ~4 km pero puede no representar bien el abrigo de las Cíes. Ventana de swell estimada.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://waira.com/webcam/",
+      "fuente": "Waira Surf Shop"
+    }
   },
   {
     "id": "cantos-mougas",
@@ -1895,7 +1923,11 @@
     "notas": "Arenal expuesto entre Castropol y Tapia, dividido por el arroyo de Peñarronda, con varios picos de izquierda y derecha. Funciona con poco mar del N-NW y terral del S-SW. Corrientes moderadas y mucha afluencia de bañistas en verano; zona reservada para el surf en el extremo derecho.",
     "confianza": "media",
     "notasConfianza": "Orientación medida sobre la línea de costa de OpenStreetMap (≈342–357°). Marea y viento según dos guías generalistas.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/oscos-eo/castropol/penarronda/playa-de-penarronda-hd/27/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "tapia",
@@ -1931,7 +1963,11 @@
     "notas": "Playa urbana con varios picos según los bancos. Funciona con mar de fondo del NW y viento del S-SE. Corrientes fuertes, sobre todo con mar grande y en bajamar. Se llena en verano y con campeonatos.",
     "confianza": "media",
     "notasConfianza": "La playa forma una pequeña ensenada en la desembocadura del Anguileiro y la orientación calculada fue poco coherente (302°–350°); se fijó en 345° a criterio. Preferencia de marea según una sola guía de surf. Nivel principiante dudoso por corrientes; no incluido.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-anguileiro-o-la-grande-hd/114/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "navia",
@@ -1967,7 +2003,11 @@
     "notas": "Playa en la desembocadura del río Navia con una barra central que da izquierdas y derechas, a veces tuberas; en el extremo oriental, junto a El Moro, rompe una derecha con mar de cierto tamaño. Mejor con mar del NW y viento del S. Poca gente en el agua; una guía señala que la calidad del agua puede verse afectada por la industria situada río arriba.",
     "confianza": "media",
     "notasConfianza": "Calidad de los bancos variable según el estado de la desembocadura. Datos de ola de dos guías; nivel estimado como medio.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/parque-historico-del-navia/navia/navia/playa-de-navia-hd/67/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "frexulfe",
@@ -2113,7 +2153,11 @@
     "notas": "Arenal de más de 400 m con fondo de arena y roca y una derecha larga y maniobrable, además de alguna izquierda. Funciona con mar del NW y vientos del S, de los que la protege su orientación; olas habituales de 0,5 a 1,5 m. Suele estar poco concurrida en el agua, aunque en verano hay muchos bañistas.",
     "confianza": "media",
     "notasConfianza": "Datos de ola de una sola guía especializada. Orientación medida en OpenStreetMap (≈345–10°).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/occidente/valdes/cadavedo/playa-de-cadavedo-hd/190/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "aguilar",
@@ -2149,7 +2193,11 @@
     "notas": "Playa de unos 640 m entre acantilados, con picos variables a lo largo de la orilla y olas nobles adecuadas para el aprendizaje, con escuelas en la zona. Mejor con mar de fondo del N-NW y viento del S o SE, sobre todo en otoño e invierno. Necesita algo de mar para funcionar.",
     "confianza": "baja",
     "notasConfianza": "Una sola guía especializada y sin datos de marea concretos. Situación del arenal tomada de OpenStreetMap.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/bajo-nalon/muros-de-nalon/aguilar/playa-de-aguilar-ii-hd/205/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "quebrantos",
@@ -2186,7 +2234,11 @@
     "notas": "Playa de arena oscura en la margen oriental de la desembocadura del Nalón, extremo oeste del gran arenal que continúa en Bayas. Picos cambiantes según los bancos, potentes con mar del NW y constantes durante todo el año. Corrientes de la ría junto al espigón; suele haber bastante gente en el agua y una guía advierte de contaminación puntual.",
     "confianza": "media",
     "notasConfianza": "Orientación medida en OpenStreetMap (≈360°). La marea óptima varía según la fuente.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/bajo-nalon/soto-del-barco/san-juan-del-arena/playa-de-los-quebrantos-hd/149/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "bayas",
@@ -2259,7 +2311,11 @@
     "notas": "Playa larga y consistente (continúa en El Espartal). Picos repartidos; la zona de La Peñona/El Pez es la más conocida. Mejor con swell NW y viento S-SE. Mucha gente y escuelas.",
     "confianza": "media",
     "notasConfianza": "Coordenada playa en el tramo de Salinas, no en el centroide de El Espartal. Preferencia de marea 'todas' no contrastada con una fuente concreta.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/asturias/salinas/playa-de-salinas.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "xago",
@@ -2295,7 +2351,11 @@
     "notas": "Playa muy expuesta al W-NW, de las que más tamaño recoge de la zona; con mar grande se vuelve dura. Corrientes fuertes. Mejor con viento del SE y swell pequeño-medio.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea y nivel estimados, no contrastados. El polígono OSM dio una orientación anómala (253°); se usó la línea de costa cercana (~315°).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/cabo-penas/gozon/xago/playa-de-xago-hd/118/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "verdicio",
@@ -2403,7 +2463,11 @@
     "notas": "Arenal de unos 800 m formado por las calas de Xivares, Peña María y Aboño, que se unen en bajamar. La ola más conocida es una derecha en el extremo oriental, junto a la desembocadura del río Aboño, cuyos bancos cambian con el caudal. Mejor con mar del NW en otoño e invierno; con mar grande el viento y la corriente complican el baño.",
     "confianza": "media",
     "notasConfianza": "Una guía especializada. Orientación medida en OpenStreetMap (≈340–20°); terral estimado del S.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/cabo-penas/carreno/xivares/playa-de-xivares/145/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "san-lorenzo",
@@ -2439,7 +2503,11 @@
     "notas": "Playa urbana en bahía que necesita swell del NW-N con algo de tamaño para entrar. Picos junto a La Escalerona y hacia el Piles. Mejor con viento S-SW. Mucha gente.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea basada en conocimiento general (pleamar contra el muro), no verificada con guía. La playa es curva; la orientación (10°) es una media.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/centro/gijon/gijon/la-escalerona-playa-de-san-lorenzo-hd/148/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "penarrubia",
@@ -2511,7 +2579,11 @@
     "notas": "Cala de 150–200 m entre acantilados, en la desembocadura del arroyo Ñora, conocida por una izquierda potente. Mejor con mar del N-NW y vientos del S-SE, con olas habituales de 1 a 2 m. Corriente fuerte que dificulta la vuelta a la orilla y fondo de arena con roca; aparcamiento escaso en verano.",
     "confianza": "media",
     "notasConfianza": "Una guía especializada. Orientación medida en OpenStreetMap (≈350°).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/comarca-de-la-sidra/villaviciosa/villaviciosa/playa-de-la-nora/121/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "espana",
@@ -2547,7 +2619,11 @@
     "notas": "Playa de arena, grava y losas de roca que rompe cerca de la orilla, con olas rápidas, potentes y secciones tubulares. Mejor con mar del NW y vientos del S. Rocas y obstáculos que emergen según la marea; conviene conocer el fondo antes de entrar.",
     "confianza": "media",
     "notasConfianza": "Dos guías coinciden en marea y viento; el nivel exigido varía entre fuentes.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/comarca-de-la-sidra/villaviciosa/quintes/playa-espana-hd/164/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "meron-villaviciosa",
@@ -2619,7 +2695,11 @@
     "notas": "La famosa izquierda de la desembocadura de la ría de Villaviciosa (junto al muro) necesita swell NW grande y ordenado y viento S-SW; es SOLO para avanzados, con corrientes muy fuertes y mucha gente local. El resto de la playa es beach break más asequible.",
     "confianza": "media",
     "notasConfianza": "Coordenada playa en el centroide de la playa, no en la izquierda (que rompe en el extremo W, junto a la ría). Marea y viento según guías de surf; el nivel principiante se omite por la desembocadura.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/comarca-de-la-sidra/villaviciosa/rodiles/surf-barra-de-playa-de-rodiles-hd/44/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "la-griega",
@@ -2655,7 +2735,11 @@
     "notas": "Arenal de unos 800 m en la desembocadura del río Libardón, al abrigo del cabo de Lastres, con varios picos largos. Necesita mar de fondo del NW de cierto tamaño (alrededor de 2 m) para tener fuerza. Poca afluencia fuera de julio y agosto.",
     "confianza": "media",
     "notasConfianza": "Orientación medida en OpenStreetMap (≈20–40°); terral estimado del SW por geometría, aunque la guía cita vientos del S-SE.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/comarca-de-la-sidra/colunga/lastres/playa-de-la-griega/168/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "la-espasa",
@@ -2691,7 +2775,11 @@
     "notas": "Arenal entre Colunga y Caravia con tres picos principales: izquierda junto a la desembocadura del río, pico central y derecha en el extremo oriental. Olas constantes y referencia del longboard asturiano. Con mucho oleaje se forman corrientes fuertes.",
     "confianza": "media",
     "notasConfianza": "Una guía especializada. Orientación medida en OpenStreetMap (≈350–20°).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/comarca-del-sueve/caravia/caravia/playas-de-la-espasa-y-la-isla/169/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "vega",
@@ -2727,7 +2815,11 @@
     "notas": "Playa larga y expuesta, muy consistente. Recoge mucho swell del NW-N; mejor con viento del S. Zonas de roca y corrientes fuertes.",
     "confianza": "baja",
     "notasConfianza": "Fondo (mixto), preferencia de marea, ventana y nivel estimados de memoria; no contrastados con guías.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/oriente/ribadesella/vega/playa-de-vega-hd/132/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "santa-marina-ribadesella",
@@ -2764,7 +2856,11 @@
     "notas": "Arenal urbano de unos 1150 m junto a la desembocadura del Sella, con picos de izquierda y derecha repartidos por toda la playa; la rompiente más fuerte está en la zona oeste. Aguanta mucho mar y está abrigada de casi todos los vientos salvo los del N. Calidad muy variable según los bancos y mucha gente en el agua.",
     "confianza": "media",
     "notasConfianza": "Una guía la describe orientada al NE; la costa de OpenStreetMap da ≈350°.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/oriente/ribadesella/ribadesella/la-guia-playa-de-santa-marina-hd/25/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "san-antolin",
@@ -2800,7 +2896,11 @@
     "notas": "Playa de unos 1200 m muy abierta, junto a la desembocadura del río Bedón, con derechas e izquierdas orilleras rápidas y huecas; las secciones orientales son más tuberas. Aguanta mucho mar del NW y es mejor con vientos del S-SE. Fuerte oleaje y corrientes intensas.",
     "confianza": "media",
     "notasConfianza": "Dos guías coinciden en la ola; difieren en la marea óptima.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/oriente/llanes/bedon/playa-de-san-antolin-hd/131/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "andrin",
@@ -2836,7 +2936,11 @@
     "notas": "Concha de unos 240 m junto al islote de Ballota, con olas orilleras rápidas y huecas en forma de cuña, muy apreciadas para bodyboard. Necesita algo de mar del NW y vientos del S-SE. Olas potentes y corrientes interiores influidas por el islote; poca afluencia.",
     "confianza": "media",
     "notasConfianza": "Una guía especializada. Orientación medida en OpenStreetMap (≈30–40°); terral ajustado a la geometría.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsdeasturias.com/asturias/oriente/llanes/andrin/playa-de-andrin-hd/187/",
+      "fuente": "Webcams de Asturias"
+    }
   },
   {
     "id": "vidiago",
@@ -2983,7 +3087,11 @@
     "notas": "Playa larga en parque natural, buena para aprender con mar pequeño. Entra bien el swell NW-N. Corrientes en la zona de la ría de La Rabia (extremo E).",
     "confianza": "media",
     "notasConfianza": "La costa OSM da una orientación hacia el NNE (~30–40°); la fijé en 30°, pero muchas fuentes la describen como orientada al N-NW. Viento offshore (S-SW) estimado a partir de esa orientación; revisar.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.hispacams.com/webcams/san-vicente-de-la-barquera-oyambre-playa-de-oyambre-pajaro-amarillo/",
+      "fuente": "Hispacams"
+    }
   },
   {
     "id": "comillas",
@@ -3055,7 +3163,11 @@
     "notas": "Arenal de unos 600 m entre acantilados, abierto al Cantábrico, con picos variables sobre fondo de arena. Tamaño ideal hasta 1,5 m con mar del NW y viento del S-SW. Escuelas de surf en la zona y servicios en verano.",
     "confianza": "media",
     "notasConfianza": "Datos de olas de una sola guía (surfmarket); sin ficha en otras guías consultadas.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.hispacams.com/webcams/playa-de-cobreces/",
+      "fuente": "Hispacams"
+    }
   },
   {
     "id": "tagle",
@@ -3163,7 +3275,11 @@
     "notas": "Ensenada bajo acantilados orientada al WNW, muy consistente y resguardada de las nortadas de verano (NE). Mejor con viento del E-SE. Picos potentes con swell medio; mucha gente.",
     "confianza": "media",
     "notasConfianza": "Orientación OSM ~290° (WNW); las guías dicen W o NW. Viento offshore deducido de la orientación (E-SE). Nivel principiante omitido por falta de confirmación.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/cantabria/suances/playa-de-los-locos.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "los-caballos",
@@ -3376,7 +3492,11 @@
     "notas": "Playa urbana orientada al ENE, resguardada: solo funciona cuando entra un swell NW-N grande, que llega muy reducido. Mejor con viento SW-W. Buena para iniciación los días de mar grande.",
     "confianza": "media",
     "notasConfianza": "Ventana de swell y marea estimadas; la playa mira al ENE y depende de la refracción. El punto de consulta está a ~4 km para quedar fuera de la bahía.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/cantabria/santander/playa-del-sardinero.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "somo",
@@ -3412,7 +3532,11 @@
     "notas": "Playa larga y muy popular, con muchas escuelas. Funciona con swell NW-N; con viento SE-S está limpia. Corriente hacia El Puntal en el extremo W.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea no contrastada. Coordenada playa en el centroide del tramo de Somo (sigue hacia Loredo).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.escuelacantabradesurf.com/en/somo-web-cam/",
+      "fuente": "Escuela Cántabra de Surf"
+    }
   },
   {
     "id": "santa-marina",
@@ -3447,7 +3571,11 @@
     "notas": "Referencia histórica de olas grandes en Cantabria: derecha potente y larga sobre una losa de roca junto a la isla de Santa Marina, frente a Somo y Loredo. Solo funciona con temporales del N-W, desde 1,5 m hasta más de 5 m. Poca profundidad sobre roca; reservada a surfistas expertos.",
     "confianza": "media",
     "notasConfianza": "Posición del pico según surfmarket, en el lado oeste de la isla. Las guías citan vientos favorables de varias direcciones (S, SW, E, NE); se ha puesto el terral geométrico del SE.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.webcamsencantabria.com/webcam-loredo-playa/",
+      "fuente": "Webcams en Cantabria (Tend Networks)"
+    }
   },
   {
     "id": "langre",
@@ -3696,7 +3824,11 @@
     "notas": "Playa larga y abierta al N entre el Buciero y Noja, consistente con swell NW-N. Mejor con viento del S. Picos repartidos; algo más tranquila de gente que Somo.",
     "confianza": "media",
     "notasConfianza": "Marea y nivel estimados, no contrastados.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.watsaysurfschool.com/webcam/",
+      "fuente": "Watsay Surf School"
+    }
   },
   {
     "id": "laredo",
@@ -3733,7 +3865,11 @@
     "notas": "Arenal urbano de más de 4 km que actúa como refugio en temporales, cuando el resto de la costa está pasada. Necesita mar del N-NW de media a fuerte intensidad; picos variables de izquierda y derecha, con una derecha potente junto al espigón. Mejor con viento del S, SW o W. En verano, olas suaves aptas para la iniciación; muy concurrida.",
     "confianza": "media",
     "notasConfianza": "Playa muy larga: el punto sigue la posición de surfmarket, en el sector central-este. El punto de consulta está en la boca de la bahía, al NE.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/cantabria/laredo/laredo-beach.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "orinon",
@@ -3805,7 +3941,11 @@
     ],
     "notas": "Arenal de casi 1 km, muy consistente y concurrido por su cercanía a Bilbao. La ola más conocida es la izquierda de Pobeña, en el extremo oeste, larga y de calidad; la Triangular aguanta bastante tamaño. Mejor con mar del NW y viento del S-SE. Corrientes de retorno fuertes con mar.",
     "confianza": "alta",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://pyscada.isurki.com/sum_page/muskiz/",
+      "fuente": "KOSTASystem (AZTI / Diputación Foral de Bizkaia)"
+    }
   },
   {
     "id": "punta-galea",
@@ -3876,7 +4016,11 @@
     "notas": "Playa semiurbana de unos 600 m bajo los acantilados de La Galea, en la salida del Abra. Olas de izquierda y derecha suaves sobre arena y lechos de roca. Necesita mar de cierta intensidad del NW para entrar en la bahía; viento favorable del SE o NE. Con mucho mar hay corrientes fuertes; suele estar concurrida.",
     "confianza": "media",
     "notasConfianza": "La línea de costa OSM da ≈250–260°; se ha puesto 270° porque el mar entra por la salida del Abra. El punto de consulta queda fuera del Abra, al NW, y a más de 2 km del extremo del dique de Punta Lucero.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.escueladesurfsopelana.com/webcam-arrigunaga/",
+      "fuente": "Peña Txuri Surf Eskola (imágenes KOSTASystem/AZTI)"
+    }
   },
   {
     "id": "barinatxe",
@@ -3949,7 +4093,11 @@
     "notas": "Uno de los spots más consistentes de Bizkaia, con varios picos entre Arrietara y Atxabiribil. Recoge swell del W-NW-N; mejor con viento SE-E. Mucha gente y escuelas; rocas en algunos picos.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea no contrastada. Fondo 'mixto' por las plataformas de roca; revisar.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.escueladesurfsopelana.com/webcam-sopelana/",
+      "fuente": "Peña Txuri Surf Eskola"
+    }
   },
   {
     "id": "menakoz",
@@ -4128,7 +4276,11 @@
     "notas": "Playa abierta al N, consistente con swell NW-N. Mejor con viento S-SSE. Picos de arena con algo de roca en los extremos; ambiente surfero y bastante gente.",
     "confianza": "media",
     "notasConfianza": "Marea y ventana estimadas, no contrastadas.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.escueladesurfsopelana.com/webcam-bakio/",
+      "fuente": "Peña Txuri Surf Eskola (imágenes KOSTASystem/AZTI)"
+    }
   },
   {
     "id": "mundaka",
@@ -4235,7 +4387,11 @@
     "notas": "Playa en Urdaibai al pie del Ogoño, abierta al N. Funciona con swell NW-N y viento S. Derecha junto a las rocas del Ogoño (extremo W) en algunos días.",
     "confianza": "baja",
     "notasConfianza": "Marea, ventana de swell y nivel estimados, no contrastados.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.escueladesurfsopelana.com/webcam-laga/",
+      "fuente": "Peña Txuri Surf Eskola (imágenes KOSTASystem/AZTI)"
+    }
   },
   {
     "id": "ogeia",
@@ -4378,7 +4534,11 @@
     "notas": "Playa abierta al N junto a la desembocadura del Deba. Funciona con swell NW-N y viento del S. Bancos de arena cambiantes junto a la ría.",
     "confianza": "baja",
     "notasConfianza": "Marea, ventana y nivel estimados, no contrastados.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.gipuzkoa.eus/es/web/hondartzak/webcams/deba",
+      "fuente": "Diputación Foral de Gipuzkoa"
+    }
   },
   {
     "id": "itzurun",
@@ -4558,7 +4718,11 @@
     "notas": "Playa larga muy consistente, con picos repartidos y muchas escuelas. Mejor con swell NW y viento S. El viento del NE en verano la estropea por la tarde.",
     "confianza": "alta",
     "notasConfianza": "",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.gipuzkoa.eus/es/web/hondartzak/webcams/zarautz",
+      "fuente": "Diputación Foral de Gipuzkoa"
+    }
   },
   {
     "id": "orio",
@@ -4667,7 +4831,11 @@
     "notas": "Playa urbana entre el Urgull y el Ulía, la más surfeada de Donostia. Funciona con swell NW-N; mejor con viento S. Muy masificada. Rocas y espigón en el extremo del Kursaal; calidad del agua peor tras lluvias.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea no contrastada. Orientación OSM entre 315° y 353°; fijada en 350°.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.gipuzkoa.eus/es/web/hondartzak/webcams/zurriola",
+      "fuente": "Diputación Foral de Gipuzkoa"
+    }
   },
   {
     "id": "hondarribia",
@@ -4702,7 +4870,11 @@
     "notas": "Playa en la desembocadura del Bidasoa, protegida por un gran espigón. Solo rompe con temporales del NW, sobre todo en invierno; entonces forma una derecha larga y maniobrable junto al espigón, apta para longboard. Mejor con viento del S-SW. Muy concurrida cuando funciona.",
     "confianza": "media",
     "notasConfianza": "Posición del pico según surfmarket. El punto de consulta está fuera de la bahía de Txingudi, al norte del cabo Higer.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.gipuzkoa.eus/es/web/hondartzak/webcams/hondarribia",
+      "fuente": "Diputación Foral de Gipuzkoa"
+    }
   },
   {
     "id": "isla-canela",
@@ -5098,7 +5270,11 @@
     "notas": "Playa urbana del paseo marítimo de Cádiz, extremo norte de la playa Victoria. Suele ser pequeña y con poca fuerza, pero entra con poniente cuando otros spots no funcionan. El levante (E) es offshore.",
     "confianza": "media",
     "notasConfianza": "La preferencia de marea y la presencia/extensión de rocas en el pico no están contrastadas con fuentes locales detalladas.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/andalucia/cadiz/playa-santa-maria-del-mar.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "las-redes",
@@ -5350,7 +5526,11 @@
     "notas": "Playa muy larga de arena entre Sancti Petri y Torre del Puerco; necesita mar de fondo del W-SW. Con levante queda offshore. Ola en general suave, buena para iniciarse.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea y punto exacto de surf (hay varios picos a lo largo de 7 km) no contrastados.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/andalucia/cadiz/chiclana-de-la-frontera-playa-de-la-barrosa.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "roche",
@@ -5495,7 +5675,11 @@
     "notas": "El beach break más consistente de Cádiz: 5 km de arena abierta al SW con muchos picos. Mejor con mar del W-SW y levante (E) suave, que es offshore. Muy concurrido, corrientes de retorno fuertes con mar grande.",
     "confianza": "media",
     "notasConfianza": "La preferencia de marea varía por pico y por estado de los bancos; 'todas' es una simplificación. Hay algunas zonas con piedra en la orilla no reflejadas en 'fondo'.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.escueladesurf9pies.com/es/webcam-el-palmar",
+      "fuente": "Escuela de Surf 9 Pies"
+    }
   },
   {
     "id": "faro-trafalgar",
@@ -5639,6 +5823,10 @@
     "consulta": {
       "lat": 36.1596,
       "lon": -5.9272
+    },
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/andalucia/cadiz/barbate-playa-del-carmen.html",
+      "fuente": "SkylineWebcams"
     }
   },
   {
@@ -5747,7 +5935,11 @@
     "notas": "Playa larga de arena de Tarifa (Los Lances, con Valdevaqueros al oeste); necesita mar de fondo del W-SW grande para entrar en el Estrecho. El levante (E-NE) es offshore-cruzado pero suele soplar muy fuerte. Mucho kitesurf: respetar zonas balizadas.",
     "confianza": "media",
     "notasConfianza": "Se ha usado un único punto (centro de Los Lances) para representar Los Lances/Valdevaqueros. Marea preferida no contrastada.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://meteo365.es/livecams/tarifa.php",
+      "fuente": "meteo365.es"
+    }
   },
   {
     "id": "el-balneario",
@@ -5783,6 +5975,10 @@
     "consulta": {
       "lat": 36.0022,
       "lon": -5.6432
+    },
+    "camara": {
+      "url": "https://meteo365.es/livecams/tarifa.php",
+      "fuente": "meteo365.es"
     }
   },
   {
@@ -5889,7 +6085,11 @@
     "notas": "Izquierda sobre plataforma de lava en pleno Playa de las Américas: rápida, con take-off hueco y secciones de tubo; con más de un metro, sólo nivel alto. Recibe el mar de fondo del W-NW que rola por la costa oeste; el alisio del NE suele quedar offshore. Muy concurrida y con localismo; rocas y erizos.",
     "confianza": "media",
     "notasConfianza": "Posición del pico aproximada (frente al paseo de Veronicas / Las Palmeras). Preferencia de marea no confirmada. Municipio (Arona vs Adeje) a verificar.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/canarias/santa-cruz-de-tenerife/playa-de-las-americas.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "el-socorro",
@@ -5990,7 +6190,11 @@
     "notas": "Playa de arena y roca junto a Montaña Roja, con una izquierda rápida en el extremo oriental y espuma abundante para iniciación. Opción de verano con mar del S-SW; protegida del mar del oeste. Viento ideal del N-NE. Al oeste, La Machacona es una izquierda de roca potente para expertos que se surfea con pleamar.",
     "confianza": "media",
     "notasConfianza": "Orientación estimada; marea sin especificar.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/canarias/santa-cruz-de-tenerife/el-medano-playa-la-tejita.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "el-medano",
@@ -6023,7 +6227,11 @@
     "notas": "Playa de arena en el sur, más conocida por el windsurf y el kitesurf por el alisio fuerte. Recibe mar del S-SE-SW, sobre todo en primavera y verano, con picos de izquierda y derecha y alguna izquierda junto a las rocas. Olas de tamaño medio, aptas para iniciación; el viento suele estropearlas.",
     "confianza": "media",
     "notasConfianza": "Orientación estimada; la marea no parece influir según las fuentes.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/canarias/santa-cruz-de-tenerife/surf-kitesurf-medano.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "martianez",
@@ -6059,7 +6267,11 @@
     "notas": "Playa semiartificial protegida por escollera junto al paseo de Puerto de la Cruz. Necesita mar de fondo grande del N-NW para entrar; entonces da olas suaves aptas para aprender. Con mar muy grande, cuidado con rocas y la escollera.",
     "confianza": "baja",
     "notasConfianza": "Información escasa y contradictoria: unas fuentes la presentan como spot de aprendizaje y otras dicen que sólo entra con mar muy grande. Marea, ventana de swell y nivel estimados. Celda del modelo (28.458,-16.625) a ~9 km al WNW, mismo lado (norte).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/canarias/santa-cruz-de-tenerife/tenerife-puerto-de-la-cruz.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "los-patos",
@@ -6535,7 +6747,11 @@
     "notas": "Extremo sur de Las Canteras: picos de arena constantes y amables, la zona de escuelas de la ciudad. Recibe el mar del NW-N; la barra de Las Canteras protege el centro de la playa, no La Cícer. Muy concurrida. El alisio del NE suele ir cruzado.",
     "confianza": "alta",
     "notasConfianza": "Datos del spot bien documentados. Nota de modelo: la celda más cercana que devuelve la API (28.292,-15.458) está a ~18 km al N, al norte de La Isleta, y está expuesta también a mares del NE de los que La Cícer está resguardada: el modelo puede sobrestimar con swell del NE. Moverse a 8 km no mejora la celda.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.skylinewebcams.com/es/webcam/espana/canarias/las-palmas-gran-canaria/la-cicer-las-canteras.html",
+      "fuente": "SkylineWebcams"
+    }
   },
   {
     "id": "el-confital",
@@ -6884,7 +7100,11 @@
     "notas": "Beach break de arena en la costa oeste de Jandía, muy expuesto: recoge casi todo el mar de fondo del NW-N. Orilla potente y corrientes fuertes; con mar grande, sólo expertos. Las escuelas lo usan en días pequeños. El alisio del NE suele entrar cruzado; mejor con E-SE o calma.",
     "confianza": "media",
     "notasConfianza": "Marea preferida: fuentes contradictorias. Los picos se mueven con los bancos (también en Playa del Viejo Rey, contigua). Consulta a 5 km porque a 3 km la API devolvía una celda sobre el istmo, ambigua entre costa este y oeste; ahora la celda (28.208,-14.292) está a ~7 km al W.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.fuerteventuraplayas.com/es/webcams/la-pared/",
+      "fuente": "FuerteventuraPlayas (Flow Surf Project)"
+    }
   },
   {
     "id": "garcey",
@@ -7062,7 +7282,11 @@
     "notas": "Beach break de arena al sur del pueblo (Playa del Castillo / Piedra Playa), abierto al W. Picos potentes y orilla fuerte (shorebreak), corrientes con mar grande. El alisio del NE le queda cruzado-offshore, por eso suele estar limpio cuando el norte está roto.",
     "confianza": "media",
     "notasConfianza": "Preferencia de marea no confirmada por fuentes. Ventana de swell estimada (W-NW) por orientación de la costa (~270° según geometría).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.fuerteventuraplayas.com/es/webcams/el-cotillo-piedra-playa/",
+      "fuente": "FuerteventuraPlayas (Aguayre Lounge Bar)"
+    }
   },
   {
     "id": "acid-drop-cotillo",
@@ -7132,7 +7356,11 @@
     "notas": "Zona de arrecife al oeste de Majanicho con dos olas de referencia: la Izquierda del Hierro, larga y potente con secciones de tubo, y la Derecha de los Alemanes, rápida y con sección hueca, accesible por un canal. Funciona con mar del N-NW y viento del S-SE. Muy concurrida en días buenos; fondo volcánico somero. Al lado rompe Bubbles, una derecha corta y muy potente solo para expertos.",
     "confianza": "media",
     "notasConfianza": "Varias olas próximas agrupadas en un punto; el nombre El Hierro se usa de forma distinta según la fuente.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.fuerteventuraplayas.com/es/webcams/hierro/",
+      "fuente": "FuerteventuraPlayas"
+    }
   },
   {
     "id": "majanicho",
@@ -7311,7 +7539,11 @@
     "notas": "Arrecife en el oeste de Corralejo, accesible a pie desde el pueblo, con una derecha corta, rápida y hueca cerca de la orilla y otra derecha más grande y tendida a unos 500 m mar adentro. Funciona con mar del N-NW y viento del S-SW. Hay que caminar sobre la plataforma rocosa para entrar y suele haber mucha gente.",
     "confianza": "media",
     "notasConfianza": "Nombre y descripción varían entre guías (Rocky Point/Punta Elena); coordenadas de una guía de spots.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.fuerteventuraplayas.com/es/webcams/corralejo-rocky-point/",
+      "fuente": "FuerteventuraPlayas"
+    }
   },
   {
     "id": "flag-beach",
@@ -7804,7 +8036,11 @@
     "notas": "Playa larga de arena con muchos picos, abierta al NW-N y muy constante; base de escuelas y surf camps. Con mar de fondo grande cierra y hay corrientes fuertes. El alisio del NE entra cruzado/onshore: mejor a primera hora o con viento del S-SE. Zonas de roca hacia el pueblo (San Juan).",
     "confianza": "alta",
     "notasConfianza": "Datos del spot bien documentados. Nota de modelo: a 3 km la API devolvía una celda 19 km al N (junto a La Graciosa); la consulta se movió 8 km mar adentro hacia el WNW y la celda devuelta (29.208,-13.708) queda a ~18 km de la playa, en mar abierto del mismo lado (NW).",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.redstarsurf.com/es/famara-webcam-en-directo/",
+      "fuente": "Red Star Surf"
+    }
   },
   {
     "id": "el-papelillo-famara",
@@ -7840,7 +8076,11 @@
     "notas": "Extremo norte de la playa de Famara, bajo el risco, con varios picos en cuña sobre arena y secciones huecas. Recibe mar del NW-N y la protección del risco le permite aguantar algo mejor el viento del NE que el resto de la playa. Corrientes de retorno con mar grande.",
     "confianza": "media",
     "notasConfianza": "Datos de marea y viento de una sola guía; posición en el extremo norte del arenal.",
-    "verificado": false
+    "verificado": false,
+    "camara": {
+      "url": "https://www.redstarsurf.com/es/famara-webcam-en-directo/",
+      "fuente": "Red Star Surf"
+    }
   },
   {
     "id": "las-cucharas",

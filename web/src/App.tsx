@@ -15,8 +15,6 @@ import { Favoritos, ListaSpots } from './paginas/Inicio.tsx';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Buscador } from './componentes/Buscador.tsx';
 // El mapa (MapLibre, ~1 MB) se carga solo al abrir su pestaña: la lista arranca mucho antes en el móvil.
-// Revisión de spots: usa MapLibre (pesado), así que también se carga solo al abrirla.
-const Revisar = lazy(() => import('./paginas/Revisar.tsx').then((m) => ({ default: m.Revisar })));
 const PaginaMapa = lazy(() => import('./paginas/PaginaMapa.tsx').then((m) => ({ default: m.PaginaMapa })));
 import { Spot } from './paginas/Spot.tsx';
 
@@ -32,7 +30,7 @@ const RAIZ: Record<Seccion, string> = { spots: '#/', mapa: '#/mapa', favoritos: 
 const hashDe = (r: Ruta) => (r.pagina === 'spot' ? `#/spot/${encodeURIComponent(r.id)}` : r.pagina === 'spots' ? '#/' : `#/${r.pagina}`);
 /** Sección de una pantalla; un spot no tiene propia: es de la sección desde la que se abrió. */
 const seccionPropia = (r: Ruta): Seccion | null =>
-  r.pagina === 'spot' ? null : r.pagina === 'fiabilidad' || r.pagina === 'revisar' ? 'ajustes' : r.pagina;
+  r.pagina === 'spot' ? null : r.pagina === 'fiabilidad' ? 'ajustes' : r.pagina;
 
 /**
  * Pestañas con memoria, como en iOS: cada sección recuerda su última pantalla (p. ej. el spot que
@@ -65,7 +63,7 @@ function useSecciones(ruta: Ruta) {
 
 const PESTANAS = SECCIONES.filter((x) => x.id !== 'ajustes');
 /** Profundidad de cada pantalla: entrar en un spot (o en Fiabilidad) avanza; salir, retrocede. */
-const profundidad = (r: Ruta) => (r.pagina === 'spot' || r.pagina === 'fiabilidad' || r.pagina === 'revisar' ? 1 : 0);
+const profundidad = (r: Ruta) => (r.pagina === 'spot' || r.pagina === 'fiabilidad' ? 1 : 0);
 const claveRuta = (r: Ruta) => (r.pagina === 'spot' ? `spot:${r.id}` : r.pagina);
 
 /** Animación de entrada de la pantalla nueva: lateral al avanzar o volver; suave entre pestañas. */
@@ -163,11 +161,6 @@ export function App() {
           <Cargando estado={resumen}>{(d) => <Favoritos resumen={d.resumen} favoritos={favoritos} ahora={Date.parse(d.generado)} />}</Cargando>
         )}
         {ruta.pagina === 'fiabilidad' && <Fiabilidad />}
-        {ruta.pagina === 'revisar' && (
-          <Suspense fallback={<div className="h-[60dvh] animate-pulse bg-superficie-2" />}>
-            <Revisar />
-          </Suspense>
-        )}
         {ruta.pagina === 'ajustes' && (
           <Ajustes nivelActual={idNivel} cambiarNivel={setNivel} />
         )}
@@ -323,16 +316,6 @@ function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarN
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-semibold">¿Cuánto acierta Glassoff?</span>
             <span className="block text-[12.5px] text-tenue">Cada modelo frente a las boyas de Puertos del Estado y propuestas de calibración</span>
-          </span>
-          <Icono nombre="derecha" className="h-4 w-4 shrink-0 text-tenue" />
-        </a>
-        <a href="#/revisar" className="vidrio-plano pulsable mt-2 flex items-center gap-3 rounded-3xl p-4">
-          <span className="vidrio-lente grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-hidden="true">
-            <Icono nombre="revisar" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold">Revisar spots</span>
-            <span className="block text-[12.5px] text-tenue">Comprueba la orientación, el swell y el terral de los spots que conozcas</span>
           </span>
           <Icono nombre="derecha" className="h-4 w-4 shrink-0 text-tenue" />
         </a>

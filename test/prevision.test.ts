@@ -153,3 +153,17 @@ describe('construirPrevision', () => {
     expect(p.avisos).toContain('sin datos de oleaje');
   });
 });
+
+describe('calibración aplicada', () => {
+  it('la altura total del consenso es la media ponderada de los cuatro modelos de la región', async () => {
+    const { CALIBRACION } = await import('../src/core/calibracion-aplicada.ts');
+    const d = datosBase();
+    // ECMWF WAM bastante más alto que el resto: la calibración debe subir la altura.
+    d.oleaje.set('ecmwf_wam', { ...oleaje('ecmwf_wam', 2.0, 12, 320), valores: { wave_height: cte(2.0), wave_period: cte(9), wave_direction: cte(320) } });
+    const p = construirPrevision(SPOT_PRUEBA, d, PERFIL_POR_DEFECTO, AHORA);
+    const w = CALIBRACION[SPOT_PRUEBA.region].pesosAltura;
+    const esperado = (w.meteofrance_wave! * 1.0 + w.ncep_gfswave016! * 1.1 + w.dwd_gwam! * 0.95 + w.ecmwf_wam! * 2.0) / (w.meteofrance_wave! + w.ncep_gfswave016! + w.dwd_gwam! + w.ecmwf_wam!);
+    const total = Math.sqrt(p.horas[0]!.componentes.reduce((s, c) => s + c.altura ** 2, 0));
+    expect(total).toBeCloseTo(esperado, 2);
+  });
+});

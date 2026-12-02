@@ -211,11 +211,6 @@ export function useSerieBoya(id: string | null): Estado<{ generado: string; seri
   return useFichero(id ? `${BASE}boyas/${encodeURIComponent(id)}.json` : null, 30);
 }
 
-/** Fichas completas de todos los spots (para revisarlas). */
-export function useSpots(): Estado<Spot[]> {
-  return useFichero<Spot[]>(`${BASE}spots.json`, 60);
-}
-
 // --- Fiabilidad -------------------------------------------------------------
 
 export interface MetricaWeb {

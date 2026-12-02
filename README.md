@@ -107,7 +107,7 @@ npm run glassoff -- verificacion            # 60 días (~3 min por el límite po
 
 La publicación la mantiene al día sola: los últimos 3 días, una vez al día (60 días la primera vez).
 
-### Calibración: propuestas, nunca automática
+### Calibración: aplicada como foto fija
 
 ```bash
 npm run glassoff -- calibracion
@@ -117,6 +117,7 @@ npm run glassoff -- calibracion
 - Los pesos se ajustan con los 40 primeros días y se **evalúan con los 20 últimos**, que el ajuste no ha visto.
 - Compara también una variante que añade ECMWF WAM a la altura.
 - **Nada se aplica solo.** También se ve en la página Fiabilidad.
+- La calibración aprobada el 2 de diciembre de 2026 (variante "+ ECMWF") está en `src/core/calibracion-aplicada.ts`. Son valores fijos: para cambiarlos hay que editarlos a mano tras aprobarlos.
 
 ## Uso de la CLI
 
