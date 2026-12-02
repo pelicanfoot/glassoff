@@ -340,7 +340,9 @@ export function Mapa({
       style: ESTILO[tema],
       ...(guardada ? { center: guardada.c, zoom: guardada.z } : { bounds: VISTAS.peninsula, fitBoundsOptions: { padding: ENCUADRE } }),
       maxZoom: 18,
-      attributionControl: { compact: true },
+      // Sin la "i" de créditos sobre el mapa (molestaba al tocar): los créditos de
+      // OpenStreetMap, OpenFreeMap/OpenMapTiles e IGN están en Ajustes → Fuentes de datos.
+      attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
     });
@@ -355,13 +357,7 @@ export function Mapa({
       ponerSatelite(m, sateliteRef.current);
       pintarCapas(m);
     });
-    // Créditos plegados (solo la "i"; se despliegan al tocarla). MapLibre los abre al cargar.
-    const plegarCreditos = () => m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
-    m.once('load', () => {
-      plegarCreditos();
-      avisarVisibles(m);
-    });
-    m.on('resize', plegarCreditos);
+    m.once('load', () => avisarVisibles(m));
     m.on('moveend', () => {
       const c = m.getCenter();
       localStorage.setItem('glassoff:mapa', JSON.stringify({ c: [+c.lng.toFixed(4), +c.lat.toFixed(4)], z: +m.getZoom().toFixed(2) }));

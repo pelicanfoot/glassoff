@@ -62,17 +62,20 @@
 
 :root {
   /*
-   * Cabecera fija: zona de la barra de estado + 8 px de aire + barra de 46 px.
-   * iOS (26 y posteriores) difumina una franja bajo la barra de estado que ninguna web puede
-   * desactivar; los 8 px dejan el logo por debajo. La cabecera es opaca y sin backdrop-filter:
-   * así Safari usa su color para la barra de estado (borde "duro") en vez del velo.
-   * Ver bugs.webkit.org 301756 y 301994.
+   * Cabecera fija. Móvil: franja opaca y vacía bajo la barra de estado (+24 px). iOS 26 y
+   * posteriores difuminan esa zona y lo que haya en ella sin que una web pueda evitarlo; así no
+   * queda nada importante dentro y el contenido no asoma por debajo. Opaca y sin
+   * backdrop-filter: Safari usa su color para la barra de estado. Ver bugs.webkit.org 301756 y
+   * 301994. Pantallas grandes: barra de 56 px con el logo y las secciones.
    */
-  --hueco-estado: 8px;
-  --alto-barra: 46px;
-  --alto-cabecera: calc(var(--alto-barra) + var(--hueco-estado) + env(safe-area-inset-top));
+  --alto-cabecera: calc(env(safe-area-inset-top) + 24px);
   --c-cabecera: #f2f4f6;
   --c-borde-cabecera: rgb(0 0 0 / 0.07);
+}
+@media (min-width: 1024px) {
+  :root {
+    --alto-cabecera: 56px;
+  }
 }
 [data-tema='oscuro'] {
   --c-cabecera: #0e1013;
@@ -80,9 +83,6 @@
 }
 
 html {
-  /* Sin rebote al tirar más allá del principio o del final: la cabecera y el fondo no se
-     despegan (en iOS el rebote dejaba ver una franja sobre la cabecera). */
-  overscroll-behavior-y: none;
   /* Sin zoom de página ni doble toque para ampliar (como una app): se desplaza con un dedo y
      el pellizco solo lo usa el mapa, que gestiona sus propios gestos. */
   touch-action: pan-x pan-y;
@@ -95,7 +95,6 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  overscroll-behavior-y: none;
 }
 
 /* Teselas de las fotos aéreas: aparecen con un fundido (sin saltos al cargar). */

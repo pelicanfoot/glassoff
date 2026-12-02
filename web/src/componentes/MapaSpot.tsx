@@ -43,7 +43,9 @@ export default function MapaSpot({ nombre, lat, lon, onCerrar }: { nombre: strin
       zoom: 15.4,
       minZoom: 6,
       maxZoom: 19.5,
-      attributionControl: { compact: true },
+      // Sin la "i" de créditos sobre el mapa (molestaba al tocar): los créditos de
+      // OpenStreetMap, OpenFreeMap/OpenMapTiles e IGN están en Ajustes → Fuentes de datos.
+      attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
     });
@@ -51,7 +53,6 @@ export default function MapaSpot({ nombre, lat, lon, onCerrar }: { nombre: strin
     const pin = document.createElement('div');
     pin.innerHTML = PIN;
     new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat([lon, lat]).addTo(m);
-    m.once('load', () => m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
 
     // Mientras está abierto, la página de debajo no se desplaza; Escape cierra.
     const raiz = document.documentElement;
@@ -69,7 +70,7 @@ export default function MapaSpot({ nombre, lat, lon, onCerrar }: { nombre: strin
   return (
     <div className="abrir-mapa mapa-completo fixed inset-0 z-[60] bg-[#14181b]" role="dialog" aria-modal="true" aria-label={`Mapa de ${nombre}`}>
       <div ref={contenedor} className="h-full w-full" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-3 px-3 pt-[calc(10px+env(safe-area-inset-top))]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-3 px-3 pt-[calc(var(--alto-cabecera)+4px)]">
         <button onClick={onCerrar} aria-label="Cerrar mapa" className="vidrio-foto pulsable pointer-events-auto grid h-10 w-10 shrink-0 place-items-center rounded-full">
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" />

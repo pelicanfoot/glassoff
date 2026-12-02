@@ -1,7 +1,7 @@
 /**
  * Sensación de app nativa: respuesta al tocar, vibración sutil e indicadores que se deslizan.
  */
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * iOS solo aplica el estado :active (la respuesta visual al pulsar) si la página escucha toques.
@@ -85,42 +85,6 @@ export function useIndicador<T extends HTMLElement>(activo: number) {
     ? { transform: `translate3d(${p.x}px, ${p.y}px, 0)`, width: p.w, height: p.h, opacity: pos ? 1 : 0 }
     : { opacity: 0 };
   return { caja, estilo, animar };
-}
-
-// --- Título en la barra (como el título grande de iOS al hacer scroll) ---------
-let tituloBarra: string | null = null;
-const oyentes = new Set<() => void>();
-function ponerTituloBarra(t: string | null) {
-  if (t === tituloBarra) return;
-  tituloBarra = t;
-  oyentes.forEach((f) => f());
-}
-/** Título que la cabecera muestra en pequeño (null = solo el logo). */
-export function useTituloBarra(): string | null {
-  return useSyncExternalStore(
-    (f) => {
-      oyentes.add(f);
-      return () => oyentes.delete(f);
-    },
-    () => tituloBarra,
-  );
-}
-/** Cuando el título grande (`ref`) sale por arriba, su texto pasa a la barra. */
-export function useTituloGrande<T extends HTMLElement>(texto: string) {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => ponerTituloBarra(e!.isIntersecting ? null : texto), {
-      rootMargin: '-110px 0px 0px 0px',
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      ponerTituloBarra(null);
-    };
-  }, [texto]);
-  return ref;
 }
 
 /**

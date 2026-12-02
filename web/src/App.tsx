@@ -2,7 +2,7 @@ import { creditos } from '@core/openmeteo/modelos.ts';
 import { usePrevision, useResumen, type Estado } from './api.ts';
 import { Fiabilidad } from './paginas/Fiabilidad.tsx';
 import { Lente, Logo } from './componentes/basicos.tsx';
-import { useIndicador, useTituloBarra, vibrar } from './movimiento.ts';
+import { useIndicador, vibrar } from './movimiento.ts';
 import {
   useFavoritos, useNivel, useRuta, useTema,
   type Ruta,
@@ -85,7 +85,6 @@ export function App() {
   const perfil = nivel(idNivel).perfil;
   const resumen = useResumen(idNivel);
   const { seccion: activa, enlace, tocar } = useSecciones(ruta);
-  const tituloBarra = useTituloBarra();
   const [buscando, setBuscando] = useState(false);
   const entrada = useEntrada(ruta);
   const [mapaVisitado, setMapaVisitado] = useState(ruta.pagina === 'mapa');
@@ -107,19 +106,18 @@ export function App() {
 
   return (
     <div className={`min-h-dvh overflow-x-clip pt-[var(--alto-cabecera)] lg:pb-0 ${ruta.pagina === 'mapa' ? '' : 'pb-[calc(84px+env(safe-area-inset-bottom))]'}`}>
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--c-borde-cabecera)] bg-[color:var(--c-cabecera)] pt-[calc(env(safe-area-inset-top)+var(--hueco-estado))]">
-        <div className="relative mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
+      {/*
+        Cabecera. En el móvil es solo una franja opaca bajo la barra de estado: iOS 26 difumina
+        esa zona y lo que haya en ella (no se puede desactivar desde una web), así que no se pone
+        nada ahí; el título grande y la rueda van en el contenido, como en las apps de Apple.
+        En pantallas grandes, barra completa con el logo y las secciones.
+      */}
+      <header className="fixed inset-x-0 top-0 z-30 h-[var(--alto-cabecera)] bg-[color:var(--c-cabecera)] lg:border-b lg:border-[color:var(--c-borde-cabecera)]">
+        <div className="relative mx-auto hidden h-full max-w-6xl items-center justify-between px-4 lg:flex">
           <a href={enlace('spots')} onClick={() => tocar('spots')} aria-label="Glassoff, inicio">
             <Logo />
           </a>
-          {/* Título de la pantalla en pequeño cuando el grande sale por arriba (como en iOS). */}
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 left-1/2 flex max-w-[50%] -translate-x-1/2 items-center truncate text-[16px] font-semibold tracking-[-0.01em] transition-all duration-300 lg:hidden ${tituloBarra ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0'}`}
-          >
-            <span className="truncate">{tituloBarra}</span>
-          </span>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Secciones">
+          <nav className="flex items-center gap-1" aria-label="Secciones">
             {SECCIONES.map((s) => (
               <a
                 key={s.id}
@@ -135,23 +133,30 @@ export function App() {
               Buscar
             </button>
           </nav>
-          <a
-            href={enlace('ajustes')}
-            onClick={() => tocar('ajustes')}
-            aria-label="Ajustes"
-            className={`vidrio pulsable grid h-9 w-9 place-items-center rounded-full lg:hidden ${activa === 'ajustes' ? 'vidrio-lente' : ''}`}
-          >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              {/* Rueda dentada clásica (Ajustes): contorno fino con 8 dientes y eje. */}
-              <path d="M19.05 10.11 L21.41 10.68 L21.41 13.32 L19.05 13.89 L18.32 15.65 L19.59 17.72 L17.72 19.59 L15.65 18.32 L13.89 19.05 L13.32 21.41 L10.68 21.41 L10.11 19.05 L8.35 18.32 L6.28 19.59 L4.41 17.72 L5.68 15.65 L4.95 13.89 L2.59 13.32 L2.59 10.68 L4.95 10.11 L5.68 8.35 L4.41 6.28 L6.28 4.41 L8.35 5.68 L10.11 4.95 L10.68 2.59 L13.32 2.59 L13.89 4.95 L15.65 5.68 L17.72 4.41 L19.59 6.28 L18.32 8.35 Z" strokeLinejoin="round" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </a>
         </div>
       </header>
 
       <main key={claveRuta(ruta)} className={entrada}>
         {ruta.pagina === 'spot' && <PaginaSpot key={ruta.id} id={ruta.id} perfil={perfil} favoritos={favoritos} volver={RAIZ[activa]} />}
+        {ruta.pagina === 'spots' && (
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 pt-2 lg:hidden">
+            <h1 className="m-0">
+              <Logo className="h-[30px]" />
+            </h1>
+            <a
+              href={enlace('ajustes')}
+              onClick={() => tocar('ajustes')}
+              aria-label="Ajustes"
+              className="vidrio pulsable grid h-10 w-10 place-items-center rounded-full"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                {/* Rueda dentada clásica (Ajustes): contorno fino con 8 dientes y eje. */}
+                <path d="M19.05 10.11 L21.41 10.68 L21.41 13.32 L19.05 13.89 L18.32 15.65 L19.59 17.72 L17.72 19.59 L15.65 18.32 L13.89 19.05 L13.32 21.41 L10.68 21.41 L10.11 19.05 L8.35 18.32 L6.28 19.59 L4.41 17.72 L5.68 15.65 L4.95 13.89 L2.59 13.32 L2.59 10.68 L4.95 10.11 L5.68 8.35 L4.41 6.28 L6.28 4.41 L8.35 5.68 L10.11 4.95 L10.68 2.59 L13.32 2.59 L13.89 4.95 L15.65 5.68 L17.72 4.41 L19.59 6.28 L18.32 8.35 Z" strokeLinejoin="round" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </a>
+          </div>
+        )}
         {ruta.pagina === 'spots' && (
           <Cargando estado={resumen}>{(d) => <ListaSpots resumen={d.resumen} favoritos={favoritos} ahora={Date.parse(d.generado)} emitida={d.emitida} />}</Cargando>
         )}
@@ -334,7 +339,7 @@ function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarN
             ))}
             <li>Boyas: Puertos del Estado vía Copernicus Marine Service</li>
             <li>Fotos aéreas: PNOA cedido por © Instituto Geográfico Nacional</li>
-            <li>Mapa: © colaboradores de OpenStreetMap, teselas OpenFreeMap</li>
+            <li>Mapa: © colaboradores de OpenStreetMap (ODbL) · © OpenMapTiles · teselas de OpenFreeMap</li>
           </ul>
         </div>
       </section>

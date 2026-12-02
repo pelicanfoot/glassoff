@@ -18,7 +18,7 @@ export function Buscador({ spots, onCerrar }: { spots: ResumenSpotWeb[]; onCerra
   };
   return (
     <div className="aparecer fixed inset-0 z-50 flex flex-col bg-[color:var(--vidrio-fondo-fuerte)] backdrop-blur-3xl backdrop-saturate-150" role="dialog" aria-modal="true" aria-label="Buscar spot">
-      <div className="bajar flex items-center gap-2 px-3 pb-2 pt-[calc(10px+env(safe-area-inset-top))]">
+      <div className="bajar flex items-center gap-2 px-3 pb-2 pt-[calc(var(--alto-cabecera)+4px)]">
         <form
           role="search"
           action="#"

@@ -9,6 +9,9 @@ import { diaCorto, horaLocal, textoRango } from '../formato.ts';
 import { useIndicador, vibrar } from '../movimiento.ts';
 import { TarjetaSpot, fila, type Momento } from './Inicio.tsx';
 
+/** Margen izquierdo del carrusel (el mismo que el resto de la pantalla): las tarjetas se alinean ahí. */
+const MARGEN_CARRUSEL = 16;
+
 const OPCIONES: Array<{ id: Momento; texto: string }> = [
   { id: 'proximas', texto: 'Ahora' },
   { id: 'hoy', texto: 'Hoy' },
@@ -122,7 +125,7 @@ export function PaginaMapa({
   const centrar = (id: string, suave: boolean) => {
     const c = carrusel.current;
     const t = tarjetaDe(id);
-    if (c && t) desplazar(t.offsetLeft - (c.clientWidth - t.offsetWidth) / 2, suave);
+    if (c && t) desplazar(t.offsetLeft - MARGEN_CARRUSEL, suave);
   };
 
   // Mientras deslizas, la tarjeta central se marca en el mapa (con un toque de vibración por
@@ -135,10 +138,11 @@ export function PaginaMapa({
     let t: ReturnType<typeof setTimeout> | undefined;
     let cuadro = 0;
     const central = () => {
-      const medio = c.scrollLeft + c.clientWidth / 2;
+      // Tarjeta "activa": la alineada al margen izquierdo (o la última, si ya no se puede avanzar).
+      const max = c.scrollWidth - c.clientWidth;
       let mejor: { id: string; d: number } | null = null;
       for (const el of c.querySelectorAll<HTMLElement>('[data-id]')) {
-        const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - medio);
+        const d = Math.abs(Math.min(max, el.offsetLeft - MARGEN_CARRUSEL) - c.scrollLeft);
         if (!mejor || d < mejor.d) mejor = { id: el.dataset.id!, d };
       }
       return mejor?.id ?? null;
@@ -361,11 +365,11 @@ export function PaginaMapa({
       {/* Carrusel de spots del encuadre */}
       <div
         ref={carrusel}
-        className="sin-barra absolute inset-x-0 bottom-[calc(86px+env(safe-area-inset-bottom))] z-20 flex lg:bottom-3 snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[7%] lg:px-[calc(50%-190px)]"
+        className="sin-barra absolute inset-x-0 bottom-[calc(86px+env(safe-area-inset-bottom))] z-20 flex scroll-px-4 snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-4 lg:bottom-3"
         aria-label="Spots en el mapa"
       >
         {tarjetas.map((f) => (
-          <div key={f.spot.id} data-id={f.spot.id} className="flex w-[86%] max-w-[380px] shrink-0 snap-center [&>a]:flex-1">
+          <div key={f.spot.id} data-id={f.spot.id} className="flex w-[86%] max-w-[380px] shrink-0 snap-start [&>a]:flex-1">
             <TarjetaSpot f={f} favoritos={favoritos} />
           </div>
         ))}

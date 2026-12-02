@@ -5,7 +5,7 @@ import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
 import { BandaModelos } from '../componentes/BandaModelos.tsx';
 import { Brujula } from '../componentes/Brujula.tsx';
 import { ChipNota, Confianza, Estrella, Flecha, Lente, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
-import { useDeslizarParaVolver, useIndicador, useTituloGrande, vibrar } from '../movimiento.ts';
+import { useDeslizarParaVolver, useIndicador, vibrar } from '../movimiento.ts';
 
 // Mapa satélite a pantalla completa: MapLibre se descarga solo al abrirlo.
 const MapaSpot = lazy(() => import('../componentes/MapaSpot.tsx'));
@@ -60,7 +60,6 @@ export function Spot({
   const escalaMax = Math.max(1.5, Math.ceil(Math.max(...horas.map((h) => h.alturaRompiente)) * 2) / 2);
   const inicioDia = Date.parse(`${fecha}T00:00:00Z`) - 2 * 3600_000;
   const luz = luzDelDia(fecha, spot.playa.lat, spot.playa.lon, spot.zonaHoraria);
-  const titulo = useTituloGrande<HTMLHeadingElement>(spot.nombre);
   const pantalla = useDeslizarParaVolver<HTMLDivElement>(() => {
     window.location.hash = volver;
   });
@@ -98,7 +97,7 @@ export function Spot({
         </div>
         <div className="mt-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 ref={titulo} className="truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
+            <h1 className="truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
             <p className="truncate text-[13.5px] text-tenue">{spot.localidad} · {NOMBRE_REGION[spot.region]}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
