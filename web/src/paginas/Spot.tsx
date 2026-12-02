@@ -291,7 +291,7 @@ export function Spot({
                   <div>
                     Agua a <strong className="tabular-nums">{num(actual.agua!)} °C</strong> → <strong>{traje.traje}</strong>
                   </div>
-                  {traje.extra && <div className="text-[12.5px] text-tinta-2">Y {traje.extra}.</div>}
+                  {traje.extra && <div className="text-[12.5px] text-tinta-2">{traje.extra}.</div>}
                 </div>
               </div>
             )}

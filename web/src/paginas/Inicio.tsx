@@ -146,7 +146,7 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
 
       <EscalaNotas />
 
-      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Fija los tuyos con la estrella'}>
+      <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Añade favoritos con la estrella'}>
         <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {destacados.map((s) => (
             <div key={s.id} className={`shrink-0 snap-start lg:w-auto lg:max-w-none ${destacados.length === 1 ? 'w-full' : 'w-[calc(100%-28px)] max-w-[420px]'}`}>

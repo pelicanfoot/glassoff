@@ -181,20 +181,20 @@ export function GraficoViento({ horas, seleccion }: { horas: HoraWeb[]; seleccio
           {seleccion.viento.rachas !== null && <> · rachas de {Math.round(seleccion.viento.rachas)} km/h</>}
         </p>
       )}
-      <p className="mt-1 text-[12px] text-tenue">km/h · barra = viento medio; raya = rachas · verde terral, ámbar cruzado, rojo de mar</p>
+      <p className="mt-1 text-[12px] text-tenue">Barras: viento medio (km/h). Línea: rachas. Verde: terral · ámbar: cruzado · rojo: de mar.</p>
     </figure>
   );
 }
 
-/** Neopreno recomendado según la temperatura del agua (orientativo; cada uno es más o menos friolero). */
+/** Neopreno recomendado según la temperatura del agua (orientativo). */
 export function neopreno(agua: number | null): { traje: string; extra: string | null } | null {
   if (agua === null) return null;
   if (agua >= 24) return { traje: 'Licra o bañador', extra: null };
   if (agua >= 21) return { traje: 'Shorty o 2/2 mm', extra: null };
   if (agua >= 18) return { traje: '3/2 mm', extra: null };
-  if (agua >= 15) return { traje: '4/3 mm', extra: 'escarpines si eres friolero' };
-  if (agua >= 12) return { traje: '5/4 mm', extra: 'escarpines' };
-  return { traje: '5/4 o 6/5 mm', extra: 'escarpines, guantes y capucha' };
+  if (agua >= 15) return { traje: '4/3 mm', extra: 'Escarpines opcionales' };
+  if (agua >= 12) return { traje: '5/4 mm', extra: 'Con escarpines' };
+  return { traje: '5/4 o 6/5 mm', extra: 'Con escarpines, guantes y capucha' };
 }
 
 const MAREA_TEXTO = {
@@ -250,10 +250,10 @@ export function GraficoBoya({ id, zona }: { id: string; zona: string }) {
     <figure ref={ref} className="mt-3">
       {tendencia && (
         <p className="mb-1 text-[13px]">
-          <strong>{tendencia === 'subiendo' ? '↗ Está subiendo' : tendencia === 'bajando' ? '↘ Está bajando' : '→ Estable'}</strong>
+          <strong>Tendencia: {tendencia === 'subiendo' ? 'al alza' : tendencia === 'bajando' ? 'a la baja' : 'estable'}</strong>
           <span className="text-tinta-2">
             {' '}
-            · {num(ultimo.hs)} m ahora
+            · {num(ultimo.hs)} m en la última medida
             {pAntes && periodo(pAntes) !== null && periodo(ultimo) !== null && <>, periodo de {num(periodo(pAntes), 0)} a {num(periodo(ultimo), 0)} s en 12 h</>}
           </span>
         </p>
