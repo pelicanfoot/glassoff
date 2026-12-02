@@ -42,7 +42,7 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
   return (
     <a
       href={`#/spot/${f.spot.id}`}
-      className="vidrio-plano pulsable flex min-h-[88px] overflow-hidden rounded-[22px] [--pulsar:0.98] [--retardo-pulsar:120ms]"
+      className="vidrio-plano pulsable flex min-h-[88px] overflow-hidden rounded-3xl [--pulsar:0.98] [--retardo-pulsar:120ms]"
     >
       <span className="w-1.5 shrink-0" style={{ background: f.m ? fondoNota(f.m.nota) : 'var(--c-borde)' }} aria-hidden="true" />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-3 pl-3.5 pr-1">
@@ -60,7 +60,7 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
               <span className="truncate text-[12.5px] text-tinta-2">{referenciaCorporal(f.alturaMax ?? f.alturaMin)}</span>
             </div>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px]">
-              <span className="rounded-md px-1.5 py-0.5 text-[12px] font-semibold" style={{ background: fondoNota(f.m.nota), color: textoNota(f.m.nota) }}>
+              <span className="rounded-full px-2 py-0.5 text-[12px] font-semibold" style={{ background: fondoNota(f.m.nota), color: textoNota(f.m.nota) }}>
                 {num(f.m.nota)} {etiquetaNota(f.m.nota, f.m.limitante, f.m.alturaRompiente)}
               </span>
               <span className="tabular-nums text-tenue">{hh(f.m.horaLocal)}</span>
@@ -91,7 +91,7 @@ const AMBITO: Record<Region, string> = {
 /** Selector de región con aspecto de píldora (el <select> nativo da la ruleta de iOS). */
 function SelectorRegion({ valor, cambiar }: { valor: Region | 'todas'; cambiar: (r: Region | 'todas') => void }) {
   return (
-    <label className="vidrio pulsable relative inline-flex h-11 items-center gap-2 rounded-full pl-4 pr-3">
+    <label className="vidrio pulsable relative inline-flex h-10 items-center gap-2 rounded-full pl-4 pr-3">
       <span className="text-[16px] font-semibold">{valor === 'todas' ? 'Toda España' : NOMBRE_CORTO[valor]}</span>
       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       <select
@@ -115,7 +115,7 @@ function Parte({ spots, ambito, emitida }: { spots: ResumenSpotWeb[]; ambito: st
   if (!t) return null;
   const hace = Math.max(0, Math.round((Date.now() - Date.parse(emitida)) / 3600_000));
   return (
-    <section className="vidrio-plano rounded-[28px] px-4 py-4" aria-label="Resumen">
+    <section className="vidrio-plano rounded-3xl p-4" aria-label="Resumen">
       <p className="flex items-center gap-2 text-[13px] text-tenue">
         <span className="font-bold tracking-[-0.04em] text-tinta">glassoff</span>
         · actualizado hace {hace === 0 ? 'menos de 1 h' : `${hace} h`}
@@ -148,7 +148,7 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
       <Seccion titulo={favs.length ? 'Tus favoritos' : 'Lo mejor ahora'} extra={favs.length ? undefined : 'Fija los tuyos con la estrella'}>
         <div className="desliza -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {destacados.map((s) => (
-            <div key={s.id} className="w-[91%] max-w-[420px] shrink-0 snap-center lg:w-auto lg:max-w-none">
+            <div key={s.id} className={`shrink-0 snap-start lg:w-auto lg:max-w-none ${destacados.length === 1 ? 'w-full' : 'w-[calc(100%-28px)] max-w-[420px]'}`}>
               <TarjetaGrande s={s} favorito={favoritos.esFavorito(s.id)} onFavorito={() => favoritos.alternar(s.id)} ahora={ahora} />
             </div>
           ))}
@@ -162,7 +162,7 @@ export function ListaSpots({ resumen, favoritos, ahora, emitida }: { resumen: Re
           ))}
         </div>
         {!verTodos && filas.length > 8 && (
-          <button onClick={() => setVerTodos(true)} className="vidrio pulsable mt-2 h-11 w-full rounded-full text-[14px] font-semibold">
+          <button onClick={() => setVerTodos(true)} className="vidrio pulsable mt-2 h-12 w-full rounded-full text-[14px] font-semibold">
             Ver los {filas.length} spots
           </button>
         )}

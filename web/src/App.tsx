@@ -107,12 +107,12 @@ export function App() {
   return (
     <div className={`min-h-dvh overflow-x-clip pt-[var(--alto-cabecera)] lg:pb-0 ${ruta.pagina === 'mapa' ? '' : 'pb-[calc(84px+env(safe-area-inset-bottom))]'}`}>
       {/*
-        Cabecera. En el móvil es solo una franja opaca bajo la barra de estado: iOS 26 difumina
-        esa zona y lo que haya en ella (no se puede desactivar desde una web), así que no se pone
-        nada ahí; el título grande y la rueda van en el contenido, como en las apps de Apple.
+        Cabecera. En el móvil no hay barra: iOS 26 difumina la zona de la barra de estado y lo que
+        haya en ella (no se puede desactivar desde una web). El fondo llega hasta arriba y el
+        título grande y la rueda van en el contenido, como en las apps de Apple.
         En pantallas grandes, barra completa con el logo y las secciones.
       */}
-      <header className="fixed inset-x-0 top-0 z-30 h-[var(--alto-cabecera)] bg-[color:var(--c-cabecera)] lg:border-b lg:border-[color:var(--c-borde-cabecera)]">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[var(--alto-cabecera)] lg:pointer-events-auto lg:border-b lg:border-[color:var(--c-borde-cabecera)] lg:bg-[color:var(--c-cabecera)]">
         <div className="relative mx-auto hidden h-full max-w-6xl items-center justify-between px-4 lg:flex">
           <a href={enlace('spots')} onClick={() => tocar('spots')} aria-label="Glassoff, inicio">
             <Logo />
@@ -264,7 +264,7 @@ function Cargando<T>({ estado, children }: { estado: Estado<T>; children: (d: T)
   return (
     <div className="mx-auto max-w-3xl space-y-3 px-4 py-5" aria-busy="true" aria-label="Cargando">
       {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="h-[88px] animate-pulse rounded-xl bg-superficie-2" />
+        <div key={i} className="h-[88px] animate-pulse rounded-3xl bg-superficie-2" />
       ))}
     </div>
   );

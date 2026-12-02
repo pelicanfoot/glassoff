@@ -41,7 +41,7 @@ export function TarjetaGrande({
   return (
     <a
       href={`#/spot/${s.id}`}
-      className="pulsable relative block overflow-hidden rounded-[30px] [--pulsar:0.975] [--retardo-pulsar:120ms] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] ring-1 ring-black/10"
+      className="pulsable relative block overflow-hidden rounded-[28px] [--pulsar:0.975] [--retardo-pulsar:120ms] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] ring-1 ring-black/10"
     >
       {/* La foto ocupa toda la tarjeta; el panel de cristal deja ver el mar desenfocado detrás. */}
       <FotoAerea lat={s.lat} lon={s.lon} alto={560} centroY={84} atribucion="arriba" className="absolute! inset-x-0 top-0" />
@@ -51,7 +51,7 @@ export function TarjetaGrande({
         </span>
       </div>
 
-      <div className="vidrio-plano mx-1.5 mb-1.5 rounded-[24px]">
+      <div className="vidrio-plano mx-1.5 mb-1.5 rounded-[22px]">
       <div className="px-4 pb-3 pt-3.5">
         <div className="flex items-center justify-between gap-2">
           <h3 className="truncate text-[20px] font-bold tracking-[-0.02em]">{s.nombre}</h3>

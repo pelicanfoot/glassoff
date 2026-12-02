@@ -62,11 +62,10 @@
 
 :root {
   /*
-   * Cabecera fija. Móvil: franja opaca y vacía bajo la barra de estado (+24 px). iOS 26 y
-   * posteriores difuminan esa zona y lo que haya en ella sin que una web pueda evitarlo; así no
-   * queda nada importante dentro y el contenido no asoma por debajo. Opaca y sin
-   * backdrop-filter: Safari usa su color para la barra de estado. Ver bugs.webkit.org 301756 y
-   * 301994. Pantallas grandes: barra de 56 px con el logo y las secciones.
+   * Espacio superior. Móvil: sin barra; el contenido empieza 24 px por debajo de la barra de
+   * estado, porque iOS 26 y posteriores difuminan esa zona y lo que haya en ella sin que una web
+   * pueda evitarlo (bugs.webkit.org 301756 y 301994). Pantallas grandes: barra de 56 px con el
+   * logo y las secciones.
    */
   --alto-cabecera: calc(env(safe-area-inset-top) + 24px);
   --c-cabecera: #f2f4f6;
