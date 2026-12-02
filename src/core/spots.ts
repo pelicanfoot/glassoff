@@ -49,6 +49,8 @@ export const esquemaSpot = z
     confianza: z.enum(['alta', 'media', 'baja']),
     notasConfianza: z.string().optional().default(''),
     verificado: z.boolean(),
+    /** Webcam pública del spot (opcional): página donde se ve en directo y quién la ofrece. */
+    camara: z.object({ url: z.string().url(), fuente: z.string() }).optional(),
   })
   .strict();
 

@@ -2,7 +2,7 @@ import { creditos } from '@core/openmeteo/modelos.ts';
 import { usePrevision, useResumen, type Estado } from './api.ts';
 import { Fiabilidad } from './paginas/Fiabilidad.tsx';
 import { Lente, Logo } from './componentes/basicos.tsx';
-import { useIndicador, vibrar } from './movimiento.ts';
+import { useIndicador, useTituloBarra, vibrar } from './movimiento.ts';
 import {
   useFavoritos, useNivel, useRuta, useTema,
   type Ruta,
@@ -85,6 +85,7 @@ export function App() {
   const perfil = nivel(idNivel).perfil;
   const resumen = useResumen(idNivel);
   const { seccion: activa, enlace, tocar } = useSecciones(ruta);
+  const tituloBarra = useTituloBarra();
   const [buscando, setBuscando] = useState(false);
   const entrada = useEntrada(ruta);
   const [mapaVisitado, setMapaVisitado] = useState(ruta.pagina === 'mapa');
@@ -107,10 +108,17 @@ export function App() {
   return (
     <div className={`min-h-dvh overflow-x-clip pt-[var(--alto-cabecera)] lg:pb-0 ${ruta.pagina === 'mapa' ? '' : 'pb-[calc(84px+env(safe-area-inset-bottom))]'}`}>
       <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--c-borde-cabecera)] bg-[color:var(--c-cabecera)] pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
+        <div className="relative mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
           <a href={enlace('spots')} onClick={() => tocar('spots')} aria-label="Glassoff, inicio" className="[transform:translateZ(0)]">
             <Logo />
           </a>
+          {/* Título de la pantalla en pequeño cuando el grande sale por arriba (como en iOS). */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-1/2 flex max-w-[50%] -translate-x-1/2 items-center truncate text-[16px] font-semibold tracking-[-0.01em] transition-all duration-300 lg:hidden ${tituloBarra ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0'}`}
+          >
+            <span className="truncate">{tituloBarra}</span>
+          </span>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Secciones">
             {SECCIONES.map((s) => (
               <a

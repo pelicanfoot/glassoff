@@ -68,8 +68,19 @@ jobs:
         with:
           path: dist/web
 
+      # A veces GitHub aún no "ve" el paquete recién subido ("No artifacts named github-pages"):
+      # si el despliegue falla, se espera un poco y se reintenta una vez.
       - name: Desplegar en GitHub Pages
         id: despliegue
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes de reintentar
+        if: steps.despliegue.outcome == 'failure'
+        run: sleep 45
+
+      - name: Desplegar en GitHub Pages (reintento)
+        if: steps.despliegue.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # En repositorios públicos, GitHub desactiva los workflows programados tras 60 días sin

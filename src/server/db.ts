@@ -256,6 +256,18 @@ export class BaseDeDatos {
     };
   }
 
+  /** Serie reciente de una boya (para el gráfico de las últimas horas en la web). */
+  observacionesRecientes(boyaId: string, desde: Date): Array<{ t: string; hs: number | null; tp: number | null; tm: number | null; dir: number | null }> {
+    return (
+      this.db
+        .prepare(
+          `SELECT tiempo, hs, tp, tm, dir FROM observaciones_boya
+           WHERE boya_id = ? AND hs IS NOT NULL AND tiempo >= ? ORDER BY tiempo`,
+        )
+        .all(boyaId, desde.toISOString().slice(0, 16) + 'Z') as Array<{ tiempo: string; hs: number | null; tp: number | null; tm: number | null; dir: number | null }>
+    ).map((f) => ({ t: f.tiempo, hs: f.hs, tp: f.tp, tm: f.tm, dir: f.dir }));
+  }
+
   /** Guarda previsiones en puntos de boya (verificación). */
   guardarPrevisionesBoya(filas: FilaPrevisionBoya[]): number {
     const st = this.db.prepare(

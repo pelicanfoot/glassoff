@@ -5,11 +5,12 @@ import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
 import { BandaModelos } from '../componentes/BandaModelos.tsx';
 import { Brujula } from '../componentes/Brujula.tsx';
 import { ChipNota, Confianza, Estrella, Flecha, Lente, Tarjeta, Viento, fondoNota, textoNota } from '../componentes/basicos.tsx';
-import { useIndicador, vibrar } from '../movimiento.ts';
+import { useDeslizarParaVolver, useIndicador, useTituloGrande, vibrar } from '../movimiento.ts';
 
 // Mapa satélite a pantalla completa: MapLibre se descarga solo al abrirlo.
 const MapaSpot = lazy(() => import('../componentes/MapaSpot.tsx'));
 import { GraficoDia } from '../componentes/GraficoDia.tsx';
+import { GraficoBoya, GraficoSwells, GraficoViento, cuandoFunciona, luzDelDia, neopreno } from '../componentes/Detalle.tsx';
 import { useBoya } from '../api.ts';
 import { CurvaMarea } from '../componentes/Marea.tsx';
 import { FotoAerea } from '../componentes/FotoAerea.tsx';
@@ -58,9 +59,15 @@ export function Spot({
   const hSel = horasDia.find((h) => h.tiempo === sel) ?? horasDia.find((h) => h.tiempo === dia?.mejor?.tiempo) ?? horasDia[0];
   const escalaMax = Math.max(1.5, Math.ceil(Math.max(...horas.map((h) => h.alturaRompiente)) * 2) / 2);
   const inicioDia = Date.parse(`${fecha}T00:00:00Z`) - 2 * 3600_000;
+  const luz = luzDelDia(fecha, spot.playa.lat, spot.playa.lon, spot.zonaHoraria);
+  const titulo = useTituloGrande<HTMLHeadingElement>(spot.nombre);
+  const pantalla = useDeslizarParaVolver<HTMLDivElement>(() => {
+    window.location.hash = volver;
+  });
+  const traje = neopreno(actual.agua);
 
   return (
-    <div className="mx-auto max-w-3xl pb-6">
+    <div ref={pantalla} className="mx-auto max-w-3xl pb-6">
       {/* Cabecera del spot: foto aérea */}
       <div className="px-4 pt-3">
         <div className="pulsable overflow-hidden rounded-3xl ring-1 ring-borde [--pulsar:0.985]">
@@ -91,9 +98,25 @@ export function Spot({
         </div>
         <div className="mt-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
+            <h1 ref={titulo} className="truncate text-[28px] font-bold leading-tight tracking-[-0.03em]">{spot.nombre}</h1>
             <p className="truncate text-[13.5px] text-tenue">{spot.localidad} · {NOMBRE_REGION[spot.region]}</p>
           </div>
+          <div className="flex shrink-0 items-center gap-2">
+          {spot.camara && (
+            <a
+              href={spot.camara.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`Cámara en directo (${spot.camara.fuente})`}
+              aria-label={`Ver la cámara en directo (${spot.camara.fuente})`}
+              className="vidrio vidrio-fuerte pulsable grid h-10 w-10 shrink-0 place-items-center rounded-full"
+            >
+              <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="6.5" width="13" height="11" rx="2.5" />
+                <path d="m16 10.5 5-3v9l-5-3z" />
+              </svg>
+            </a>
+          )}
           <a
             href={urlComoLlegar(spot.playa.lat, spot.playa.lon, spot.nombre)}
             target="_blank"
@@ -105,6 +128,7 @@ export function Spot({
             </svg>
             Cómo llegar
           </a>
+          </div>
         </div>
       </div>
 
@@ -199,6 +223,19 @@ export function Spot({
           <Leyenda />
         </Tarjeta>
 
+        <Tarjeta titulo="Swells" extra={hSel && <span className="text-[12px] text-tenue">a las {hh(hSel.hora)}</span>}>
+          <GraficoSwells horas={horasDia} seleccion={hSel} />
+        </Tarjeta>
+
+        <Tarjeta titulo="Viento" extra={luz && <span className="text-[12px] tabular-nums text-tenue">☀︎ {luz.salida} – {luz.puesta}</span>}>
+          <GraficoViento horas={horasDia} seleccion={hSel} />
+          {luz && (
+            <p className="mt-2 text-[12.5px] text-tinta-2">
+              Primera luz <strong className="tabular-nums text-tinta">{luz.primeraLuz}</strong> · última luz <strong className="tabular-nums text-tinta">{luz.ultimaLuz}</strong>
+            </p>
+          )}
+        </Tarjeta>
+
         <Tarjeta titulo="Marea">
           {spot.marea && prev.mareas.length > 0 ? (
             <CurvaMarea prev={prev} ahora={ahora} desde={inicioDia} hasta={inicioDia + 26 * 3600_000} />
@@ -243,9 +280,28 @@ export function Spot({
 
         <div className="grid gap-4 md:grid-cols-2">
           <Tarjeta titulo="Boya más cercana">
-            {prev.boya ? <Boya boya={prev.boya} zona={spot.zonaHoraria} ahora={ahora} /> : <p className="text-[14px] text-tenue">Sin boyas cerca.</p>}
+            {prev.boya ? (
+              <>
+                <Boya boya={prev.boya} zona={spot.zonaHoraria} ahora={ahora} />
+                <GraficoBoya id={prev.boya.id} zona={spot.zonaHoraria} />
+              </>
+            ) : (
+              <p className="text-[14px] text-tenue">Sin boyas cerca.</p>
+            )}
           </Tarjeta>
           <Tarjeta titulo="Ficha del spot">
+            <p className="mb-3 text-[14px] leading-snug">{cuandoFunciona(spot)}</p>
+            {traje && (
+              <div className="mb-3 flex items-center gap-3 rounded-2xl bg-[color:var(--vidrio-lente)] px-3 py-2.5">
+                <span className="text-[22px]" aria-hidden="true">🌊</span>
+                <div className="min-w-0 text-[13.5px]">
+                  <div>
+                    Agua a <strong className="tabular-nums">{num(actual.agua!)} °C</strong> → <strong>{traje.traje}</strong>
+                  </div>
+                  {traje.extra && <div className="text-[12.5px] text-tinta-2">Y {traje.extra}.</div>}
+                </div>
+              </div>
+            )}
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-[13.5px]">
               <Dato titulo="Mira hacia">{cardinal(spot.orientacion)} ({spot.orientacion}°)</Dato>
               <Dato titulo="Ventana">{spot.ventanaSwell.desde}°–{spot.ventanaSwell.hasta}°</Dato>
