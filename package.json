@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "h5wasm": "^0.10.3",
+    "lucide-react": "^1.86.0",
     "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

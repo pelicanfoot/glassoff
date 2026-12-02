@@ -1,4 +1,5 @@
 import { creditos } from '@core/openmeteo/modelos.ts';
+import { Icono } from './componentes/Iconos.tsx';
 import { usePrevision, useResumen, type Estado } from './api.ts';
 import { Fiabilidad } from './paginas/Fiabilidad.tsx';
 import { Lente, Logo } from './componentes/basicos.tsx';
@@ -17,12 +18,11 @@ import { Buscador } from './componentes/Buscador.tsx';
 const PaginaMapa = lazy(() => import('./paginas/PaginaMapa.tsx').then((m) => ({ default: m.PaginaMapa })));
 import { Spot } from './paginas/Spot.tsx';
 
-const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'ajustes'; texto: string; href: string; icono: React.ReactNode }> = [
-  // Spots: tres olas (propias, trazo redondeado como el resto de iconos).
-  { id: 'spots', texto: 'Spots', href: '#/', icono: <path d="M3 7.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 4.3-1.6 5 -0.9M3 12.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 4.3-1.6 5-0.9M3 17.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 4.3-1.6 5-0.9" /> },
-  { id: 'mapa', texto: 'Mapa', href: '#/mapa', icono: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" /> },
-  { id: 'favoritos', texto: 'Favoritos', href: '#/favoritos', icono: <path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z" /> },
-  { id: 'ajustes', texto: 'Ajustes', href: '#/ajustes', icono: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></> },
+const SECCIONES: Array<{ id: 'spots' | 'mapa' | 'favoritos' | 'ajustes'; texto: string; href: string }> = [
+  { id: 'spots', texto: 'Spots', href: '#/' },
+  { id: 'mapa', texto: 'Mapa', href: '#/mapa' },
+  { id: 'favoritos', texto: 'Favoritos', href: '#/favoritos' },
+  { id: 'ajustes', texto: 'Ajustes', href: '#/ajustes' },
 ];
 
 type Seccion = 'spots' | 'mapa' | 'favoritos' | 'ajustes';
@@ -149,11 +149,7 @@ export function App() {
               aria-label="Ajustes"
               className="vidrio pulsable grid h-10 w-10 place-items-center rounded-full"
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                {/* Rueda dentada clásica (Ajustes): contorno fino con 8 dientes y eje. */}
-                <path d="M19.05 10.11 L21.41 10.68 L21.41 13.32 L19.05 13.89 L18.32 15.65 L19.59 17.72 L17.72 19.59 L15.65 18.32 L13.89 19.05 L13.32 21.41 L10.68 21.41 L10.11 19.05 L8.35 18.32 L6.28 19.59 L4.41 17.72 L5.68 15.65 L4.95 13.89 L2.59 13.32 L2.59 10.68 L4.95 10.11 L5.68 8.35 L4.41 6.28 L6.28 4.41 L8.35 5.68 L10.11 4.95 L10.68 2.59 L13.32 2.59 L13.89 4.95 L15.65 5.68 L17.72 4.41 L19.59 6.28 L18.32 8.35 Z" strokeLinejoin="round" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+              <Icono nombre="ajustes" />
             </a>
           </div>
         )}
@@ -200,9 +196,7 @@ export function App() {
               aria-current={activa === s.id ? 'page' : undefined}
               className={`pulsable relative flex flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-semibold transition-colors ${activa === s.id ? 'text-tinta' : 'text-tinta-2'}`}
             >
-              <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {s.icono}
-              </svg>
+              <Icono nombre={s.id} className="h-[22px] w-[22px]" />
               {s.texto}
             </a>
           ))}
@@ -212,10 +206,7 @@ export function App() {
           aria-label="Buscar spot"
           className="vidrio vidrio-fuerte pulsable pointer-events-auto grid h-[64px] w-[64px] shrink-0 place-items-center rounded-full"
         >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="m20 20-4.2-4.2" />
-          </svg>
+          <Icono nombre="buscar" className="h-[22px] w-[22px]" />
         </button>
       </div>
 
@@ -319,29 +310,38 @@ function Ajustes({ nivelActual, cambiarNivel }: { nivelActual: IdNivel; cambiarN
         <h2 className={titulo}>Fiabilidad</h2>
         <a href="#/fiabilidad" className="vidrio-plano pulsable flex items-center gap-3 rounded-3xl p-4">
           <span className="vidrio-lente grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>
+            <Icono nombre="grafica" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-semibold">¿Cuánto acierta Glassoff?</span>
             <span className="block text-[12.5px] text-tenue">Cada modelo frente a las boyas de Puertos del Estado y propuestas de calibración</span>
           </span>
-          <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-tenue" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          <Icono nombre="derecha" className="h-4 w-4 shrink-0 text-tenue" />
         </a>
       </section>
 
       <section>
         <h2 className={titulo}>Fuentes de datos</h2>
-        <div className="vidrio-plano space-y-2 rounded-3xl p-4 text-[12.5px] leading-relaxed text-tinta-2">
-          <p className="font-semibold text-tinta">Glassoff · uso personal, no comercial</p>
-          <ul className="space-y-1">
-            {creditos().map((c) => (
-              <li key={c}>{c}</li>
+        {/* Filas agrupadas, como los ajustes de iOS: qué dato · de quién. */}
+        <div className="vidrio-plano rounded-3xl px-4 py-1">
+          <ul className="divide-y divide-[color:var(--c-borde)] text-[13px]">
+            {[
+              ...creditos().map((c) => {
+                const i = c.indexOf(':');
+                return i > 0 ? { que: c.slice(0, i), quien: c.slice(i + 1).trim() } : { que: c, quien: '' };
+              }),
+              { que: 'Boyas', quien: 'Puertos del Estado vía Copernicus Marine Service' },
+              { que: 'Fotos aéreas', quien: 'PNOA cedido por © Instituto Geográfico Nacional' },
+              { que: 'Mapa', quien: '© colaboradores de OpenStreetMap (ODbL) · © OpenMapTiles · teselas de OpenFreeMap' },
+            ].map((f) => (
+              <li key={f.que} className="flex gap-3 py-2.5">
+                <span className="w-[34%] shrink-0 font-medium text-tinta">{f.que}</span>
+                <span className="min-w-0 flex-1 text-tinta-2">{f.quien}</span>
+              </li>
             ))}
-            <li>Boyas: Puertos del Estado vía Copernicus Marine Service</li>
-            <li>Fotos aéreas: PNOA cedido por © Instituto Geográfico Nacional</li>
-            <li>Mapa: © colaboradores de OpenStreetMap (ODbL) · © OpenMapTiles · teselas de OpenFreeMap</li>
           </ul>
         </div>
+        <p className="mt-2 px-1 text-[12px] text-tenue">Glassoff es de uso personal y no comercial.</p>
       </section>
     </div>
   );

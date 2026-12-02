@@ -1,4 +1,6 @@
 import type { NivelConfianza } from '@core/confianza.ts';
+import { Star } from 'lucide-react';
+import { TRAZO_ICONO } from './Iconos.tsx';
 import { nivelDeNota } from '@core/valoracion/escala.ts';
 import type { TipoViento } from '@core/valoracion/valoracion.ts';
 import { useState } from 'react';
@@ -34,15 +36,14 @@ export function Logo({ className = 'h-5' }: { className?: string }) {
 export function EscalaNotas({ className = '' }: { className?: string }) {
   return (
     <div className={className} aria-label="Escala de notas de 0 a 5">
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+      <div className="grid grid-cols-6 gap-1.5">
         {[0, 1, 2, 3, 4, 5].map((p) => (
-          <div
-            key={p}
-            className="flex h-7 min-w-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold"
-            style={{ background: `var(--n${p})`, color: `var(--n${p}-t)` }}
-          >
-            <span className="tabular-nums opacity-80">{p}</span>
-            <span className="truncate">{nivelDeNota(p).etiqueta}</span>
+          <div key={p} className="min-w-0 text-center">
+            <div className="flex h-7 items-center justify-center rounded-full text-[13px] font-bold tabular-nums" style={{ background: `var(--n${p})`, color: `var(--n${p}-t)` }}>
+              {p}
+            </div>
+            {/* Mismo alto para todos los nombres (2 líneas): nada queda descolocado. */}
+            <div className="mt-1.5 flex h-[26px] items-start justify-center text-[10.5px] font-medium leading-[13px] text-tinta-2">{nivelDeNota(p).etiqueta}</div>
           </div>
         ))}
       </div>
@@ -151,15 +152,13 @@ export function Estrella({ activa, onClick, nombre, clara = false }: { activa: b
       aria-label={activa ? `Quitar ${nombre} de favoritos` : `Añadir ${nombre} a favoritos`}
       className={`pulsable grid h-9 w-9 shrink-0 place-items-center rounded-full [--pulsar:0.85] ${clara ? 'text-white' : 'text-tenue hover:bg-superficie-2 hover:text-tinta'}`}
     >
-      <svg viewBox="0 0 24 24" className={`h-5 w-5 ${latido ? 'latido' : ''}`} onAnimationEnd={() => setLatido(false)} aria-hidden="true">
-        <path
-          d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"
-          fill={activa ? (clara ? '#fff' : 'var(--c-marca)') : 'none'}
-          stroke={activa ? (clara ? '#fff' : 'var(--c-marca)') : 'currentColor'}
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Star
+        className={`h-5 w-5 ${latido ? 'latido' : ''} ${activa && !clara ? 'text-marca' : ''}`}
+        strokeWidth={TRAZO_ICONO}
+        fill={activa ? 'currentColor' : 'none'}
+        onAnimationEnd={() => setLatido(false)}
+        aria-hidden="true"
+      />
     </button>
   );
 }

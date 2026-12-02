@@ -211,21 +211,6 @@ export function useSerieBoya(id: string | null): Estado<{ generado: string; seri
   return useFichero(id ? `${BASE}boyas/${encodeURIComponent(id)}.json` : null, 30);
 }
 
-/** Campo de oleaje para la capa del mapa (rejilla frente a la costa, cada 3 h, 72 h). */
-export interface OleajeMapa {
-  generado: string;
-  modelo: string;
-  tiempos: string[];
-  puntos: Array<[number, number]>;
-  altura: Array<Array<number | null>>;
-  direccion: Array<Array<number | null>>;
-  periodo: Array<Array<number | null>>;
-}
-
-export function useOleaje(activa: boolean): Estado<OleajeMapa> {
-  return useFichero<OleajeMapa>(activa ? `${BASE}oleaje.json` : null, 60);
-}
-
 // --- Fiabilidad -------------------------------------------------------------
 
 export interface MetricaWeb {

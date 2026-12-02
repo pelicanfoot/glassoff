@@ -1,4 +1,5 @@
 import { REGIONES, type Region } from '@core/spots.ts';
+import { Icono } from '../componentes/Iconos.tsx';
 import { etiquetaNota } from '@core/valoracion/escala.ts';
 import type { MomentoWeb, ResumenSpotWeb } from '@core/web.ts';
 import { resumenTexto } from '@core/resumen-texto.ts';
@@ -93,7 +94,7 @@ function SelectorRegion({ valor, cambiar }: { valor: Region | 'todas'; cambiar: 
   return (
     <label className="vidrio pulsable relative inline-flex h-10 items-center gap-2 rounded-full pl-4 pr-3">
       <span className="text-[16px] font-semibold">{valor === 'todas' ? 'Toda España' : NOMBRE_CORTO[valor]}</span>
-      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <Icono nombre="abajo" className="h-4 w-4" />
       <select
         aria-label="Región"
         value={valor}

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Icono } from '../componentes/Iconos.tsx';
 import { REGIONES } from '@core/spots.ts';
 import { useCalibracion, useFiabilidad, type MetricaWeb, type RespuestaCalibracion, type RespuestaFiabilidad } from '../api.ts';
 import { Tarjeta } from '../componentes/basicos.tsx';
@@ -54,7 +55,7 @@ export function Fiabilidad() {
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-5">
       <div>
         <a href="#/ajustes" className="pulsable -ml-1 mb-1 inline-flex items-center gap-1 text-[14px] font-medium text-tenue">
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          <Icono nombre="volver" className="h-4 w-4" />
           Ajustes
         </a>
         <h1 className="text-[30px] font-bold tracking-[-0.03em]">Fiabilidad</h1>
@@ -249,37 +250,30 @@ function Calibracion({ datos }: { datos: RespuestaCalibracion }) {
         Ningún ajuste se aplica automáticamente. Estas son las mejoras posibles, evaluadas con los últimos 20 días, que el ajuste no ha utilizado.
       </p>
       {filas.length > 0 ? (
-        <div className="-mx-1 mt-3 overflow-x-auto px-1">
-          <table className="w-full min-w-[460px] text-[13px]">
-            <thead>
-              <tr className="text-[11px] uppercase tracking-wide text-tenue">
-                <th className="pb-1 text-left font-medium">Región</th>
-                <th className="pb-1 text-right font-medium">Error hoy</th>
-                <th className="pb-1 text-right font-medium">Reponderando</th>
-                <th className="pb-1 text-right font-medium">+ ECMWF</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filas.map((f) => (
-                <tr key={f.region} className="border-t border-borde align-top">
-                  <td className="py-1.5">
-                    <div className="font-medium">{f.region === 'todas' ? 'Toda España' : NOMBRE_CORTO[f.region as keyof typeof NOMBRE_CORTO]}</div>
-                    <div className="text-[11.5px] text-tenue">{Object.entries(f.ponderado.pesos).map(([k, v]) => `${CORTO[k] ?? k} ${Math.round(v * 100)}%`).join(' · ')}</div>
-                  </td>
-                  <td className="py-1.5 text-right tabular-nums">±{num(f.actual.mae, 2)} m</td>
-                  <td className="py-1.5 text-right tabular-nums">
-                    ±{num(f.ponderado.mae, 2)} m
-                    {f.mejora >= 0.05 && <div className="text-[11.5px] font-semibold text-bien">−{Math.round(f.mejora * 100)} %</div>}
-                  </td>
-                  <td className="py-1.5 text-right tabular-nums">
-                    ±{num(f.conEcmwf.mae, 2)} m
-                    {f.mejoraConEcmwf >= 0.05 && <div className="text-[11.5px] font-semibold text-bien">−{Math.round(f.mejoraConEcmwf * 100)} %</div>}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        // En el móvil no cabe una tabla de 4 columnas: cada región es un bloque con sus 3 cifras.
+        <ul className="mt-3 divide-y divide-[color:var(--c-borde)]">
+          {filas.map((f) => (
+            <li key={f.region} className="py-3 first:pt-1">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[14.5px] font-semibold">{f.region === 'todas' ? 'Toda España' : NOMBRE_CORTO[f.region as keyof typeof NOMBRE_CORTO]}</span>
+                <span className="truncate text-[11.5px] text-tenue">{Object.entries(f.ponderado.pesos).map(([k, v]) => `${CORTO[k] ?? k} ${Math.round(v * 100)}%`).join(' · ')}</span>
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-2 text-[13px] tabular-nums">
+                {[
+                  { t: 'Hoy', mae: f.actual.mae, mejora: null },
+                  { t: 'Reponderando', mae: f.ponderado.mae, mejora: f.mejora },
+                  { t: '+ ECMWF', mae: f.conEcmwf.mae, mejora: f.mejoraConEcmwf },
+                ].map((c) => (
+                  <div key={c.t} className="rounded-2xl bg-[color:var(--vidrio-lente)] px-2.5 py-2">
+                    <div className="text-[10.5px] font-semibold uppercase tracking-wide text-tenue">{c.t}</div>
+                    <div className="mt-0.5 font-semibold">±{num(c.mae, 2)} m</div>
+                    {c.mejora !== null && c.mejora >= 0.05 && <div className="text-[11.5px] font-semibold text-bien">−{Math.round(c.mejora * 100)} %</div>}
+                  </div>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
       ) : (
         <p className="mt-2 text-[13px] text-tenue">Aún no hay datos de verificación suficientes.</p>
       )}

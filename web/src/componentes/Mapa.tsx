@@ -7,7 +7,6 @@ maplibregl.setWorkerUrl(urlWorker);
 import { useEffect, useRef } from 'react';
 import { nivelDeNota } from '@core/valoracion/escala.ts';
 import { num } from '../formato.ts';
-import type { OleajeMapa } from '../api.ts';
 
 export interface PuntoMapa {
   id: string;
@@ -83,58 +82,6 @@ function ponerSatelite(m: maplibregl.Map, visible: boolean) {
   m.setLayoutProperty('pnoa', 'visibility', visible ? 'visible' : 'none');
 }
 
-/** Colores del campo de oleaje por altura (m): de azul (poco) a violeta (mucho). */
-export const ESCALA_OLEAJE: Array<[number, string]> = [
-  [0, '#1d4f8f'],
-  [0.5, '#1f86b8'],
-  [1, '#22b0a0'],
-  [1.5, '#8cc63f'],
-  [2, '#f2c230'],
-  [3, '#f08a2e'],
-  [4, '#e0453a'],
-  [6, '#a83279'],
-];
-
-/** Puntos del fotograma elegido como GeoJSON (sin los nulos). */
-function geojsonOleaje(o: OleajeMapa | null, f: number) {
-  const features = [];
-  if (o) {
-    const fr = Math.min(Math.max(0, f), o.tiempos.length - 1);
-    for (let i = 0; i < o.puntos.length; i++) {
-      const h = o.altura[fr]?.[i];
-      if (h === null || h === undefined) continue;
-      features.push({
-        type: 'Feature' as const,
-        properties: { h, d: o.direccion[fr]?.[i] ?? 0, p: o.periodo[fr]?.[i] ?? null },
-        geometry: { type: 'Point' as const, coordinates: o.puntos[i]! },
-      });
-    }
-  }
-  return { type: 'FeatureCollection' as const, features };
-}
-
-/** Flecha blanca (dirección del oleaje) dibujada en un lienzo, para la capa de símbolos. */
-function imagenFlecha(): ImageData {
-  const px = 3;
-  const lado = 18 * px;
-  const c = document.createElement('canvas');
-  c.width = c.height = lado;
-  const ctx = c.getContext('2d')!;
-  ctx.translate(lado / 2, lado / 2);
-  ctx.scale(px, px);
-  ctx.beginPath();
-  ctx.moveTo(0, -7);
-  ctx.lineTo(4.5, 4);
-  ctx.lineTo(0, 1.8);
-  ctx.lineTo(-4.5, 4);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.shadowColor = 'rgba(0,0,0,0.45)';
-  ctx.shadowBlur = 2;
-  ctx.fill();
-  return ctx.getImageData(0, 0, lado, lado);
-}
-
 const variable = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const coloresEscala = () => [0, 1, 2, 3, 4, 5].map((i) => variable(`--n${i}`));
 
@@ -165,9 +112,6 @@ export function Mapa({
   puntos,
   tema,
   satelite = false,
-  oleaje = null,
-  fotograma = 0,
-  capaOleaje = false,
   ubicacion = null,
   seleccion,
   centrarEn,
@@ -179,10 +123,6 @@ export function Mapa({
   puntos: PuntoMapa[];
   tema: 'claro' | 'oscuro';
   satelite?: boolean;
-  /** Campo de oleaje (capa) y fotograma a mostrar. */
-  oleaje?: OleajeMapa | null;
-  fotograma?: number;
-  capaOleaje?: boolean;
   /** Tu posición (botón "Mi ubicación"): se marca y el mapa va hacia ella. */
   ubicacion?: { lon: number; lat: number } | null;
   /** Spot marcado (cambia en directo al deslizar el carrusel). */
@@ -205,8 +145,6 @@ export function Mapa({
   visiblesRef.current = onVisibles;
   const sateliteRef = useRef(satelite);
   sateliteRef.current = satelite;
-  const oleajeRef = useRef({ oleaje, fotograma, capaOleaje });
-  oleajeRef.current = { oleaje, fotograma, capaOleaje };
   const seleccionRef = useRef(seleccion);
   seleccionRef.current = seleccion;
   /** Movimientos que hace la app (seguir al carrusel): no recalculan la lista de tarjetas. */
@@ -245,40 +183,6 @@ export function Mapa({
     const superficie = variable('--c-superficie');
     const tinta = variable('--c-tinta');
     const porPaso = ['match', ['get', 'paso'], 0, c[0]!, 1, c[1]!, 2, c[2]!, 3, c[3]!, 4, c[4]!, 5, c[5]!, sinDato] as maplibregl.ExpressionSpecification;
-    // Capa de oleaje (por debajo de los spots): campo de color difuminado y flechas de dirección.
-    const o = oleajeRef.current;
-    m.addSource('oleaje', { type: 'geojson', data: geojsonOleaje(o.oleaje, o.fotograma) });
-    const visible = o.capaOleaje ? 'visible' : 'none';
-    m.addLayer({
-      id: 'oleaje-campo',
-      type: 'circle',
-      source: 'oleaje',
-      layout: { visibility: visible },
-      paint: {
-        // Radio ≈ la separación de la rejilla (0,5°) en píxeles, para que los puntos se fundan.
-        'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 4, 16, 6, 64, 8, 256, 10, 1024],
-        'circle-blur': 1,
-        'circle-opacity': 0.5,
-        'circle-color': ['interpolate', ['linear'], ['get', 'h'], ...ESCALA_OLEAJE.flat()] as unknown as maplibregl.ExpressionSpecification,
-      },
-    });
-    if (!m.hasImage('flecha-ola')) m.addImage('flecha-ola', imagenFlecha(), { pixelRatio: 3 });
-    m.addLayer({
-      id: 'oleaje-flecha',
-      type: 'symbol',
-      source: 'oleaje',
-      minzoom: 5,
-      layout: {
-        visibility: visible,
-        'icon-image': 'flecha-ola',
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 8, 1],
-        'icon-rotate': ['+', ['get', 'd'], 180],
-        'icon-rotation-alignment': 'map',
-        'icon-allow-overlap': true,
-        'icon-ignore-placement': true,
-      },
-    });
-
     m.addSource('spots', { type: 'geojson', data: geojson(puntosRef.current) });
     m.addSource('elegido', { type: 'geojson', data: geojson([]) });
 
@@ -429,16 +333,6 @@ export function Mapa({
     temaInicial.current = tema;
     m.setStyle(ESTILO[tema]);
   }, [tema]);
-
-  // Capa de oleaje: datos, fotograma y visibilidad.
-  useEffect(() => {
-    const m = mapa.current;
-    (m?.getSource('oleaje') as maplibregl.GeoJSONSource | undefined)?.setData(geojsonOleaje(oleaje, fotograma));
-  }, [oleaje, fotograma]);
-  useEffect(() => {
-    const m = mapa.current;
-    for (const id of ['oleaje-campo', 'oleaje-flecha']) if (m?.getLayer(id)) m.setLayoutProperty(id, 'visibility', capaOleaje ? 'visible' : 'none');
-  }, [capaOleaje]);
 
   // Mi ubicación: punto azul y vuelo hasta allí (la lista de tarjetas pasa a ser la de la zona).
   const marcadorYo = useRef<maplibregl.Marker | null>(null);

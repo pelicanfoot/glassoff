@@ -1,11 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Icono } from '../componentes/Iconos.tsx';
 import type { ResumenSpotWeb } from '@core/web.ts';
-import { aLocal } from '@core/tiempo.ts';
 import { Lente } from '../componentes/basicos.tsx';
-import { ESCALA_OLEAJE, Mapa, type PuntoMapa } from '../componentes/Mapa.tsx';
-import { useOleaje } from '../api.ts';
+import { Mapa, type PuntoMapa } from '../componentes/Mapa.tsx';
 import { useLocal } from '../estado.ts';
-import { diaCorto, horaLocal, textoRango } from '../formato.ts';
+import { textoRango } from '../formato.ts';
 import { useIndicador, vibrar } from '../movimiento.ts';
 import { TarjetaSpot, fila, type Momento } from './Inicio.tsx';
 
@@ -34,23 +33,6 @@ export function PaginaMapa({
 }) {
   const [momento, setMomento] = useState<Momento>('proximas');
   const [satelite, setSatelite] = useLocal('satelite', false);
-  const [capaOleaje, setCapaOleaje] = useLocal('capaOleaje', false);
-  const [menuCapas, setMenuCapas] = useState(false);
-  const oleaje = useOleaje(capaOleaje).datos;
-  // Fotograma de la capa de oleaje: empieza en la hora actual; ▶︎ lo reproduce en bucle.
-  const [fotograma, setFotograma] = useState(0);
-  const [reproduciendo, setReproduciendo] = useState(false);
-  useEffect(() => {
-    if (!oleaje) return;
-    const ahora = Date.now();
-    const i = oleaje.tiempos.findIndex((t) => Date.parse(t) > ahora);
-    setFotograma(Math.max(0, (i < 0 ? oleaje.tiempos.length : i) - 1));
-  }, [oleaje]);
-  useEffect(() => {
-    if (!reproduciendo || !oleaje) return;
-    const t = setInterval(() => setFotograma((f) => (f + 1) % oleaje.tiempos.length), 650);
-    return () => clearInterval(t);
-  }, [reproduciendo, oleaje]);
   const [ubicacion, setUbicacion] = useState<{ lon: number; lat: number } | null>(null);
   const [buscandoYo, setBuscandoYo] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -205,9 +187,6 @@ export function PaginaMapa({
         puntos={puntos}
         tema={tema}
         satelite={satelite}
-        oleaje={oleaje}
-        fotograma={fotograma}
-        capaOleaje={capaOleaje}
         ubicacion={ubicacion}
         seleccion={seleccion}
         centrarEn={centrarEn}
@@ -239,18 +218,14 @@ export function PaginaMapa({
               type="button"
               onClick={() => {
                 vibrar();
-                setMenuCapas(!menuCapas);
+                setSatelite(!satelite);
               }}
-              aria-expanded={menuCapas}
-              aria-label="Capas del mapa"
-              title="Capas del mapa"
-              className={`pulsable grid h-10 w-10 place-items-center rounded-full ${menuCapas ? 'bg-tinta text-fondo shadow-lg' : 'vidrio vidrio-fuerte text-tinta'}`}
+              aria-pressed={satelite}
+              aria-label={satelite ? 'Ver mapa' : 'Ver satélite'}
+              title={satelite ? 'Ver mapa' : 'Ver satélite'}
+              className={`pulsable grid h-10 w-10 place-items-center rounded-full ${satelite ? 'bg-tinta text-fondo shadow-lg' : 'vidrio vidrio-fuerte text-tinta'}`}
             >
-              <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-                <path d="m12 3.5 8.5 4.6L12 12.7 3.5 8.1z" />
-                <path d="m3.5 12.2 8.5 4.6 8.5-4.6" />
-                <path d="m3.5 16.1 8.5 4.6 8.5-4.6" />
-              </svg>
+              <Icono nombre="capas" />
             </button>
             <button
               type="button"
@@ -259,9 +234,7 @@ export function PaginaMapa({
               title="Mi ubicación"
               className="vidrio vidrio-fuerte pulsable grid h-10 w-10 place-items-center rounded-full text-tinta"
             >
-              <svg viewBox="0 0 24 24" className={`h-[18px] w-[18px] ${buscandoYo ? 'animate-pulse' : ''}`} fill={ubicacion ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20.2 3.8 3.9 10.3l6.4 1.8 1.8 6.4z" />
-              </svg>
+              <Icono nombre="ubicacion" relleno={!!ubicacion} className={`h-5 w-5 ${buscandoYo ? 'animate-pulse' : ''}`} />
             </button>
           </div>
         </div>
@@ -273,93 +246,7 @@ export function PaginaMapa({
           </p>
         )}
 
-        {/* Menú de capas */}
-        {menuCapas && (
-          <div className="vidrio vidrio-fuerte bajar absolute right-3 top-[112px] z-20 w-56 rounded-3xl p-3">
-            <p className="mb-2 px-1 text-[11.5px] font-semibold uppercase tracking-wide text-tenue">Mapa base</p>
-            <div className="grid grid-cols-2 gap-1.5">
-              {[
-                { v: false, t: 'Mapa' },
-                { v: true, t: 'Satélite' },
-              ].map((o) => (
-                <button
-                  key={o.t}
-                  onClick={() => {
-                    if (satelite !== o.v) vibrar();
-                    setSatelite(o.v);
-                  }}
-                  aria-pressed={satelite === o.v}
-                  className={`pulsable h-9 rounded-full text-[13px] font-semibold ${satelite === o.v ? 'bg-tinta text-fondo' : 'vidrio-lente text-tinta-2'}`}
-                >
-                  {o.t}
-                </button>
-              ))}
-            </div>
-            <p className="mb-2 mt-3 px-1 text-[11.5px] font-semibold uppercase tracking-wide text-tenue">Capas</p>
-            <button
-              role="switch"
-              aria-checked={capaOleaje}
-              onClick={() => {
-                vibrar();
-                setCapaOleaje(!capaOleaje);
-                setReproduciendo(false);
-              }}
-              className="pulsable flex w-full items-center justify-between rounded-2xl px-1 py-1.5 text-left text-[14px] font-medium [--pulsar:0.98]"
-            >
-              <span>
-                Oleaje
-                <span className="block text-[11.5px] font-normal text-tenue">Altura y dirección, 72 h</span>
-              </span>
-              <span className={`relative h-[26px] w-[44px] rounded-full transition-colors ${capaOleaje ? 'bg-[color:var(--n2)]' : 'bg-[color:var(--c-borde)]'}`}>
-                <span className={`absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${capaOleaje ? 'translate-x-[21px]' : 'translate-x-[3px]'}`} />
-              </span>
-            </button>
-          </div>
-        )}
 
-        {/* Control de tiempo de la capa de oleaje */}
-        {capaOleaje && oleaje && (
-          <div className="vidrio vidrio-fuerte aparecer absolute left-3 right-16 top-[104px] z-10 rounded-2xl px-2.5 py-2">
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => {
-                  vibrar();
-                  setReproduciendo(!reproduciendo);
-                }}
-                aria-label={reproduciendo ? 'Pausar' : 'Reproducir'}
-                className="pulsable grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tinta text-fondo"
-              >
-                {reproduciendo ? (
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
-                )}
-              </button>
-              <span className="w-[78px] shrink-0 text-[12.5px] font-semibold tabular-nums">
-                {diaCorto(aLocal(new Date(oleaje.tiempos[fotograma]!), 'Europe/Madrid').fecha)} {horaLocal(oleaje.tiempos[fotograma]!, 'Europe/Madrid')}
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={oleaje.tiempos.length - 1}
-                value={fotograma}
-                onChange={(e) => {
-                  setReproduciendo(false);
-                  setFotograma(Number(e.target.value));
-                }}
-                aria-label="Hora de la capa de oleaje"
-                className="deslizador min-w-0 flex-1"
-              />
-            </div>
-            <div className="mt-1.5 flex items-center gap-2 px-0.5">
-              <span
-                className="h-1.5 flex-1 rounded-full"
-                style={{ background: `linear-gradient(90deg, ${ESCALA_OLEAJE.filter(([h]) => h <= 4).map(([h, c]) => `${c} ${(h / 4) * 100}%`).join(', ')})` }}
-              />
-              <span className="text-[10.5px] tabular-nums text-tenue">0 · 1 · 2 · 3 · 4+ m</span>
-            </div>
-          </div>
-        )}
       </Mapa>
 
       {/* Carrusel de spots del encuadre */}

@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
+import { Icono } from '../componentes/Iconos.tsx';
 import type { DiaWeb, HoraWeb, PrevisionSpotWeb } from '@core/web.ts';
 import type { NombreFactor } from '@core/valoracion/valoracion.ts';
 import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
@@ -82,13 +83,11 @@ export function Spot({
               className="absolute inset-0 cursor-zoom-in"
             />
             <span className="vidrio-foto pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-semibold">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
-              </svg>
+              <Icono nombre="ampliar" className="h-3.5 w-3.5" />
               Mapa
             </span>
             <a href={volver} className="vidrio-foto pulsable absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full" aria-label="Volver">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <Icono nombre="volver" />
             </a>
             <span className="vidrio-foto absolute right-3 top-3 rounded-full">
               <Estrella activa={favorito} onClick={onFavorito} nombre={spot.nombre} clara />
@@ -110,10 +109,7 @@ export function Spot({
               aria-label={`Ver la cámara en directo (${spot.camara.fuente})`}
               className="vidrio vidrio-fuerte pulsable grid h-10 w-10 shrink-0 place-items-center rounded-full"
             >
-              <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="6.5" width="13" height="11" rx="2.5" />
-                <path d="m16 10.5 5-3v9l-5-3z" />
-              </svg>
+              <Icono nombre="camara" />
             </a>
           )}
           <a
@@ -122,9 +118,7 @@ export function Spot({
             rel="noopener noreferrer"
             className="vidrio vidrio-fuerte pulsable inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full pl-3 pr-3.5 text-[13.5px] font-semibold"
           >
-            <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden="true">
-              <path d="M20.2 3.8a.9.9 0 0 0-1-.2L3.9 10.3a.9.9 0 0 0 .1 1.7l6.3 1.7 1.7 6.3a.9.9 0 0 0 1.7.1l6.7-15.3a.9.9 0 0 0-.2-1z" />
-            </svg>
+            <Icono nombre="ruta" className="h-[18px] w-[18px]" />
             Cómo llegar
           </a>
           </div>
@@ -226,7 +220,7 @@ export function Spot({
           <GraficoSwells horas={horasDia} seleccion={hSel} />
         </Tarjeta>
 
-        <Tarjeta titulo="Viento" extra={luz && <span className="text-[12px] tabular-nums text-tenue">☀︎ {luz.salida} – {luz.puesta}</span>}>
+        <Tarjeta titulo="Viento" extra={luz && <span className="inline-flex items-center gap-1 text-[12px] tabular-nums text-tenue"><Icono nombre="sol" className="h-3.5 w-3.5" />{luz.salida} – {luz.puesta}</span>}>
           <GraficoViento horas={horasDia} seleccion={hSel} />
           {luz && (
             <p className="mt-2 text-[12.5px] text-tinta-2">
@@ -292,7 +286,7 @@ export function Spot({
             <p className="mb-3 text-[14px] leading-snug">{cuandoFunciona(spot)}</p>
             {traje && (
               <div className="mb-3 flex items-center gap-3 rounded-2xl bg-[color:var(--vidrio-lente)] px-3 py-2.5">
-                <span className="text-[22px]" aria-hidden="true">🌊</span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[color:var(--vidrio-lente)]"><Icono nombre="traje" /></span>
                 <div className="min-w-0 text-[13.5px]">
                   <div>
                     Agua a <strong className="tabular-nums">{num(actual.agua!)} °C</strong> → <strong>{traje.traje}</strong>

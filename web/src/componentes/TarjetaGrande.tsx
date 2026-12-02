@@ -1,4 +1,5 @@
 import { etiquetaNota, nivelDeNota } from '@core/valoracion/escala.ts';
+import { Icono } from './Iconos.tsx';
 import type { ResumenSpotWeb } from '@core/web.ts';
 import { cardinal, diaCorto, horaLocal, num, textoRango, TEXTO_VIENTO, COLOR_VIENTO } from '../formato.ts';
 import { Estrella, Flecha, fondoNota, paso } from './basicos.tsx';
@@ -57,9 +58,7 @@ export function TarjetaGrande({
           <h3 className="truncate text-[20px] font-bold tracking-[-0.02em]">{s.nombre}</h3>
           {s.agua !== null && (
             <span className="vidrio-lente inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-medium tabular-nums">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-marca" aria-hidden="true">
-                <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="none" stroke="currentColor" strokeWidth="2" />
-              </svg>
+              <Icono nombre="gota" className="h-3.5 w-3.5 text-marca" />
               {num(s.agua, 0)}°
             </span>
           )}

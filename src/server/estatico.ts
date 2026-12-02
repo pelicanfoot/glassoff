@@ -8,7 +8,6 @@
  *                                     calcula la previsión en el móvil, con la hora real)
  *   datos/boyas.json                  último dato de cada boya
  *   datos/boyas/<boya>.json           serie de las últimas 48 h de cada boya
- *   datos/oleaje.json                 campo de oleaje (rejilla frente a la costa) para la capa del mapa
  *   datos/fiabilidad.json             métricas de acierto frente a boyas
  *   datos/calibracion.json            propuestas de calibración (no se aplican)
  */
@@ -86,9 +85,6 @@ export function generarEstatico(o: { db: BaseDeDatos; spots: Spot[]; boyas: Boya
   // Serie de las últimas 48 h de cada boya: gráfico "¿está entrando el swell?" en la web.
   const desde48 = new Date(ahora.getTime() - 48 * 3600_000);
   for (const b of o.boyas) w(`boyas/${b.id}.json`, { generado: ahora.toISOString(), serie: o.db.observacionesRecientes(b.id, desde48) });
-  // Capa de oleaje del mapa (generada aparte, como mucho cada 11 h, y guardada en la base de datos).
-  const oleaje = o.db.meta('oleajeMapa');
-  if (oleaje) w('oleaje.json', JSON.parse(oleaje));
   w('fiabilidad.json', informeFiabilidad(o.db, o.boyas, ahora));
   w('calibracion.json', informeCalibracion(o.db, o.boyas, ahora));
   w('estado.json', { generado: ahora.toISOString(), emitida, spots: conDatos, niveles: NIVELES.map((n) => n.id) });

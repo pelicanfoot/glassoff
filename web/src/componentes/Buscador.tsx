@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Icono } from './Iconos.tsx';
 import type { ResumenSpotWeb } from '@core/web.ts';
 import { NOMBRE_REGION } from '../formato.ts';
 import { ChipNota } from './basicos.tsx';
@@ -28,10 +29,7 @@ export function Buscador({ spots, onCerrar }: { spots: ResumenSpotWeb[]; onCerra
           }}
           className="vidrio flex h-12 flex-1 items-center gap-2 rounded-full px-4"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-tenue" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="m20 20-4.2-4.2" />
-          </svg>
+          <Icono nombre="buscar" className="h-5 w-5 shrink-0 text-tenue" />
           {/* El teclado sale al abrir (autoFocus, dentro del toque en la lupa). Para que iOS no
               ofrezca autorrellenar contactos: campo de búsqueda (type, role, name e id "search") y
               ningún texto que suene a formulario de dirección ("localidad", "región"…). */}
