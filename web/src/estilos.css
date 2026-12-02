@@ -5,8 +5,10 @@
 
 /*
  * Tokens de Glassoff: interfaz en blanco y negro; el único color es el de la nota.
- * Escala de notas: rampa de un solo tono azul, validada para orden, separación entre pasos,
- * contraste y daltonismo en cada modo. En oscuro se invierte: la nota alta es la más luminosa.
+ * Escala de notas: gris (plato) y luego azul → turquesa → oro → rojo → violeta, un tono por paso
+ * para que se distingan de un vistazo (la rampa de un solo azul se confundía). Validada en cada
+ * modo: separación entre pasos con visión normal y con daltonismo (oro↔rojo, el par más justo,
+ * siempre va con su etiqueta) y contraste del texto de cada pastilla.
  * Viento: verde/ámbar/rojo apagados, siempre acompañados de texto.
  */
 :root {
@@ -22,8 +24,8 @@
   --v-bien: #2f7a43;
   --v-medio: #8a6214;
   --v-mal: #b23b22;
-  --n0: #a3abb8; --n1: #7a8faf; --n2: #5b739a; --n3: #3e5783; --n4: #233d6c; --n5: #0a2354;
-  --n0-t: #000000; --n1-t: #000000; --n2-t: #ffffff; --n3-t: #ffffff; --n4-t: #ffffff; --n5-t: #ffffff;
+  --n0: #a3abb5; --n1: #3f86f0; --n2: #0f9f8f; --n3: #c99400; --n4: #dc3d2a; --n5: #8b45d4;
+  --n0-t: #0b0c0f; --n1-t: #ffffff; --n2-t: #0b0c0f; --n3-t: #0b0c0f; --n4-t: #ffffff; --n5-t: #ffffff;
 }
 [data-tema='oscuro'] {
   --c-marca: #ffffff;
@@ -38,8 +40,8 @@
   --v-bien: #7fc48f;
   --v-medio: #dcb56a;
   --v-mal: #ec8d75;
-  --n0: #49505b; --n1: #576b89; --n2: #6e87af; --n3: #86a3d3; --n4: #a0c1f8; --n5: #bcdfff;
-  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #000000; --n3-t: #000000; --n4-t: #000000; --n5-t: #000000;
+  --n0: #5a616c; --n1: #4a8cf2; --n2: #1aa898; --n3: #c39614; --n4: #e2523a; --n5: #9b5ce0;
+  --n0-t: #ffffff; --n1-t: #ffffff; --n2-t: #0b0c0f; --n3-t: #0b0c0f; --n4-t: #ffffff; --n5-t: #ffffff;
 }
 
 @theme inline {

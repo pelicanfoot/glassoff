@@ -21,6 +21,22 @@ export function CurvaMarea({ prev, ahora, desde, hasta }: { prev: PrevisionSpotW
   const linea = puntos.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
   const area = `${linea} L${x(t1)},${H - M.inf} L${x(t0)},${H - M.inf} Z`;
   const extremos = prev.mareas.filter((e) => Date.parse(e.tiempo) >= t0 && Date.parse(e.tiempo) <= t1);
+  // Rótulos de pleamar/bajamar (centro y línea base), para que "ahora" no se monte encima.
+  const rotulos = extremos.map((e) => {
+    const alta = e.tipo === 'pleamar';
+    return { e, alta, x: Math.min(Math.max(x(Date.parse(e.tiempo)), 24), W - 24), y: alta ? y(e.nivel) - 9 : y(e.nivel) + 17 };
+  });
+  const xa = x(ahora);
+  const candidatos: Array<{ x: number; y: number; ancla: 'middle' | 'start' | 'end' }> = [
+    { x: xa, y: M.sup - 8, ancla: 'middle' },
+    { x: xa, y: H - 4, ancla: 'middle' },
+    xa > W / 2 ? { x: xa - 5, y: M.sup - 8, ancla: 'end' } : { x: xa + 5, y: M.sup - 8, ancla: 'start' },
+  ];
+  const libre = (c: (typeof candidatos)[number]) => {
+    const centro = c.ancla === 'middle' ? c.x : c.ancla === 'start' ? c.x + 16 : c.x - 16;
+    return rotulos.every((r) => Math.abs(r.x - centro) > 40 || Math.abs(r.y - c.y) > 13);
+  };
+  const rotuloAhora = candidatos.find(libre) ?? candidatos[2]!;
 
   return (
     <figure ref={ref}>
@@ -31,16 +47,15 @@ export function CurvaMarea({ prev, ahora, desde, hasta }: { prev: PrevisionSpotW
           {ahora >= t0 && ahora <= t1 && (
             <g>
               <line x1={x(ahora)} x2={x(ahora)} y1={M.sup - 4} y2={H - M.inf} stroke="var(--c-tinta)" strokeDasharray="3 3" />
-              <text x={x(ahora)} y={M.sup - 8} textAnchor="middle" className="fill-tinta text-[11px] font-semibold">ahora</text>
+              <text x={rotuloAhora.x} y={rotuloAhora.y} textAnchor={rotuloAhora.ancla} className="fill-tinta text-[11px] font-semibold">ahora</text>
             </g>
           )}
-          {extremos.map((e) => {
+          {rotulos.map(({ e, alta, x: xr, y: yr }) => {
             const t = Date.parse(e.tiempo);
-            const alta = e.tipo === 'pleamar';
             return (
               <g key={e.tiempo}>
                 <circle cx={x(t)} cy={y(e.nivel)} r="3.5" fill="var(--c-superficie)" stroke="var(--c-marca)" strokeWidth="2" />
-                <text x={Math.min(Math.max(x(t), 24), W - 24)} y={alta ? y(e.nivel) - 9 : y(e.nivel) + 17} textAnchor="middle" className="fill-tinta-2 text-[11px] font-medium tabular-nums">
+                <text x={xr} y={yr} textAnchor="middle" className="fill-tinta-2 text-[11px] font-medium tabular-nums">
                   {alta ? '▲' : '▼'} {horaLocal(e.tiempo, zona)}
                 </text>
               </g>

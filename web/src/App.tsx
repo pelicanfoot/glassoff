@@ -108,7 +108,7 @@ export function App() {
     <div className={`min-h-dvh overflow-x-clip pt-[var(--alto-cabecera)] lg:pb-0 ${ruta.pagina === 'mapa' ? '' : 'pb-[calc(84px+env(safe-area-inset-bottom))]'}`}>
       <header className="fixed inset-x-0 top-0 z-30 border-b border-[color:var(--c-borde-cabecera)] bg-[color:var(--c-cabecera)] pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex h-[var(--alto-barra)] max-w-6xl items-center justify-between px-4">
-          <a href="#/" aria-label="Glassoff, inicio">
+          <a href={enlace('spots')} onClick={() => tocar('spots')} aria-label="Glassoff, inicio" className="[transform:translateZ(0)]">
             <Logo />
           </a>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Secciones">

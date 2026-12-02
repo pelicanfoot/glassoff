@@ -30,6 +30,8 @@ const VISTAS = {
  */
 const MOVIL = typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches;
 const MARGEN = { top: 100, bottom: MOVIL ? 236 : 150, left: 24, right: 24 };
+/** Encuadre de las vistas de región: más ajustado a los lados para que la costa se vea grande. */
+const ENCUADRE = { top: 96, bottom: MOVIL ? 210 : 140, left: 6, right: 6 };
 
 const ESTILO = {
   claro: 'https://tiles.openfreemap.org/styles/positron',
@@ -227,11 +229,18 @@ export function Mapa({
 
   useEffect(() => {
     if (!contenedor.current) return;
+    // Se abre donde lo dejaste; la primera vez, la península bien encuadrada.
+    let guardada: { c: [number, number]; z: number } | null = null;
+    try {
+      guardada = JSON.parse(localStorage.getItem('glassoff:mapa') ?? 'null');
+    } catch {
+      /* sin posición guardada */
+    }
     const m = new maplibregl.Map({
       container: contenedor.current,
       style: ESTILO[tema],
-      bounds: VISTAS.peninsula,
-      fitBoundsOptions: { padding: MARGEN },
+      ...(guardada ? { center: guardada.c, zoom: guardada.z } : { bounds: VISTAS.peninsula, fitBoundsOptions: { padding: ENCUADRE } }),
+      maxZoom: 18,
       attributionControl: { compact: true },
       dragRotate: false,
       pitchWithRotate: false,
@@ -255,6 +264,8 @@ export function Mapa({
     });
     m.on('resize', plegarCreditos);
     m.on('moveend', () => {
+      const c = m.getCenter();
+      localStorage.setItem('glassoff:mapa', JSON.stringify({ c: [+c.lng.toFixed(4), +c.lat.toFixed(4)], z: +m.getZoom().toFixed(2) }));
       if (movimientoPropio.current) {
         movimientoPropio.current = false;
         return;
@@ -357,13 +368,21 @@ export function Mapa({
     // Holgura lateral para que la etiqueta (centrada sobre el punto) no quede cortada.
     const lado = 64;
     const dentro = q.x > lado && q.x < w - lado && q.y > MARGEN.top && q.y < h - MARGEN.bottom;
-    if (!dentro) {
+    // Desde la vista de toda la costa, elegir un spot acerca el mapa a su zona (como en Surfline).
+    const lejos = m.getZoom() < 7;
+    if (!dentro || lejos) {
       movimientoPropio.current = true;
-      m.easeTo({ center: [p.lon, p.lat], padding: MARGEN, duration: 700, easing: (t) => 1 - Math.pow(1 - t, 3) });
+      m.easeTo({
+        center: [p.lon, p.lat],
+        zoom: lejos ? 9 : m.getZoom(),
+        padding: MARGEN,
+        duration: lejos ? 1100 : 700,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+      });
     }
   }, [centrarEn]);
 
-  const ir = (v: keyof typeof VISTAS) => mapa.current?.fitBounds(VISTAS[v], { padding: MARGEN, duration: 800 });
+  const ir = (v: keyof typeof VISTAS) => mapa.current?.fitBounds(VISTAS[v], { padding: ENCUADRE, duration: 800 });
   return (
     <div className={`mapa-carrusel relative ${className}`}>
       <div ref={contenedor} className="h-full w-full" role="region" aria-label="Mapa de spots coloreados por nota" />

@@ -201,7 +201,7 @@ export function PaginaMapa({
         aria-label="Spots en el mapa"
       >
         {tarjetas.map((f) => (
-          <div key={f.spot.id} data-id={f.spot.id} className="w-[86%] max-w-[380px] shrink-0 snap-center">
+          <div key={f.spot.id} data-id={f.spot.id} className="flex w-[86%] max-w-[380px] shrink-0 snap-center [&>a]:flex-1">
             <TarjetaSpot f={f} favoritos={favoritos} />
           </div>
         ))}
