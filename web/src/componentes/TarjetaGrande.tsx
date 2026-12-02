@@ -73,7 +73,7 @@ export function TarjetaGrande({
                   {a.alturaRompiente < 0.25 ? 'Plato' : <>{textoRango(a.alturaRompiente, a.alturaRompiente)}<span className="text-[17px]">m</span></>}
                 </div>
                 <div className="mt-1 text-[13px] font-medium text-tinta-2">
-                  {num(a.nota)} · {etiquetaNota(a.nota, a.limitante, a.alturaRompiente)}
+                  {num(a.nota)} · {etiquetaNota(a.nota, a.limitante, a.alturaRompiente, a.grande)}
                 </div>
               </div>
             </div>

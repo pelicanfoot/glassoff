@@ -131,7 +131,7 @@ export function Spot({
           <div className="flex items-center justify-between px-4 py-2.5" style={{ background: fondoNota(actual.nota), color: textoNota(actual.nota) }}>
             <span id="ahora" className="text-[13px] font-semibold uppercase tracking-wide opacity-90">Ahora · {hh(actual.hora)}</span>
             <span className="text-[15px] font-bold">
-              {num(actual.nota)} · {etiquetaNota(actual.nota, actual.limitante, actual.alturaRompiente)}
+              {num(actual.nota)} · {etiquetaNota(actual.nota, actual.limitante, actual.alturaRompiente, actual.grande)}
             </span>
           </div>
           <div className="px-4 pb-4 pt-3">
@@ -352,7 +352,7 @@ function LecturaHora({ h }: { h: HoraWeb }) {
       <ChipNota nota={h.nota} tam="lg" />
       <div className="min-w-0 flex-1">
         <div className="text-[15px] font-semibold">
-          {hh(h.hora)} · {textoRango(h.alturaRompiente, h.alturaRompiente)} m · {etiquetaNota(h.nota, h.limitante, h.alturaRompiente)}
+          {hh(h.hora)} · {textoRango(h.alturaRompiente, h.alturaRompiente)} m · {etiquetaNota(h.nota, h.limitante, h.alturaRompiente, h.grande)}
         </div>
         <div className="flex flex-wrap items-center gap-x-3 text-[12.5px] text-tinta-2">
           <span>{referenciaCorporal(h.alturaRompiente)}</span>

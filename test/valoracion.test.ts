@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PERFIL_POR_DEFECTO } from '../src/core/perfil.ts';
 import {
-  factorDireccion, factorMarea, factorPeriodo, factorTamano, factorViento, valorarHora,
+  factorDireccion, factorIncidencia, factorMarea, factorPeriodo, factorTamano, factorViento, valorarHora,
   type EntradaValoracion, type ParametrosSpot,
 } from '../src/core/valoracion/valoracion.ts';
 import { ESCALA, etiquetaNota, nivelDeNota } from '../src/core/valoracion/escala.ts';
@@ -145,6 +145,19 @@ describe('propiedades', () => {
 });
 
 describe('factores individuales', () => {
+  it('incidencia: el swell que entra de lado llega más pequeño (cos θ), con un límite', () => {
+    expect(factorIncidencia(30, 30)).toBeCloseTo(1, 9);
+    expect(factorIncidencia(315, 30)).toBeCloseTo(Math.cos((75 * Math.PI) / 180), 9);
+    expect(factorIncidencia(120, 30)).toBeCloseTo(Math.cos((80 * Math.PI) / 180), 9);
+  });
+
+  it('a igual swell, una playa que lo recibe de lado da menos altura que una de frente', () => {
+    const entrada: EntradaValoracion = { componentes: [{ tipo: 'swell-1', altura: 1.3, periodo: 11, direccion: 315 }], viento: null, mareaRelativa: null };
+    const deFrente = valorarHora(entrada, { ...SPOT, orientacion: 315, ventanaSwell: { desde: 280, hasta: 30 } }, PERFIL_POR_DEFECTO);
+    const deLado = valorarHora(entrada, { ...SPOT, orientacion: 30, ventanaSwell: { desde: 300, hasta: 20 } }, PERFIL_POR_DEFECTO);
+    expect(deLado.alturaRompiente).toBeCloseTo(deFrente.alturaRompiente * Math.sqrt(Math.cos((75 * Math.PI) / 180)), 2);
+  });
+
   it('dirección: 1 en la ventana, caída suave fuera, 0 desde tierra', () => {
     expect(factorDireccion(330, SPOT).factor).toBe(1);
     expect(factorDireccion(40, SPOT).factor).toBeCloseTo(0.5, 5); // 20° fuera de 40° de caída
@@ -157,6 +170,10 @@ describe('factores individuales', () => {
     expect(factorTamano(0.9, PERFIL_POR_DEFECTO)).toBe(1);
     expect(factorTamano(2, PERFIL_POR_DEFECTO)).toBeLessThan(0.6);
     expect(factorTamano(3, PERFIL_POR_DEFECTO)).toBe(0);
+    // Pequeña para tu nivel: para un experto, 1,2 m apenas cuenta y 0,8 m es plato.
+    const experto = { alturaMin: 1.8, alturaMax: 4 };
+    expect(factorTamano(1.2, experto)).toBeLessThan(0.4);
+    expect(factorTamano(0.8, experto)).toBe(0);
   });
 
   it('periodo: crece entre 5 y 13 s', () => {
@@ -204,6 +221,8 @@ describe('etiqueta con motivo', () => {
     expect(etiquetaNota(0.2, 'viento', 0.8)).toBe('Revuelto');
     expect(etiquetaNota(0, 'direccion', 0.6)).toBe('Dirección desfavorable');
     expect(etiquetaNota(0, 'tamano', 0.1)).toBe('Plato');
+    expect(etiquetaNota(0, 'tamano', 1.2, false)).toBe('Pequeño para tu nivel');
+    expect(etiquetaNota(0, 'tamano', 0.6, true)).toBe('Grande para tu nivel');
     expect(etiquetaNota(3.2, 'viento', 1)).toBe('Merece la pena');
   });
 });

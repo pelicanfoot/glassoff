@@ -3,7 +3,7 @@ import { resumenTexto } from '../src/core/resumen-texto.ts';
 import type { MomentoWeb, ResumenSpotWeb } from '../src/core/web.ts';
 
 const m = (nota: number, hora = 10, terral = false): MomentoWeb => ({
-  tiempo: '', fecha: '2026-12-01', horaLocal: hora, deDia: true, nota, alturaRompiente: 1, confianza: 'alta', limitante: null,
+  tiempo: '', fecha: '2026-12-01', horaLocal: hora, deDia: true, nota, alturaRompiente: 1, confianza: 'alta', limitante: null, grande: false,
   viento: terral ? { velocidad: 10, direccion: 180, tipo: 'offshore' } : null,
 });
 const spot = (nombre: string, hoy: number | null, manana: number | null, terral = false): ResumenSpotWeb => ({

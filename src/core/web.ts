@@ -30,6 +30,7 @@ export interface MomentoWeb {
   viento: { velocidad: number; direccion: number; tipo: TipoViento } | null;
   confianza: NivelConfianza;
   limitante: NombreFactor | null;
+  grande: boolean;
 }
 
 export interface DiaWeb {
@@ -127,6 +128,7 @@ export interface HoraWeb {
   agua: number | null;
   factores: Record<NombreFactor, number>;
   limitante: NombreFactor | null;
+  grande: boolean;
   motivo: string;
   confianza: { nivel: NivelConfianza; valor: number; motivo: string };
   modelosOleaje: Array<{ modelo: string; altura: number | null; periodo: number | null; nota: number | null; separaSwell: boolean }>;
@@ -161,6 +163,7 @@ export function momento(h: HoraPrevision | null | undefined): MomentoWeb | null 
       : null,
     confianza: h.confianza.nivel,
     limitante: h.valoracion.limitante,
+    grande: h.valoracion.grande,
   };
 }
 
@@ -248,6 +251,7 @@ export function previsionWeb(spot: Spot, p: Prevision, emitida: string, ahora: D
         agua: h.temperaturaAgua === null ? null : r1(h.temperaturaAgua),
         factores: Object.fromEntries(Object.entries(h.valoracion.factores).map(([k, v]) => [k, r2(v)])) as Record<NombreFactor, number>,
         limitante: h.valoracion.limitante,
+        grande: h.valoracion.grande,
         motivo: h.valoracion.motivo,
         confianza: { nivel: h.confianza.nivel, valor: h.confianza.valor, motivo: h.confianza.motivo },
         modelosOleaje: h.porModeloOleaje.map((m) => ({

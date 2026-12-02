@@ -10,7 +10,8 @@
  *      fDir = 1 dentro de la ventana; fuera cae suavemente hasta 0 a `caidaFueraDeVentana` grados;
  *      0 si el oleaje viene de tierra (más de `anguloTierra` grados respecto a la orientación).
  * 2. Energía de cada componente ≈ H² · T · fDir.
- * 3. Altura útil en mar abierto = √(Σ H² · fDir)  (suma energética de lo que entra).
+ * 3. Altura útil en mar abierto = √(Σ H² · fDir · cos θ)  (suma energética de lo que entra; θ es el
+ *    ángulo con la orientación de la playa: el swell que entra de lado llega más pequeño).
  *    Periodo dominante = media de los periodos ponderada por la energía.
  *    Altura útil en rompiente = altura útil × factor de periodo (asomeramiento aproximado).
  * 4. Factores (0–1):
@@ -69,6 +70,8 @@ export interface ComponenteValorado extends ComponenteOleaje {
   deTierra: boolean;
   /** Energía relativa ≈ H² · T · fDir. */
   energia: number;
+  /** Fracción de H² que llega a la orilla por la incidencia oblicua (cos θ). */
+  factorIncidencia: number;
 }
 
 export type NombreFactor = 'direccion' | 'tamano' | 'periodo' | 'viento' | 'marea';
@@ -87,6 +90,8 @@ export interface Valoracion {
   viento: { tipo: TipoViento; anguloAlOffshore: number; componenteOnshore: number } | null;
   /** Factor que más limita la nota (si alguno baja de 0,8). */
   limitante: NombreFactor | null;
+  /** La ola en rompiente supera el máximo del perfil (si el tamaño limita, es por grande, no por pequeña). */
+  grande: boolean;
   /** Explicación corta en español. */
   motivo: string;
 }
@@ -109,6 +114,12 @@ export function factorDireccion(
   return { factor: Math.cos((t * Math.PI) / 2) ** 2, deTierra: false };
 }
 
+/** cos θ entre el swell y la orientación de la playa, limitado a `anguloMaxIncidencia`. */
+export function factorIncidencia(direccion: number, orientacion: number, cfg: ConfigValoracion = CONFIG_VALORACION): number {
+  const theta = Math.min(diferencia(direccion, orientacion), cfg.direccion.anguloMaxIncidencia);
+  return Math.cos((theta * Math.PI) / 180);
+}
+
 /** Altura en mar abierto → altura aproximada en rompiente según el periodo. */
 export function factorAlturaRompiente(periodo: number, cfg: ConfigValoracion = CONFIG_VALORACION): number {
   const a = cfg.alturaRompiente;
@@ -118,7 +129,10 @@ export function factorAlturaRompiente(periodo: number, cfg: ConfigValoracion = C
 /** Encaje de la altura en rompiente con el perfil (1 dentro del rango preferido). */
 export function factorTamano(altura: number, perfil: Perfil, cfg: ConfigValoracion = CONFIG_VALORACION): number {
   if (altura <= cfg.tamano.plato) return 0;
-  if (altura < perfil.alturaMin) return transicion(cfg.tamano.plato, perfil.alturaMin, altura);
+  if (altura < perfil.alturaMin) {
+    const inicio = Math.max(cfg.tamano.plato, perfil.alturaMin * cfg.tamano.fraccionBajoMinimo);
+    return transicion(inicio, perfil.alturaMin, altura);
+  }
   if (altura <= perfil.alturaMax) return 1;
   const fin = perfil.alturaMax * (1 + cfg.tamano.margenSobreMaximo);
   return 1 - transicion(perfil.alturaMax, fin, altura);
@@ -196,10 +210,16 @@ export function valorarHora(
     .filter((c) => Number.isFinite(c.altura) && c.altura > 0 && Number.isFinite(c.periodo) && Number.isFinite(c.direccion))
     .map((c) => {
       const { factor, deTierra } = factorDireccion(c.direccion, spot, cfg);
-      return { ...c, factorDireccion: factor, deTierra, energia: c.altura ** 2 * c.periodo * factor };
+      return {
+        ...c,
+        factorDireccion: factor,
+        deTierra,
+        energia: c.altura ** 2 * c.periodo * factor,
+        factorIncidencia: factorIncidencia(c.direccion, spot.orientacion, cfg),
+      };
     });
 
-  const sumaH2 = componentes.reduce((s, c) => s + c.altura ** 2 * c.factorDireccion, 0);
+  const sumaH2 = componentes.reduce((s, c) => s + c.altura ** 2 * c.factorDireccion * c.factorIncidencia, 0);
   const sumaE = componentes.reduce((s, c) => s + c.energia, 0);
   const alturaUtil = Math.sqrt(sumaH2);
   const periodoDominante = sumaE > 0 ? componentes.reduce((s, c) => s + c.periodo * c.energia, 0) / sumaE : null;
@@ -241,6 +261,7 @@ export function valorarHora(
       ? { tipo: vientoInfo.tipo, anguloAlOffshore: vientoInfo.anguloAlOffshore, componenteOnshore: vientoInfo.componenteOnshore }
       : null,
     limitante,
+    grande: alturaRompiente > perfil.alturaMax,
     motivo: explicar(componentes, alturaRompiente, periodoDominante, entrada.viento, vientoInfo?.tipo ?? null, limitante),
   };
 }

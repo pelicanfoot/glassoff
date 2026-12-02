@@ -157,7 +157,7 @@ Definidos en [`src/core/niveles.ts`](src/core/niveles.ts).
 Código: [`src/core/valoracion/valoracion.ts`](src/core/valoracion/valoracion.ts). Constantes comentadas: [`config.ts`](src/core/valoracion/config.ts).
 
 1. **Dirección.** Cada componente (swell 1, swell 2, mar de viento) tiene un factor de dirección: 1 dentro de la ventana del spot, caída suave hasta 0 a 40° fuera de ella, y 0 si viene de tierra.
-2. **Altura útil** = √(Σ H²·fDir). Solo cuenta lo que entra. Se corrige por el periodo para estimar la altura en rompiente (asomeramiento aproximado).
+2. **Altura útil** = √(Σ H²·fDir·cos θ). Solo cuenta lo que entra, y el swell que llega de lado a la playa (θ, ángulo con su orientación) llega más pequeño. Se corrige por el periodo para estimar la altura en rompiente (asomeramiento aproximado).
 3. **Factores (0–1):**
 
    | Factor | Qué mide |

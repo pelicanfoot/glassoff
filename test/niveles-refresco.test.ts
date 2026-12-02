@@ -16,7 +16,7 @@ describe('niveles de "Tus olas"', () => {
 
 describe('refresco del resumen en el móvil', () => {
   const m = (iso: string, fecha: string, hora: number, nota: number, deDia = true): MomentoWeb => ({
-    tiempo: iso, fecha, horaLocal: hora, deDia, nota, alturaRompiente: 1, viento: null, confianza: 'alta', limitante: null,
+    tiempo: iso, fecha, horaLocal: hora, deDia, nota, alturaRompiente: 1, viento: null, confianza: 'alta', limitante: null, grande: false,
   });
   const horas = [
     m('2026-12-01T09:00Z', '2026-12-01', 10, 2),

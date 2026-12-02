@@ -14,6 +14,14 @@ export const CONFIG_VALORACION = {
      * se considera que viene de tierra (o paralelo a la costa): factor 0.
      */
     anguloTierra: 95,
+    /**
+     * Incidencia oblicua: el flujo de energía que llega a la orilla por metro de playa es
+     * proporcional a cos(θ), con θ el ángulo entre el swell y la orientación de la playa
+     * (refracción: altura ∝ √cos θ). De frente no cambia; a 45° la altura queda en 0,84;
+     * a 60°, en 0,71; a 75°, en 0,51. Se limita a este ángulo para no anular del todo el
+     * swell que entra muy de lado (a 80° queda en 0,42).
+     */
+    anguloMaxIncidencia: 80,
   },
 
   alturaRompiente: {
@@ -34,6 +42,12 @@ export const CONFIG_VALORACION = {
   tamano: {
     /** Por debajo de esta altura útil (m) se considera plato: factor 0. */
     plato: 0.2,
+    /**
+     * Por debajo del mínimo del perfil, el factor sube de 0 a 1 entre `fraccionBajoMinimo × mínimo`
+     * y el mínimo (nunca por debajo de `plato`). Así una ola pequeña para tu nivel puntúa poco:
+     * para Experto (1,8–4 m), 1,2 m → 0,33; para Principiante (0,5–1,3 m), 0,4 m → 0,74.
+     */
+    fraccionBajoMinimo: 0.5,
     /**
      * Por encima del máximo del perfil, el factor cae de 1 a 0 a lo largo de
      * `margenSobreMaximo × máximo`. Con el perfil por defecto (máx. 1,3 m) llega a 0 en ~2,3 m

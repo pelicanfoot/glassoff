@@ -28,11 +28,12 @@ export function nivelDeNota(nota: number): Nivel {
  * Etiqueta para mostrar: la de la escala, salvo cuando la nota es ~0 pero SÍ hay olas.
  * Ahí "Plato" engañaría: se dice el motivo (demasiado grande para tu perfil, viento, etc.).
  */
-export function etiquetaNota(nota: number, limitante: string | null | undefined, alturaRompiente: number): string {
+export function etiquetaNota(nota: number, limitante: string | null | undefined, alturaRompiente: number, grande?: boolean): string {
   if (nota >= 0.5 || alturaRompiente < 0.25) return nivelDeNota(nota).etiqueta;
   switch (limitante) {
     case 'tamano':
-      return alturaRompiente >= 1 ? 'Grande para tu nivel' : 'Demasiado pequeño';
+      // Sin el dato (resúmenes antiguos en caché), se supone grande a partir de 1 m.
+      return (grande ?? alturaRompiente >= 1) ? 'Grande para tu nivel' : 'Pequeño para tu nivel';
     case 'viento':
       return 'Revuelto';
     case 'direccion':

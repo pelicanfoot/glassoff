@@ -60,7 +60,7 @@ export function TarjetaSpot({ f, favoritos, compacta = false }: { f: Fila; favor
             </div>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px]">
               <span className="rounded-full px-2 py-0.5 text-[12px] font-semibold" style={{ background: fondoNota(f.m.nota), color: textoNota(f.m.nota) }}>
-                {num(f.m.nota)} {etiquetaNota(f.m.nota, f.m.limitante, f.m.alturaRompiente)}
+                {num(f.m.nota)} {etiquetaNota(f.m.nota, f.m.limitante, f.m.alturaRompiente, f.m.grande)}
               </span>
               <span className="tabular-nums text-tenue">{hh(f.m.horaLocal)}</span>
               {f.m.viento && <Viento {...f.m.viento} compacto />}
