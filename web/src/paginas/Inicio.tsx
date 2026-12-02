@@ -15,8 +15,6 @@ export const NOMBRE_CORTO: Record<Region, string> = {
   galicia: 'Galicia',
   cantabrico: 'Cantábrico',
   'atlantico-sur': 'Atlántico sur',
-  mediterraneo: 'Mediterráneo',
-  baleares: 'Baleares',
   canarias: 'Canarias',
 };
 
@@ -84,8 +82,6 @@ const AMBITO: Record<Region, string> = {
   galicia: 'en Galicia',
   cantabrico: 'en el Cantábrico',
   'atlantico-sur': 'en el Atlántico sur',
-  mediterraneo: 'en el Mediterráneo',
-  baleares: 'en Baleares',
   canarias: 'en Canarias',
 };
 

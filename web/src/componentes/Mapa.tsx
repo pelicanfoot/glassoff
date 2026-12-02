@@ -18,9 +18,9 @@ export interface PuntoMapa {
   etiqueta: string | null;
 }
 
-/** Encuadres: península + Baleares, y Canarias aparte (como en los mapas del tiempo). */
+/** Encuadres: la península y Canarias aparte (como en los mapas del tiempo). */
 const VISTAS = {
-  peninsula: [[-9.6, 35.9], [4.5, 44.0]] as [[number, number], [number, number]],
+  peninsula: [[-9.8, 35.8], [-1.2, 44.0]] as [[number, number], [number, number]], // costa atlántica y cantábrica
   canarias: [[-18.3, 27.5], [-13.2, 29.5]] as [[number, number], [number, number]],
 };
 
@@ -408,7 +408,7 @@ export function Mapa({
             onClick={() => ir(v)}
             className="vidrio vidrio-fuerte pulsable h-8 rounded-full px-3 text-[12px] font-semibold text-tinta-2"
           >
-            {v === 'peninsula' ? 'Península y Baleares' : 'Canarias'}
+            {v === 'peninsula' ? 'Península' : 'Canarias'}
           </button>
         ))}
       </div>

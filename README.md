@@ -4,7 +4,7 @@ Previsión de surf **personal** (no comercial) para la costa española: Galicia,
 
 La prioridad es la **fiabilidad**: datos de varios modelos, una lógica de valoración transparente y testeada, y medir cuánto acierta contra boyas reales.
 
-> Estado: **fase 4** (publicación). Glassoff se publica como web estática en GitHub Pages y se actualiza sola cada 3 h con GitHub Actions: no hace falta tener el Mac encendido.
+> Estado: **fase 4** (publicación). Glassoff se publica como web estática en GitHub Pages y se actualiza sola cada 6 h con GitHub Actions: no hace falta tener el Mac encendido.
 
 ## Requisitos
 
@@ -19,18 +19,18 @@ npm install
 ## Publicación (fase 4): abrirla desde cualquier sitio
 
 ```
-GitHub Actions (cada 3 h)                        GitHub Pages                      iPhone
+GitHub Actions (cada 6 h)                        GitHub Pages                      iPhone
   descarga previsión, boyas, verificación  ──▶   web + datos/*.json     ──▶   app instalada
   calcula y genera los datos estáticos           (estático, sin servidor)      (funciona sin cobertura)
 ```
 
-- **Todo en GitHub, sin servidor ni secretos.** Cada 3 h, el workflow `.github/workflows/publicar.yml`:
+- **Todo en GitHub, sin servidor ni secretos.** Cada 6 h, el workflow `.github/workflows/publicar.yml`:
   1. compila la web;
   2. ejecuta `scripts/publicar.ts` (descarga y genera `datos/`);
   3. publica `dist/web` en GitHub Pages: `https://TU_USUARIO.github.io/glassoff/`.
 - **La base de datos** (histórico de boyas y verificación) se conserva entre ejecuciones en la caché de Actions. Si se pierde, la verificación vuelve a rellenar 60 días sola.
 - **Qué se publica en `datos/`:**
-  - el resumen de los 100 spots para cada nivel de "Tus olas";
+  - el resumen de los 228 spots para cada nivel de "Tus olas" y sus fichas completas (spots.json);
   - las series de los modelos de cada spot: la previsión del spot **se calcula en el móvil** con la hora real;
   - las boyas, la fiabilidad y la calibración.
 - **App instalable (PWA).** En Safari: Compartir → Añadir a pantalla de inicio. Abre a pantalla completa, con el icono "glassoff". Un *service worker* guarda la última previsión para verla sin cobertura.
@@ -196,7 +196,7 @@ Se usa `sea_level_height_msl` de Météo-France SMOC (~8 km), que incluye marea 
 ## Datos y límites
 
 - El job pide cada modelo de oleaje por separado y todos los de viento juntos, en lotes de hasta 50 puntos, con pausa entre peticiones y reintentos.
-- Una descarga completa de 100 spots son 12 peticiones (~6 s) y ~750 "llamadas" estimadas según las reglas del plan gratuito de Open-Meteo (10.000 al día). Actualizar cada 3–6 h queda muy por debajo del límite.
+- Una descarga completa de 228 spots son 30 peticiones y ~1.700 "llamadas" estimadas según las reglas del plan gratuito de Open-Meteo (10.000 al día). Por eso se actualiza cada 6 h: ~6.800 al día más la verificación.
 - Si un modelo no tiene datos en el punto de consulta (celda costera), el job reintenta desplazándolo +3 km y luego +6 km mar adentro, y lo registra como incidencia.
 - SQLite en `data/glassoff.sqlite`:
   - cada serie se guarda con su fecha de emisión, que hace falta para la verificación de la fase 3;

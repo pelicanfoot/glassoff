@@ -7,6 +7,8 @@
  */
 import {
   ChartColumn,
+  Check,
+  ClipboardCheck,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -50,6 +52,8 @@ const ICONOS = {
   grafica: ChartColumn,
   reproducir: Play,
   pausa: Pause,
+  revisar: ClipboardCheck,
+  hecho: Check,
 } satisfies Record<string, LucideIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;

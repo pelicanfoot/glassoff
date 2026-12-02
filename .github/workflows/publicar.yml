@@ -1,4 +1,4 @@
-# Publica Glassoff cada 3 horas: descarga previsión, boyas y verificación, genera los datos
+# Publica Glassoff cada 6 horas: descarga previsión, boyas y verificación, genera los datos
 # estáticos y despliega la web en GitHub Pages. No hay servidor que mantener ni secretos.
 #
 # Requisito (una vez): Settings → Pages → Build and deployment → Source: "GitHub Actions".
@@ -6,7 +6,8 @@ name: Publicar
 
 on:
   schedule:
-    - cron: '7 */3 * * *' # cada 3 h, a y 7 (los modelos se actualizan cada 6–12 h)
+    - cron: '7 */6 * * *' # cada 6 h, a y 7: los modelos se renuevan cada 6–12 h y así ~250 spots caben
+      # en el límite gratuito de Open-Meteo (10.000 llamadas al día)
   workflow_dispatch: {} # botón "Run workflow" para publicar a mano
   push:
     branches: [main] # cada cambio de código se publica al momento, sin esperar al cron

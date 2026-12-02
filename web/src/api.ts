@@ -1,5 +1,5 @@
 /**
- * Datos de la web. Se leen de ficheros estáticos publicados cada 3 h (datos/…):
+ * Datos de la web. Se leen de ficheros estáticos publicados cada 6 h (datos/…):
  * no hay servidor detrás, así que la app funciona desde cualquier alojamiento estático.
  *
  * · Resumen: precalculado para cada nivel de "Tus olas"; el móvil lo pone al día con su
@@ -209,6 +209,11 @@ export interface PuntoBoya {
 /** Serie de las últimas 48 h de una boya. */
 export function useSerieBoya(id: string | null): Estado<{ generado: string; serie: PuntoBoya[] }> {
   return useFichero(id ? `${BASE}boyas/${encodeURIComponent(id)}.json` : null, 30);
+}
+
+/** Fichas completas de todos los spots (para revisarlas). */
+export function useSpots(): Estado<Spot[]> {
+  return useFichero<Spot[]>(`${BASE}spots.json`, 60);
 }
 
 // --- Fiabilidad -------------------------------------------------------------

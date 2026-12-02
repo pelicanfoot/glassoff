@@ -1,15 +1,14 @@
 import { z } from 'zod';
 import { centroDeArco, dentroDeArco, diferencia, distanciaKm, normalizar, rumbo } from './angulos.ts';
 
-export const REGIONES = ['galicia', 'cantabrico', 'atlantico-sur', 'mediterraneo', 'baleares', 'canarias'] as const;
+/** Costa atlántica y Canarias (el Mediterráneo y Baleares se quitaron: allí el surf es ocasional). */
+export const REGIONES = ['galicia', 'cantabrico', 'atlantico-sur', 'canarias'] as const;
 export type Region = (typeof REGIONES)[number];
 
 export const NOMBRE_REGION: Record<Region, string> = {
   galicia: 'Galicia',
   cantabrico: 'Cantábrico',
   'atlantico-sur': 'Atlántico sur (Huelva y Cádiz)',
-  mediterraneo: 'Mediterráneo',
-  baleares: 'Baleares',
   canarias: 'Canarias',
 };
 
